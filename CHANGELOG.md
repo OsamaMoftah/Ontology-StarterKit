@@ -9,7 +9,7 @@
 - Answers now carry evidence: the statements in the data behind each row, notes on what they cannot show, and the sources. Agents always get it; on the command line, use `ontokit query --evidence`.
 - `run_named_query` takes `inputs` in place of `parameters`, which it always rejected.
 - The installed package now includes the hello pack, so it works without a checkout.
-- Rewrote the README around these commands. Planning, consulting and history pages stay in the documentation index.
+- Rewrote the README around these commands, with a new image that shows a CSV becoming a tested ontology an agent can query. Planning, consulting and history pages stay in the documentation index.
 
 ## Unreleased — quick start and trust repairs
 
