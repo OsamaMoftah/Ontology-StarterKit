@@ -97,13 +97,28 @@ def _infer_datatype(values: Sequence[str]) -> URIRef:
     return XSD.string
 
 
+def _parse_table(text: str) -> list[list[str]]:
+    """Parse with the separator that gives even rows and the most columns."""
+    best: tuple[tuple[bool, int], list[list[str]]] | None = None
+    failure: csv.Error | None = None
+    for delimiter in ",;\t":
+        try:
+            reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True)
+            table = [row for row in reader if any(cell.strip() for cell in row)]
+        except csv.Error as exc:
+            failure = failure or exc
+            continue
+        width = len(table[0]) if table else 0
+        score = (width > 1 and all(len(row) == width for row in table), width)
+        if best is None or score > best[0]:
+            best = (score, table)
+    if best is None:
+        raise PackError(f"could not read the CSV: {failure}")
+    return best[1]
+
+
 def _read_rows(text: str) -> tuple[list[str], list[dict[str, str]]]:
-    first_line = text.partition("\n")[0]
-    delimiter = max(",;\t", key=first_line.count)
-    try:
-        table = [row for row in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True) if any(cell.strip() for cell in row)]
-    except csv.Error as exc:
-        raise PackError(f"could not read the CSV: {exc}") from exc
+    table = _parse_table(text)
     if len(table) < 2:
         raise PackError("the CSV needs a header row and at least one data row")
     headers = [header.strip() for header in table[0]]
@@ -245,26 +260,27 @@ def _invalid(ns: Namespace, class_name: str, columns: Sequence[_Column]) -> Grap
 
 
 def _questions(ns: Namespace, class_name: str, key: _Column, columns: Sequence[_Column]) -> list[tuple[str, str, str]]:
+    # Property names never contain "_", so these variables cannot collide with a column.
     prefix = f"PREFIX ex: <{ns}>\nPREFIX rdfs: <{RDFS}>\n"
-    base = f"?record a ex:{class_name} ; ex:{key.prop} ?{key.prop} ."
+    base = f"?_record a ex:{class_name} ; ex:{key.prop} ?{key.prop} ."
     label = next((column for column in columns if column.prop in _LABEL_COLUMNS and column != key and not column.link), None)
     shown = f"?{key.prop}" + (f" ?{label.prop}" if label else "")
-    extra = f" OPTIONAL {{ ?record ex:{label.prop} ?{label.prop} . }}" if label else ""
+    extra = f" OPTIONAL {{ ?_record ex:{label.prop} ?{label.prop} . }}" if label else ""
     questions = [("all-records", f"Which {class_name} records exist?", f"{prefix}SELECT {shown} WHERE {{ {base}{extra} }} ORDER BY ?{key.prop}\n")]
     for column in columns:
         if column.link:
             target_label = f"ex:{key.prop}" if column.link == class_name else "rdfs:label"
-            variable = f"{column.prop}{column.link}"
+            variable = f"{column.prop}_{column.link}"
             questions.append((
                 f"by-{_kebab(column.prop)}",
                 f"What is the {column.header} ({column.link}) of each {class_name}?",
-                f"{prefix}SELECT ?{key.prop} ?{variable} WHERE {{ {base} ?record ex:{column.prop} ?target . ?target {target_label} ?{variable} . }} ORDER BY ?{key.prop}\n",
+                f"{prefix}SELECT ?{key.prop} ?{variable} WHERE {{ {base} ?_record ex:{column.prop} ?_target . ?_target {target_label} ?{variable} . }} ORDER BY ?{key.prop}\n",
             ))
         if not column.complete:
             questions.append((
                 f"missing-{_kebab(column.prop)}",
                 f"Which {class_name} records have no {column.header}?",
-                f"{prefix}SELECT {shown} WHERE {{ {base}{extra} FILTER NOT EXISTS {{ ?record ex:{column.prop} ?missing . }} }} ORDER BY ?{key.prop}\n",
+                f"{prefix}SELECT {shown} WHERE {{ {base}{extra} FILTER NOT EXISTS {{ ?_record ex:{column.prop} ?_missing . }} }} ORDER BY ?{key.prop}\n",
             ))
     return questions
 
@@ -347,6 +363,8 @@ def create_pack(
             raise PackError("the drafted pack does not pass its own rules: " + " ".join(report.messages))
         for query_id, _, _ in questions:
             rows_out = run_named_query(pack, query_id)
+            if query_id == "all-records" and len(rows_out) != len(rows):
+                raise PackError(f"drafted query returned {len(rows_out)} of {len(rows)} records")
             (draft / f"expected/{query_id}.json").write_text(json.dumps(rows_out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, target, dirs_exist_ok=True)
     return target

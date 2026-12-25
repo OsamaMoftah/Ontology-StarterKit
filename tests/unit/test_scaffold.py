@@ -57,7 +57,7 @@ def test_values_cannot_inject_turtle_or_terms(tmp_path):
 
 def test_link_to_the_same_class_uses_existing_records(tmp_path):
     pack = _pack(tmp_path, "id,manager\nmaya,\nsam,maya\n", class_name="Person", links={"manager": "Person"})
-    assert _expected(pack, "by-manager") == [{"id": "sam", "managerPerson": "maya"}]
+    assert _expected(pack, "by-manager") == [{"id": "sam", "manager_Person": "maya"}]
     graph = Graph().parse(pack.root / "data/valid.ttl")
     assert len(list(graph.subjects(RDF.type, URIRef("https://example.org/demo/Person")))) == 2
 
@@ -129,3 +129,21 @@ def test_update_keeps_other_fields_of_a_bindings_fixture(tmp_path):
     updated = json.loads(expected.read_text(encoding="utf-8"))
     assert updated["status"] == "supported"
     assert len(updated["bindings"]) == 3
+
+
+@pytest.mark.parametrize("key", ["record", "target", "missing", "owner team"])
+def test_column_names_cannot_collide_with_query_variables(tmp_path, key):
+    pack = _pack(tmp_path, f"{key},owner,note\na,Aurora,\nb,Borealis,x\n", links={"owner": "Team"})
+    assert [len(_expected(pack, query_id)) for query_id in ("all-records", "by-owner", "missing-note")] == [2, 2, 1]
+    assert [row["owner_Team"] for row in _expected(pack, "by-owner")] == ["Aurora", "Borealis"]
+
+
+@pytest.mark.parametrize("separator", [",", ";", "\t"])
+def test_separators_inside_quotes_do_not_confuse_detection(tmp_path, separator):
+    pack = _pack(tmp_path, f'id{separator}"description; notes, tags; more"\na{separator}hello\n')
+    assert (None, None, Literal("hello", datatype=XSD.string)) in Graph().parse(pack.root / "data/valid.ttl")
+
+
+def test_a_ragged_comma_file_still_gets_a_clear_error(tmp_path):
+    with pytest.raises(PackError, match="data row 2 has 2 cells; the header has 3"):
+        _pack(tmp_path, "id,name,note\na,x,y\nb,z\n")
