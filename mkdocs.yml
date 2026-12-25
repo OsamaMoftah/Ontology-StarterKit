@@ -1,0 +1,80 @@
+site_name: Ontology StarterKit
+site_url: https://osamamoftah.github.io/Ontology-StarterKit/
+site_description: Turn a CSV into a small, tested ontology that Claude and other AI agents can ask questions. Free, open source, and runs on your own computer.
+repo_url: https://github.com/OsamaMoftah/Ontology-StarterKit
+repo_name: OsamaMoftah/Ontology-StarterKit
+edit_uri: edit/main/docs/
+copyright: MIT license. Example data is fictional.
+docs_dir: docs
+hooks:
+  - scripts/site_hooks.py
+# The site holds the learning material. Everything else stays on GitHub, and
+# scripts/site_hooks.py turns links to it into GitHub links.
+# The last four hold the theme and images, not pages.
+exclude_docs: |
+  /*
+  !/index.md
+  !/glossary.md
+  !/learn/
+  /learn/infographics.md
+  !/questions/
+  !/history/README.md
+  !/stories/
+  !/assets/
+  !/fonts/
+  !/media/
+  !/site.css
+theme:
+  name: material
+  custom_dir: site_theme
+  font: false
+  features: [navigation.tabs, navigation.sections, navigation.footer, content.code.copy, search.suggest]
+  icon:
+    logo: material/graph-outline
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Use dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Use light mode}
+plugins: [search]
+markdown_extensions:
+  - tables
+  - attr_list
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - {name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+validation:
+  links: {anchors: warn}
+nav:
+  - Home: index.md
+  - Learn:
+      - Overview: learn/README.md
+      - 1. Do you need one?: learn/when-do-you-need-an-ontology.md
+      - 2. Classes and relations: learn/classes-instances-relations.md
+      - 3. Competency questions: learn/competency-questions.md
+      - 4. OWL and SHACL: learn/owl-versus-shacl.md
+      - 5. Evidence and unknowns: learn/evidence-and-unknowns.md
+      - 6. Use your own data: learn/use-your-own-data.md
+  - Questions:
+      - Do AI agents need an ontology?: questions/do-ai-agents-need-an-ontology.md
+      - Ontology or knowledge graph?: questions/ontology-vs-knowledge-graph.md
+      - Ontology, taxonomy or schema?: questions/ontology-vs-taxonomy-vs-schema.md
+      - Connect an ontology to Claude: questions/connect-an-ontology-to-claude-with-mcp.md
+  - Glossary: glossary.md
+  - More:
+      - Why names make bad identifiers: learn/rdf-identifiers.md
+      - Extract facts from text: learn/extraction.md
+      - Stories:
+          - stories/README.md
+          - stories/service-incident.md
+          - stories/three-teams-three-customers.md
+          - stories/two-labs-one-question.md
+      - A short history: history/README.md

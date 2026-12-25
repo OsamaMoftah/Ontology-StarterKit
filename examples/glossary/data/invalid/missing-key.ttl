@@ -1,0 +1,4 @@
+@prefix ex: <https://ontology-starterkit.dev/glossary/> .
+
+<https://ontology-starterkit.dev/glossary/id/Term/missing-key> a ex:Term .
+

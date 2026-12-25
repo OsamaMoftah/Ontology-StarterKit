@@ -1,0 +1,9 @@
+PREFIX ex: <https://ontology-starterkit.dev/glossary/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?term ?definition ?example ?related_Term ?source WHERE {
+  ?_record a ex:Term ; ex:term ?term .
+  OPTIONAL { ?_record ex:definition ?definition . }
+  OPTIONAL { ?_record ex:example ?example . }
+  OPTIONAL { ?_record ex:related ?_related . ?_related ex:term ?related_Term . }
+  OPTIONAL { ?_record ex:source ?source . }
+}

@@ -1,0 +1,36 @@
+@prefix ex: <https://ontology-starterkit.dev/glossary/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex: a owl:Ontology ;
+    rdfs:label "glossary"@en .
+
+ex:definition a owl:DatatypeProperty ;
+    rdfs:label "definition"@en ;
+    rdfs:domain ex:Term ;
+    rdfs:range xsd:string .
+
+ex:example a owl:DatatypeProperty ;
+    rdfs:label "example"@en ;
+    rdfs:domain ex:Term ;
+    rdfs:range xsd:string .
+
+ex:related a owl:ObjectProperty ;
+    rdfs:label "related"@en ;
+    rdfs:domain ex:Term ;
+    rdfs:range ex:Term .
+
+ex:source a owl:DatatypeProperty ;
+    rdfs:label "source"@en ;
+    rdfs:domain ex:Term ;
+    rdfs:range xsd:string .
+
+ex:term a owl:DatatypeProperty ;
+    rdfs:label "term"@en ;
+    rdfs:domain ex:Term ;
+    rdfs:range xsd:string .
+
+ex:Term a owl:Class ;
+    rdfs:label "Term"@en .
+

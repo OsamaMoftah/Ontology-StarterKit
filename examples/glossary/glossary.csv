@@ -1,0 +1,27 @@
+term,definition,example,related,source
+Agent,"Software that uses a language model to choose and run steps, such as calling a tool, to reach a goal.","Claude answering ""who owns payments?"" by running a named question.",Named question,
+Class,"A kind of thing in the model.","Team is a class.",Ontology,https://www.w3.org/TR/owl2-overview/
+Closed-world assumption,"Reading missing information as false. Most databases and SHACL's required fields work this way.","No owner in the table means there is no owner.",Open-world assumption,
+Competency question,"A question the model must be able to answer, written down before the model is built and kept as a test.","Which services have no owner?",Named question,
+Evidence,"The statements in the data that an answer rests on. It shows what the data says, not that the data is right.","payments owner Team Aurora",Provenance,
+GraphRAG,"Retrieval for a language model that uses a graph of linked items. It can use an ontology but does not need one.","Following links from a service to its team before writing an answer.",Knowledge graph,https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/
+Inference,"Deriving a new statement from existing statements and the model's axioms.","Maya is a Manager and every Manager is a Person, so Maya is a Person.",OWL,https://www.w3.org/TR/owl2-overview/
+Instance,"One particular thing of a class.","Team Aurora is an instance of Team.",Class,https://www.w3.org/TR/owl2-overview/
+IRI,"A web-style address that identifies one thing across files and systems. Its label can change while the IRI stays the same.",https://example.org/id/Service/payments,RDF,https://www.w3.org/TR/rdf11-concepts/
+Knowledge graph,"Data stored as things and the links between them. An ontology can say what those things and links mean.","Services, teams and who owns what.",Ontology,
+MCP,"Model Context Protocol, an open standard for connecting agents to tools and data.","ontokit serve offers a pack's questions over MCP.",Agent,https://modelcontextprotocol.io/
+Named question,"A question in plain words tied to one fixed query and one expected answer. An agent can run it but cannot change it.","missing-owner",Competency question,
+Ontology,"A shared, formal description of the kinds of things in a subject and how they connect.","Services, teams, and the rule that a team can own a service.",Knowledge graph,https://www.w3.org/TR/owl2-overview/
+Open-world assumption,"Reading missing information as unknown, not false. RDF and OWL work this way.","No owner in the data means the owner is unknown.",Closed-world assumption,https://www.w3.org/TR/owl2-primer/
+OWL,"The W3C language for describing classes, relations and what follows from them.","Every Manager is a Person.",Ontology,https://www.w3.org/TR/owl2-overview/
+Pack,"One folder in this kit holding a model, rules, data, questions and expected answers.",examples/hello-ontology,Named question,
+Property,"A named relation or attribute that connects a thing to another thing or to a value.","owner connects a Service to a Team.",Class,https://www.w3.org/TR/rdf11-concepts/
+Provenance,"A record of where a statement came from, how it was made and who was responsible.","Imported from services.csv on 1 March by the platform team.",Evidence,https://www.w3.org/TR/prov-o/
+RDF,"The W3C data model that writes every fact as a subject, a predicate and an object.","payments, owner, Team Aurora",Statement,https://www.w3.org/TR/rdf11-concepts/
+SHACL,"The W3C language for checking RDF data against rules.","Every Service must have exactly one id.",Shape,https://www.w3.org/TR/shacl/
+Shape,"A set of SHACL rules for one kind of thing.","ServiceShape requires an id and allows one owner.",SHACL,https://www.w3.org/TR/shacl/
+SKOS,"The W3C vocabulary for word lists, taxonomies and thesauri.","Invoice is narrower than Document.",Taxonomy,https://www.w3.org/TR/skos-reference/
+SPARQL,"The W3C query language for RDF data.","SELECT ?service WHERE { ?service ex:owner ex:Aurora }",RDF,https://www.w3.org/TR/sparql11-query/
+Statement,"One fact with a subject, a predicate and an object. Also called a triple.","payments, owner, Team Aurora",RDF,https://www.w3.org/TR/rdf11-concepts/
+Taxonomy,"Terms arranged from broad to narrow. It sorts things but does not describe other relations.","Document, then Invoice, then Credit note.",SKOS,https://www.w3.org/TR/skos-reference/
+Turtle,"A readable text format for RDF. Files end in .ttl.","ex:payments ex:owner ex:Aurora .",RDF,https://www.w3.org/TR/turtle/

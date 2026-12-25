@@ -1,0 +1,25 @@
+- id: all-records
+  question: Which terms does the glossary define?
+  query: queries/all-records.rq
+- id: record-details
+  question: What does one term mean? Returns its definition, an example, a related term and a source when there is one.
+  query: queries/record-details.rq
+  inputs:
+    term:
+      type: string
+      description: The term, spelled as in all-records
+      example: Agent
+- id: by-related
+  question: Which related term does each term point to?
+  query: queries/by-related.rq
+- id: with-related
+  question: Which terms point to a given term as related?
+  query: queries/with-related.rq
+  inputs:
+    related:
+      type: string
+      description: The term they point to, spelled as in all-records
+      example: Named question
+- id: missing-source
+  question: Which terms have no outside source and are defined by this project?
+  query: queries/missing-source.rq

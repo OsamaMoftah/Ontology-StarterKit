@@ -1,0 +1,106 @@
+[
+  {
+    "term": "Agent",
+    "related_Term": "Named question"
+  },
+  {
+    "term": "Class",
+    "related_Term": "Ontology"
+  },
+  {
+    "term": "Closed-world assumption",
+    "related_Term": "Open-world assumption"
+  },
+  {
+    "term": "Competency question",
+    "related_Term": "Named question"
+  },
+  {
+    "term": "Evidence",
+    "related_Term": "Provenance"
+  },
+  {
+    "term": "GraphRAG",
+    "related_Term": "Knowledge graph"
+  },
+  {
+    "term": "IRI",
+    "related_Term": "RDF"
+  },
+  {
+    "term": "Inference",
+    "related_Term": "OWL"
+  },
+  {
+    "term": "Instance",
+    "related_Term": "Class"
+  },
+  {
+    "term": "Knowledge graph",
+    "related_Term": "Ontology"
+  },
+  {
+    "term": "MCP",
+    "related_Term": "Agent"
+  },
+  {
+    "term": "Named question",
+    "related_Term": "Competency question"
+  },
+  {
+    "term": "OWL",
+    "related_Term": "Ontology"
+  },
+  {
+    "term": "Ontology",
+    "related_Term": "Knowledge graph"
+  },
+  {
+    "term": "Open-world assumption",
+    "related_Term": "Closed-world assumption"
+  },
+  {
+    "term": "Pack",
+    "related_Term": "Named question"
+  },
+  {
+    "term": "Property",
+    "related_Term": "Class"
+  },
+  {
+    "term": "Provenance",
+    "related_Term": "Evidence"
+  },
+  {
+    "term": "RDF",
+    "related_Term": "Statement"
+  },
+  {
+    "term": "SHACL",
+    "related_Term": "Shape"
+  },
+  {
+    "term": "SKOS",
+    "related_Term": "Taxonomy"
+  },
+  {
+    "term": "SPARQL",
+    "related_Term": "RDF"
+  },
+  {
+    "term": "Shape",
+    "related_Term": "SHACL"
+  },
+  {
+    "term": "Statement",
+    "related_Term": "RDF"
+  },
+  {
+    "term": "Taxonomy",
+    "related_Term": "SKOS"
+  },
+  {
+    "term": "Turtle",
+    "related_Term": "RDF"
+  }
+]

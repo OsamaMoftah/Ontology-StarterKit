@@ -1,18 +1,21 @@
 # Two labs, one question
 
-Two fictional research groups asked whether a gene product participated in a
-biological process. Lab A had an annotation and a PMID. Lab B had the same label
-but a different species and evidence code. A label-only merge made the result
-look stronger than either source supported.
+*A made-up story, for workshops. Don't use it for research or treatment.*
 
-The team modelled the annotation as an entity with a subject, process, taxon,
-reference, evidence code, and review status. The graph could answer which
-annotations were reviewed for the requested species. It could not decide whether
-the biology was true; that remained a scientist's responsibility.
+Does this protein play a part in the cell's stress response? Two labs had looked, and both had a line in a spreadsheet that said yes.
 
-Use the [life-science pack](../../examples/life-science-annotations/README.md)
-and its [annotation visual](../../media/exports/infographic-life-science-evidence.svg).
-The pack currently links annotations to products, processes, and references;
-species filtering and cross-lab reconciliation are not implemented.
-The fixture is GO-inspired teaching data, not a redistributed database extract,
-and it must never be used for diagnosis or treatment.
+Somebody merged the spreadsheets. Two sources, same protein, same process: the result looked solid enough for a slide.
+
+It wasn't. Lab A had tested human cells, and cited a paper. Lab B had worked with mice, and its "yes" was a prediction by software. The merge had kept the label and dropped everything that made the two lines different.
+
+The fix was to stop treating the finding as a cell in a table. It became a record of its own: which protein, which process, which species, what kind of evidence, which paper, and whether anyone had reviewed it.
+
+Now "what do we know in humans, from experiments?" had one answer, with one paper behind it. That was less impressive and more useful.
+
+## What to take from it
+
+- A finding has a context. Drop the context and you've changed the finding.
+- Matching labels don't make matching facts.
+- The records can tell you what was found and how. Whether it's true is a question for scientists.
+
+The [life-science example](../../examples/life-science-annotations/README.md) stores findings this way, with invented data. It doesn't compare labs for you.

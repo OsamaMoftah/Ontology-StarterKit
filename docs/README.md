@@ -35,7 +35,8 @@ Technical docs live next to the code:
 
 - [Use your own data](learn/use-your-own-data.md) — create, test and serve a pack from a CSV.
 - [Learning path](learn/README.md) — ontology concepts, evidence, competency questions and SHACL.
-- [Glossary](glossary.md)
+- [Glossary](glossary.md) — also an [ontology that agents can query](../examples/glossary/README.md).
+- Common questions: [do AI agents need an ontology?](questions/do-ai-agents-need-an-ontology.md), [ontology or knowledge graph?](questions/ontology-vs-knowledge-graph.md), [ontology, taxonomy or schema?](questions/ontology-vs-taxonomy-vs-schema.md), [Claude and MCP](questions/connect-an-ontology-to-claude-with-mcp.md).
 
 ## History and domain stories
 

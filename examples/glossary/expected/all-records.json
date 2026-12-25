@@ -1,0 +1,80 @@
+[
+  {
+    "term": "Agent"
+  },
+  {
+    "term": "Class"
+  },
+  {
+    "term": "Closed-world assumption"
+  },
+  {
+    "term": "Competency question"
+  },
+  {
+    "term": "Evidence"
+  },
+  {
+    "term": "GraphRAG"
+  },
+  {
+    "term": "IRI"
+  },
+  {
+    "term": "Inference"
+  },
+  {
+    "term": "Instance"
+  },
+  {
+    "term": "Knowledge graph"
+  },
+  {
+    "term": "MCP"
+  },
+  {
+    "term": "Named question"
+  },
+  {
+    "term": "OWL"
+  },
+  {
+    "term": "Ontology"
+  },
+  {
+    "term": "Open-world assumption"
+  },
+  {
+    "term": "Pack"
+  },
+  {
+    "term": "Property"
+  },
+  {
+    "term": "Provenance"
+  },
+  {
+    "term": "RDF"
+  },
+  {
+    "term": "SHACL"
+  },
+  {
+    "term": "SKOS"
+  },
+  {
+    "term": "SPARQL"
+  },
+  {
+    "term": "Shape"
+  },
+  {
+    "term": "Statement"
+  },
+  {
+    "term": "Taxonomy"
+  },
+  {
+    "term": "Turtle"
+  }
+]

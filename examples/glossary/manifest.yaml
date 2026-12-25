@@ -1,0 +1,24 @@
+id: glossary
+title: Glossary of ontology terms
+version: 0.1.0
+ontology: ontology.ttl
+shapes: shapes.ttl
+data: data/valid.ttl
+questions: questions.yaml
+queries:
+  all-records: queries/all-records.rq
+  record-details: queries/record-details.rq
+  by-related: queries/by-related.rq
+  with-related: queries/with-related.rq
+  missing-source: queries/missing-source.rq
+expected:
+  all-records: expected/all-records.json
+  record-details: expected/record-details.json
+  by-related: expected/by-related.json
+  with-related: expected/with-related.json
+  missing-source: expected/missing-source.json
+invalid:
+- data/invalid/missing-key.ttl
+sources: sources.yaml
+diagram: model.mmd
+license: MIT

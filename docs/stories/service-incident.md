@@ -1,22 +1,23 @@
-# The evidence room at Northstar
+# The paragraph that agreed with everyone
 
-During a fictional diligence project, a client asked whether a portfolio asset
-was ready for a regulatory discussion. One slide cited a dated publication; a
-second source used a different indication name; an internal note had no source
-span. A language model produced a confident paragraph that blended all three.
+*A made-up story, for workshops. It isn't medical, legal or investment advice.*
 
-The consulting team modelled `Claim`, `Evidence`, `Source`, `Asset`, and
-`Indication` separately. Every claim received a status: supported, contested, or
-unknown. The answer template required a source path and data version. The
-unsupported claim did not disappear; it became a reviewer task with a next
-action and owner.
+A client wanted to know whether a drug candidate was ready to discuss with a regulator. The consultants had three sources: a slide that cited an older paper, a report that named the condition differently, and an internal note with no source at all.
 
-Run the [consulting evidence-room pack](../../examples/consulting-evidence-room/README.md)
-and inspect the [evidence-room visual](../../media/exports/consulting-evidence-room.svg).
-The current pack demonstrates sourced and unsourced paths. The contested-source
-and reviewer-queue steps in this story are proposed extensions, not implemented
-pack behavior. The records are invented and small. They show a workflow contract,
-not clinical, regulatory, or investment advice.
+They gave all three to an AI model. It wrote a clear, confident paragraph that sounded like the sources agreed. They didn't.
 
-The client still needed a medical and regulatory review. The ontology made that
-handoff explicit instead of making a generated answer look like approval.
+A junior analyst noticed, because she tried to find the sentence that supported the second line and couldn't.
+
+So the team took the paragraph apart. Each claim became a record, with a link to its evidence, and each piece of evidence had a link to its source. Then they asked a plain question: which claims have nothing behind them?
+
+One did. It was the claim the client cared about most.
+
+They didn't delete it. They marked it unsupported, gave it to a named person, and told the client. The report was shorter than planned, and the client could see which parts to lean on.
+
+## What to take from it
+
+- Fluent text hides disagreement. Records with sources show it.
+- "We don't know yet" is a finding. Report it, with a name next to it.
+- The software found the gap. Deciding what it meant took someone who knows the field.
+
+Try the question yourself in the [evidence room example](../../examples/consulting-evidence-room/README.md): `ontokit query examples/consulting-evidence-room unsupported`. The example also records who reviewed each claim, and when.

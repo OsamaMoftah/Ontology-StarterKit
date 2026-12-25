@@ -1,109 +1,124 @@
 # Use your own data
 
-`ontokit init` turns a CSV into a pack you can test and serve. Each row becomes one record.
+Bring a CSV where each row is one thing: a product, a supplier, a contract, a sample. Ten rows are enough to start. If your data is confidential, note that the kit runs on your machine and sends nothing anywhere, but an agent you connect will see whatever its questions return.
 
-```bash
-ontokit init catalog --csv services.csv --class Service --key id --link owner=Team
+Here is a table with some of the mess real ones have:
+
+<!-- write -->
+```csv title="products.csv"
+sku;product;supplier;unit price;in stock
+00417;Desk lamp;Nordlys;39.90;true
+00418;Floor lamp;Nordlys;89.00;false
+00502;Notebook;;4.50;true
 ```
 
-| Option | Meaning | Default |
+```bash
+ontokit init products --csv products.csv --class Product --key sku --link supplier=Supplier
+```
+
+```text
+Created products with 5 questions: all-records, record-details, by-supplier, with-supplier, missing-supplier
+...
+```
+
+Semicolons are fine. The article number `00417` keeps its zeros, because the kit treats numbers with leading zeros as text. And you can ask about one product:
+
+```bash
+ontokit query products record-details --input sku=00417
+```
+
+```json
+[
+  {
+    "sku": "00417",
+    "product": "Desk lamp",
+    "supplier_Supplier": "Nordlys",
+    "unitPrice": "39.90",
+    "inStock": "true"
+  }
+]
+```
+
+## Options
+
+| Option | What it does | If you leave it out |
 | --- | --- | --- |
-| `--csv` | The file to read: UTF-8, separated by commas, semicolons or tabs | A small fictional table |
-| `--class` | What one row describes | The file name |
-| `--key` | A column with a different value in every row | `id`, or the first column |
-| `--link COLUMN=Class` | Turn a column into a link to another kind of thing. Repeat it for more links | None |
-| `--namespace` | The base address of your terms, ending in `/` or `#` | `https://example.org/<pack>/` |
+| `--csv` | The file to read, in UTF-8, with commas, semicolons or tabs | You get a small made-up table |
+| `--class` | Says what one row describes | The file name |
+| `--key` | The column that identifies a row, with a different value in each | `id`, or the first column |
+| `--link COLUMN=Class` | Turns a column into a link to another kind of thing. Repeat it for more | Columns stay plain values |
+| `--namespace` | The start of every identifier, ending in `/` or `#` | `https://example.org/<pack>/` |
 
-Link a column to the row's own class for relations such as a person's manager. Every value must then match the key of another row.
+You can link a column to the row's own class, for example a person's manager. Each value then has to match the key of another row.
 
-Set `--namespace` to an address you control before you share a pack.
+Before you share a pack, set `--namespace` to an address you control.
 
-## Review the draft
+## Read the draft before you trust it
 
-The command reads your rows and drafts the rest. Check these three things:
+The kit guesses from your rows. Check three guesses:
 
-1. **Required fields.** A column with no gaps becomes required in `shapes.ttl`. Remove `sh:minCount 1` if a gap would be acceptable.
-2. **Types.** Whole numbers, decimals, dates written as `2026-01-31` and `true`/`false` get a type. Anything mixed, or with leading zeros, stays text.
-3. **Expected answers.** Files in `expected/` record what the data says today. They are right only if your data is.
+1. **What is required.** A column without gaps becomes required in `shapes.ttl`. If a gap would be fine, delete `sh:minCount 1`.
+2. **What type it is.** Whole numbers, decimals, `true`/`false` and dates like `2026-01-31` get a type. A column with a mixture stays text.
+3. **What the answers are.** The files in `expected/` record what your data says today, mistakes included.
 
-## Add a question
+## Add questions
 
-1. Write the query in `queries/my-question.rq`.
-2. Add it to `questions.yaml` with the question in plain words.
-3. List it under `queries` and `expected` in `manifest.yaml`.
-4. Write the answer you expect in `expected/my-question.json`, then run `ontokit test catalog`.
-
-Write the expected answer by hand when you can. If you changed the data on purpose, `ontokit test catalog --update` accepts the new answers; read the diff before you commit it.
-
-## Add a question with an input
-
-Some questions need a value, such as "Who owns *this* service?". Use a variable in the query, then declare an input with the same name in `questions.yaml`:
+[Lesson 3](competency-questions.md) shows how to write one. A question can also ask for a value. Use a variable in the query, and declare an input with the same name in `questions.yaml`:
 
 ```yaml
-- id: with-owner
-  question: Which Service records have a given owner (Team)?
-  query: queries/with-owner.rq
+- id: with-supplier
+  question: Which Product records have a given supplier (Supplier)?
+  query: queries/with-supplier.rq
   inputs:
-    owner:
+    supplier:
       type: string
-      description: The owner to look for
-      example: Team Aurora
+      description: The supplier to look for
+      example: Nordlys
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `type` | `string`, `integer`, `decimal`, `boolean`, `date` or `iri`. Default: `string` |
-| `description` | Tells the agent what to pass |
-| `example` | Required. `ontokit test` runs the question with it, so the expected answer is the answer for this value |
+`example` is required, because `ontokit test` runs the question with it. `type` can be `string`, `integer`, `decimal`, `boolean`, `date` or `iri`.
 
-`ontokit init` drafts two kinds for you: `record-details`, and `with-<column>` for each link.
-
-```bash
-ontokit query catalog with-owner --input owner="Team Aurora"
-```
-
-A value must match the data exactly, including capital letters. Text with a language tag, such as `"Team"@en`, does not match. The value is bound as data and never becomes part of the query text.
-
-## Read the evidence
-
-An agent gets this with every answer. On the command line, add `--evidence`:
-
-| Field | Meaning |
-| --- | --- |
-| `rows` | The answer |
-| `evidence` | For each row, in the same order, the statements in your data that matched |
-| `notes` | What the evidence cannot show, or an input value that is not in the data |
-| `sources` | The entries in `sources.yaml`, for the pack as a whole |
-
-Two limits matter. Evidence shows what the data says, not that the data is right. Some answers rest on something missing, such as `missing-owner`; no statement can show that, so the answer carries a note instead. Counts, nested queries and path patterns such as `ex:next+` also get a note, because their evidence is incomplete.
-
-If the evidence would make a reply too large for the agent, it is left out and a note says so.
+Values have to match the data exactly, capital letters included. Text with a language tag, such as `"Lampe"@de`, doesn't match. Input is passed as a value and never becomes part of the query, so nobody can slip a query into it.
 
 ## Connect an agent
 
-Install the `mcp` extra, then point your client at `ontokit serve`. Use full paths, because clients often start in another directory.
+Point your agent at `ontokit serve`. Use full paths, since most clients start in another folder.
 
-For Claude Code:
+Claude Code:
 
+<!-- skip -->
 ```bash
-claude mcp add catalog -- /full/path/.venv/bin/ontokit serve /full/path/catalog
+claude mcp add products -- /full/path/.venv/bin/ontokit serve /full/path/products
 ```
 
-For Claude Desktop, Cursor and other clients that use a JSON configuration:
+Claude Desktop, Cursor and others that use a JSON file:
 
-```json
+```json title="your client's MCP settings"
 {
   "mcpServers": {
-    "catalog": {
+    "products": {
       "command": "/full/path/.venv/bin/ontokit",
-      "args": ["serve", "/full/path/catalog"]
+      "args": ["serve", "/full/path/products"]
     }
   }
 }
 ```
 
-Point it at a directory to serve every pack inside. The agent gets three tools: `list_packs`, `query` and `validate`. It cannot write data or run its own queries. The server has no sign-in, so keep it on your machine.
+Then ask: "Which products have no supplier?" To offer several packs at once, give the folder that holds them.
 
-## Try, break, explain
+The agent can list the questions, ask them, and check the data against the rules. It can't change data or write its own queries. The server has no sign-in, so keep it on your own machine.
 
-Delete a `name` from `services.csv`, create the pack again under another name, and compare the two `shapes.ttl` files. The column is no longer required, and a `missing-name` question appears. The kit describes the data it was given; only you can say whether the gap is allowed.
+## What the agent gets back
+
+| Field | What it holds |
+| --- | --- |
+| `rows` | The answer |
+| `evidence` | For each row, the statements that produced it |
+| `notes` | Anything the evidence can't show, or a value that isn't in your data |
+| `sources` | What you wrote in `sources.yaml`, for the pack as a whole |
+
+Counts, nested queries and path patterns such as `ex:next+` come with a note, because their evidence is incomplete. If the evidence would make a reply too big, the kit leaves it out and says so.
+
+## Where it stops
+
+The kit suits small, reviewed data: a few thousand rows, one CSV per pack. It has no live connection to your systems, so rebuild the pack when the data changes. For more than that, the files are open standards that graph databases can read.

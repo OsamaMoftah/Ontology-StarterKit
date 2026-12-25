@@ -1,0 +1,3 @@
+PREFIX ex: <https://ontology-starterkit.dev/glossary/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?term ?related_Term WHERE { ?_record a ex:Term ; ex:term ?term . ?_record ex:related ?_target . ?_target ex:term ?related_Term . } ORDER BY ?term
