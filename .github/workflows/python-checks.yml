@@ -61,7 +61,10 @@ jobs:
         if: matrix.python-version == '3.11'
         run: |
           pip install pip-audit
-          pip-audit -r src/integrations/langchain/kg-rag/requirements.txt
+          # CVE-2026-150312: pypdf uses excessive memory on a crafted PDF. The fix
+          # (pypdf 7.2.0) is blocked by neo4j-graphrag, which pins pypdf<7, and the
+          # example never opens PDFs. Remove this once neo4j-graphrag allows pypdf 7.
+          pip-audit -r src/integrations/langchain/kg-rag/requirements.txt --ignore-vuln CVE-2026-150312
       - name: Verify LinkML generator from the locked optional environment
         if: matrix.python-version == '3.11'
         run: python scripts/verify_linkml_generator.py

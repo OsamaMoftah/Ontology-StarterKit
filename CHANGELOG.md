@@ -5,6 +5,7 @@
 - Added the missing `jsonschema` development dependency, so the README's `pytest` step works on a clean install.
 - `build_verified_answer` now returns `unverified` instead of `supported`; a valid graph path does not show that the answer follows from it. Use `assess_answer` for a reviewed `supported` status.
 - CI now runs the README Quick Start as written, and lock freshness moved to a weekly job so new upstream releases no longer fail unrelated pull requests.
+- Added a temporary dependency-audit exception for CVE-2026-150312 in `pypdf`, which arrives through `neo4j-graphrag`. Remove it once `neo4j-graphrag` allows `pypdf` 7.2.0 or later.
 
 ## Unreleased — remaining upgrade implementation
 
