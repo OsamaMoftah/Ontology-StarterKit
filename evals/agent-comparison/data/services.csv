@@ -1,0 +1,25 @@
+id,name,owner,launched,tier,runs_on
+payments,Payments API,Team Aurora,2025-03-01,1,cluster-a
+search,Search API,Team Borealis,2025-09-15,2,cluster-b
+reports,Reports,,2026-01-20,2,cluster-a
+billing,Billing,Team Aurora,2023-11-06,1,cluster-a
+billing-export,Billing Export,Team Meridian,2024-05-13,3,cluster-c
+notify,Notifications,Team Borealis,2024-02-19,2,cluster-b
+login,Login,Team Cascade,2022-06-01,1,cluster-a
+sessions,Session Store,,2022-06-01,1,cluster-a
+profile,Profile,Team Cascade,2022-08-22,2,cluster-b
+avatars,Avatars,Team Cascade,2024-10-07,3,cluster-c
+catalog,Catalog,Team Dune,2023-03-27,2,cluster-b
+pricing,Pricing,Team Dune,2023-04-17,1,cluster-a
+stock,Stock Levels,Team Dune,2023-04-17,2,cluster-b
+stock-sync,Stock Sync,,2025-12-08,3,
+returns,Returns,Team Meridian,2024-01-15,2,cluster-c
+shipping,Shipping,Team Meridian,2023-09-25,2,cluster-c
+labels,Shipping Labels,Team Meridian,2023-10-09,3,cluster-c
+fraud,Fraud Checks,Team Aurora,2025-06-30,1,cluster-a
+audit,Audit Log,,2024-07-01,2,cluster-b
+flags,Feature Flags,Team Borealis,2024-03-11,3,cluster-b
+email,Email Templates,Team Borealis,2023-12-04,3,cluster-b
+sitemap,Sitemap,Team Borealis,2025-02-10,3,
+invoices,Invoices,Team Aurora,2024-08-19,2,cluster-a
+exports,Data Exports,,2026-03-02,3,cluster-c

@@ -1,0 +1,2 @@
+PREFIX ex: <https://example.org/products/>
+SELECT ?sku ?product ?onHand ?reorderLevel WHERE { ?p a ex:Product ; ex:sku ?sku ; ex:product ?product ; ex:qtyOh ?onHand ; ex:rl ?reorderLevel . FILTER(?onHand < ?reorderLevel) } ORDER BY ?sku

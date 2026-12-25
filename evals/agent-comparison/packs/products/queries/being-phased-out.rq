@@ -1,0 +1,2 @@
+PREFIX ex: <https://example.org/products/>
+SELECT ?sku ?product ?lastDay WHERE { ?p a ex:Product ; ex:sku ?sku ; ex:product ?product ; ex:eol ?lastDay } ORDER BY ?sku

@@ -1,0 +1,3 @@
+PREFIX ex: <https://example.org/products/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?sku ?supplier_Supplier WHERE { ?_record a ex:Product ; ex:sku ?sku . ?_record ex:supplier ?_target . ?_target rdfs:label ?supplier_Supplier . } ORDER BY ?sku

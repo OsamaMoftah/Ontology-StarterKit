@@ -1,0 +1,90 @@
+[
+  {
+    "id": "audit",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "avatars",
+    "runsOn_Cluster": "cluster-c"
+  },
+  {
+    "id": "billing",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "billing-export",
+    "runsOn_Cluster": "cluster-c"
+  },
+  {
+    "id": "catalog",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "email",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "exports",
+    "runsOn_Cluster": "cluster-c"
+  },
+  {
+    "id": "flags",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "fraud",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "invoices",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "labels",
+    "runsOn_Cluster": "cluster-c"
+  },
+  {
+    "id": "login",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "notify",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "payments",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "pricing",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "profile",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "reports",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "returns",
+    "runsOn_Cluster": "cluster-c"
+  },
+  {
+    "id": "search",
+    "runsOn_Cluster": "cluster-b"
+  },
+  {
+    "id": "sessions",
+    "runsOn_Cluster": "cluster-a"
+  },
+  {
+    "id": "shipping",
+    "runsOn_Cluster": "cluster-c"
+  },
+  {
+    "id": "stock",
+    "runsOn_Cluster": "cluster-b"
+  }
+]

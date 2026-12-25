@@ -1,0 +1,208 @@
+@prefix ex: <https://example.org/products/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/products/id/Product/00417> a ex:Product ;
+    ex:product "Desk lamp"^^xsd:string ;
+    ex:qtyOh 12 ;
+    ex:rl 10 ;
+    ex:sku "00417"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Nordlys> ;
+    ex:unitPrice 39.90 .
+
+<https://example.org/products/id/Product/00418> a ex:Product ;
+    ex:product "Floor lamp"^^xsd:string ;
+    ex:qtyOh 0 ;
+    ex:rl 4 ;
+    ex:sku "00418"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Nordlys> ;
+    ex:unitPrice 89.00 .
+
+<https://example.org/products/id/Product/00421> a ex:Product ;
+    ex:product "Clip lamp"^^xsd:string ;
+    ex:qtyOh 35 ;
+    ex:rl 15 ;
+    ex:sku "00421"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Nordlys> ;
+    ex:unitPrice 19.90 .
+
+<https://example.org/products/id/Product/00502> a ex:Product ;
+    ex:product "Notebook"^^xsd:string ;
+    ex:qtyOh 210 ;
+    ex:rl 100 ;
+    ex:sku "00502"^^xsd:string ;
+    ex:unitPrice 4.50 .
+
+<https://example.org/products/id/Product/00503> a ex:Product ;
+    ex:product "Notebook, lined"^^xsd:string ;
+    ex:qtyOh 80 ;
+    ex:rl 100 ;
+    ex:sku "00503"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Papirhuset> ;
+    ex:unitPrice 4.90 .
+
+<https://example.org/products/id/Product/00504> a ex:Product ;
+    ex:product "Sketchbook"^^xsd:string ;
+    ex:qtyOh 64 ;
+    ex:rl 40 ;
+    ex:sku "00504"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Papirhuset> ;
+    ex:unitPrice 9.80 .
+
+<https://example.org/products/id/Product/00510> a ex:Product ;
+    ex:eol "2026-06-30"^^xsd:date ;
+    ex:product "Pencil set"^^xsd:string ;
+    ex:qtyOh 0 ;
+    ex:rl 50 ;
+    ex:sku "00510"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Papirhuset> ;
+    ex:unitPrice 7.20 .
+
+<https://example.org/products/id/Product/00511> a ex:Product ;
+    ex:product "Eraser"^^xsd:string ;
+    ex:qtyOh 400 ;
+    ex:rl 150 ;
+    ex:sku "00511"^^xsd:string ;
+    ex:unitPrice 0.90 .
+
+<https://example.org/products/id/Product/00620> a ex:Product ;
+    ex:product "Office chair"^^xsd:string ;
+    ex:qtyOh 6 ;
+    ex:rl 5 ;
+    ex:sku "00620"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Sedia> ;
+    ex:unitPrice 189.00 .
+
+<https://example.org/products/id/Product/00621> a ex:Product ;
+    ex:product "Task chair"^^xsd:string ;
+    ex:qtyOh 3 ;
+    ex:rl 5 ;
+    ex:sku "00621"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Sedia> ;
+    ex:unitPrice 149.00 .
+
+<https://example.org/products/id/Product/00622> a ex:Product ;
+    ex:eol "2025-12-31"^^xsd:date ;
+    ex:product "Stool"^^xsd:string ;
+    ex:qtyOh 0 ;
+    ex:rl 5 ;
+    ex:sku "00622"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Sedia> ;
+    ex:unitPrice 59.00 .
+
+<https://example.org/products/id/Product/00630> a ex:Product ;
+    ex:product "Footrest"^^xsd:string ;
+    ex:qtyOh 9 ;
+    ex:rl 8 ;
+    ex:sku "00630"^^xsd:string ;
+    ex:unitPrice 34.50 .
+
+<https://example.org/products/id/Product/00700> a ex:Product ;
+    ex:product "Desk, 120 cm"^^xsd:string ;
+    ex:qtyOh 4 ;
+    ex:rl 3 ;
+    ex:sku "00700"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Bordwerk> ;
+    ex:unitPrice 249.00 .
+
+<https://example.org/products/id/Product/00701> a ex:Product ;
+    ex:product "Desk, 160 cm"^^xsd:string ;
+    ex:qtyOh 2 ;
+    ex:rl 3 ;
+    ex:sku "00701"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Bordwerk> ;
+    ex:unitPrice 319.00 .
+
+<https://example.org/products/id/Product/00702> a ex:Product ;
+    ex:product "Desk frame"^^xsd:string ;
+    ex:qtyOh 0 ;
+    ex:rl 2 ;
+    ex:sku "00702"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Bordwerk> ;
+    ex:unitPrice 179.00 .
+
+<https://example.org/products/id/Product/00710> a ex:Product ;
+    ex:product "Shelf"^^xsd:string ;
+    ex:qtyOh 18 ;
+    ex:rl 10 ;
+    ex:sku "00710"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Bordwerk> ;
+    ex:unitPrice 74.00 .
+
+<https://example.org/products/id/Product/00711> a ex:Product ;
+    ex:product "Shelf bracket"^^xsd:string ;
+    ex:qtyOh 95 ;
+    ex:rl 60 ;
+    ex:sku "00711"^^xsd:string ;
+    ex:unitPrice 3.40 .
+
+<https://example.org/products/id/Product/00800> a ex:Product ;
+    ex:product "Monitor arm"^^xsd:string ;
+    ex:qtyOh 7 ;
+    ex:rl 6 ;
+    ex:sku "00800"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Klemm> ;
+    ex:unitPrice 84.00 .
+
+<https://example.org/products/id/Product/00801> a ex:Product ;
+    ex:product "Laptop stand"^^xsd:string ;
+    ex:qtyOh 22 ;
+    ex:rl 10 ;
+    ex:sku "00801"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Klemm> ;
+    ex:unitPrice 44.00 .
+
+<https://example.org/products/id/Product/00802> a ex:Product ;
+    ex:product "Cable tray"^^xsd:string ;
+    ex:qtyOh 5 ;
+    ex:rl 12 ;
+    ex:sku "00802"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Klemm> ;
+    ex:unitPrice 16.50 .
+
+<https://example.org/products/id/Product/00803> a ex:Product ;
+    ex:eol "2026-03-31"^^xsd:date ;
+    ex:product "Cable clips"^^xsd:string ;
+    ex:qtyOh 0 ;
+    ex:rl 80 ;
+    ex:sku "00803"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Klemm> ;
+    ex:unitPrice 2.90 .
+
+<https://example.org/products/id/Product/00900> a ex:Product ;
+    ex:product "Whiteboard"^^xsd:string ;
+    ex:qtyOh 1 ;
+    ex:rl 2 ;
+    ex:sku "00900"^^xsd:string ;
+    ex:unitPrice 119.00 .
+
+<https://example.org/products/id/Product/00901> a ex:Product ;
+    ex:product "Marker set"^^xsd:string ;
+    ex:qtyOh 55 ;
+    ex:rl 30 ;
+    ex:sku "00901"^^xsd:string ;
+    ex:supplier <https://example.org/products/id/Supplier/Papirhuset> ;
+    ex:unitPrice 8.40 .
+
+<https://example.org/products/id/Product/00902> a ex:Product ;
+    ex:product "Pinboard"^^xsd:string ;
+    ex:qtyOh 11 ;
+    ex:rl 6 ;
+    ex:sku "00902"^^xsd:string ;
+    ex:unitPrice 29.00 .
+
+<https://example.org/products/id/Supplier/Nordlys> a ex:Supplier ;
+    rdfs:label "Nordlys"^^xsd:string .
+
+<https://example.org/products/id/Supplier/Sedia> a ex:Supplier ;
+    rdfs:label "Sedia"^^xsd:string .
+
+<https://example.org/products/id/Supplier/Bordwerk> a ex:Supplier ;
+    rdfs:label "Bordwerk"^^xsd:string .
+
+<https://example.org/products/id/Supplier/Klemm> a ex:Supplier ;
+    rdfs:label "Klemm"^^xsd:string .
+
+<https://example.org/products/id/Supplier/Papirhuset> a ex:Supplier ;
+    rdfs:label "Papirhuset"^^xsd:string .
+

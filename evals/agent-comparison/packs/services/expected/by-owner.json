@@ -1,0 +1,78 @@
+[
+  {
+    "id": "avatars",
+    "owner_Team": "Team Cascade"
+  },
+  {
+    "id": "billing",
+    "owner_Team": "Team Aurora"
+  },
+  {
+    "id": "billing-export",
+    "owner_Team": "Team Meridian"
+  },
+  {
+    "id": "catalog",
+    "owner_Team": "Team Dune"
+  },
+  {
+    "id": "email",
+    "owner_Team": "Team Borealis"
+  },
+  {
+    "id": "flags",
+    "owner_Team": "Team Borealis"
+  },
+  {
+    "id": "fraud",
+    "owner_Team": "Team Aurora"
+  },
+  {
+    "id": "invoices",
+    "owner_Team": "Team Aurora"
+  },
+  {
+    "id": "labels",
+    "owner_Team": "Team Meridian"
+  },
+  {
+    "id": "login",
+    "owner_Team": "Team Cascade"
+  },
+  {
+    "id": "notify",
+    "owner_Team": "Team Borealis"
+  },
+  {
+    "id": "payments",
+    "owner_Team": "Team Aurora"
+  },
+  {
+    "id": "pricing",
+    "owner_Team": "Team Dune"
+  },
+  {
+    "id": "profile",
+    "owner_Team": "Team Cascade"
+  },
+  {
+    "id": "returns",
+    "owner_Team": "Team Meridian"
+  },
+  {
+    "id": "search",
+    "owner_Team": "Team Borealis"
+  },
+  {
+    "id": "shipping",
+    "owner_Team": "Team Meridian"
+  },
+  {
+    "id": "sitemap",
+    "owner_Team": "Team Borealis"
+  },
+  {
+    "id": "stock",
+    "owner_Team": "Team Dune"
+  }
+]

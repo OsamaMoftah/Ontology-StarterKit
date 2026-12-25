@@ -1,0 +1,47 @@
+@prefix ex: <https://example.org/services/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex: a owl:Ontology ;
+    rdfs:label "services"@en .
+
+ex:id a owl:DatatypeProperty ;
+    rdfs:label "id"@en ;
+    rdfs:domain ex:Service ;
+    rdfs:range xsd:string .
+
+ex:launched a owl:DatatypeProperty ;
+    rdfs:label "launched"@en ;
+    rdfs:domain ex:Service ;
+    rdfs:range xsd:date .
+
+ex:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain ex:Service ;
+    rdfs:range xsd:string .
+
+ex:owner a owl:ObjectProperty ;
+    rdfs:label "owner"@en ;
+    rdfs:domain ex:Service ;
+    rdfs:range ex:Team .
+
+ex:runsOn a owl:ObjectProperty ;
+    rdfs:label "runs_on"@en ;
+    rdfs:domain ex:Service ;
+    rdfs:range ex:Cluster .
+
+ex:tier a owl:DatatypeProperty ;
+    rdfs:label "tier"@en ;
+    rdfs:domain ex:Service ;
+    rdfs:range xsd:integer .
+
+ex:Cluster a owl:Class ;
+    rdfs:label "Cluster"@en .
+
+ex:Team a owl:Class ;
+    rdfs:label "Team"@en .
+
+ex:Service a owl:Class ;
+    rdfs:label "Service"@en .
+

@@ -1,0 +1,3 @@
+PREFIX ex: <https://example.org/services/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?team (COUNT(?s) AS ?services) WHERE { ?s a ex:Service ; ex:owner/rdfs:label ?team } GROUP BY ?team ORDER BY ?team

@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/products/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/products/id/Product/missing-key> a ex:Product .
+
+<https://example.org/products/id/Supplier/example> a ex:Supplier ;
+    rdfs:label "example"^^xsd:string .
+

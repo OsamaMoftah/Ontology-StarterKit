@@ -1,0 +1,49 @@
+@prefix ex: <https://example.org/products/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex: a owl:Ontology ;
+    rdfs:label "products"@en .
+
+ex:eol a owl:DatatypeProperty ;
+    rdfs:label "eol"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:date .
+
+ex:product a owl:DatatypeProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:qtyOh a owl:DatatypeProperty ;
+    rdfs:label "qty_oh"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:integer .
+
+ex:rl a owl:DatatypeProperty ;
+    rdfs:label "rl"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:integer .
+
+ex:sku a owl:DatatypeProperty ;
+    rdfs:label "sku"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:supplier a owl:ObjectProperty ;
+    rdfs:label "supplier"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range ex:Supplier .
+
+ex:unitPrice a owl:DatatypeProperty ;
+    rdfs:label "unit price"@en ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:decimal .
+
+ex:Supplier a owl:Class ;
+    rdfs:label "Supplier"@en .
+
+ex:Product a owl:Class ;
+    rdfs:label "Product"@en .
+

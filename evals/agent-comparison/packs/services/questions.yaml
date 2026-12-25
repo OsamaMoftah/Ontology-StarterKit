@@ -1,0 +1,46 @@
+- id: all-records
+  question: Which Service records exist?
+  query: queries/all-records.rq
+- id: record-details
+  question: What does the data say about one Service? A field that is left out is
+    unknown.
+  query: queries/record-details.rq
+  inputs:
+    id:
+      type: string
+      description: The id of the Service
+      example: payments
+- id: by-owner
+  question: What is the owner (Team) of each Service?
+  query: queries/by-owner.rq
+- id: with-owner
+  question: Which Service records have a given owner (Team)?
+  query: queries/with-owner.rq
+  inputs:
+    owner:
+      type: string
+      description: The owner to look for
+      example: Team Aurora
+- id: missing-owner
+  question: Which Service records have no owner?
+  query: queries/missing-owner.rq
+- id: by-runs-on
+  question: What is the runs_on (Cluster) of each Service?
+  query: queries/by-runs-on.rq
+- id: with-runs-on
+  question: Which Service records have a given runs_on (Cluster)?
+  query: queries/with-runs-on.rq
+  inputs:
+    runsOn:
+      type: string
+      description: The runs_on to look for
+      example: cluster-a
+- id: missing-runs-on
+  question: Which Service records have no runs_on?
+  query: queries/missing-runs-on.rq
+- id: critical-without-owner
+  question: Which tier 1 services, the most critical ones, have no owner on record?
+  query: queries/critical-without-owner.rq
+- id: services-per-owner
+  question: How many services does each team own?
+  query: queries/services-per-owner.rq

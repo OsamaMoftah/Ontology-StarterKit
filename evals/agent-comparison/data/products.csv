@@ -1,0 +1,25 @@
+sku;product;supplier;unit price;qty_oh;rl;eol
+00417;Desk lamp;Nordlys;39.90;12;10;
+00418;Floor lamp;Nordlys;89.00;0;4;
+00421;Clip lamp;Nordlys;19.90;35;15;
+00502;Notebook;;4.50;210;100;
+00503;Notebook, lined;Papirhuset;4.90;80;100;
+00504;Sketchbook;Papirhuset;9.80;64;40;
+00510;Pencil set;Papirhuset;7.20;0;50;2026-06-30
+00511;Eraser;;0.90;400;150;
+00620;Office chair;Sedia;189.00;6;5;
+00621;Task chair;Sedia;149.00;3;5;
+00622;Stool;Sedia;59.00;0;5;2025-12-31
+00630;Footrest;;34.50;9;8;
+00700;Desk, 120 cm;Bordwerk;249.00;4;3;
+00701;Desk, 160 cm;Bordwerk;319.00;2;3;
+00702;Desk frame;Bordwerk;179.00;0;2;
+00710;Shelf;Bordwerk;74.00;18;10;
+00711;Shelf bracket;;3.40;95;60;
+00800;Monitor arm;Klemm;84.00;7;6;
+00801;Laptop stand;Klemm;44.00;22;10;
+00802;Cable tray;Klemm;16.50;5;12;
+00803;Cable clips;Klemm;2.90;0;80;2026-03-31
+00900;Whiteboard;;119.00;1;2;
+00901;Marker set;Papirhuset;8.40;55;30;
+00902;Pinboard;;29.00;11;6;

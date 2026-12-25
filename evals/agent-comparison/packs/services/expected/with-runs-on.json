@@ -1,0 +1,34 @@
+[
+  {
+    "id": "billing",
+    "name": "Billing"
+  },
+  {
+    "id": "fraud",
+    "name": "Fraud Checks"
+  },
+  {
+    "id": "invoices",
+    "name": "Invoices"
+  },
+  {
+    "id": "login",
+    "name": "Login"
+  },
+  {
+    "id": "payments",
+    "name": "Payments API"
+  },
+  {
+    "id": "pricing",
+    "name": "Pricing"
+  },
+  {
+    "id": "reports",
+    "name": "Reports"
+  },
+  {
+    "id": "sessions",
+    "name": "Session Store"
+  }
+]

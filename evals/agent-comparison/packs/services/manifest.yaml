@@ -1,0 +1,34 @@
+id: services
+title: services
+version: 0.1.0
+ontology: ontology.ttl
+shapes: shapes.ttl
+data: data/valid.ttl
+questions: questions.yaml
+queries:
+  all-records: queries/all-records.rq
+  record-details: queries/record-details.rq
+  by-owner: queries/by-owner.rq
+  with-owner: queries/with-owner.rq
+  missing-owner: queries/missing-owner.rq
+  by-runs-on: queries/by-runs-on.rq
+  with-runs-on: queries/with-runs-on.rq
+  missing-runs-on: queries/missing-runs-on.rq
+  critical-without-owner: queries/critical-without-owner.rq
+  services-per-owner: queries/services-per-owner.rq
+expected:
+  all-records: expected/all-records.json
+  record-details: expected/record-details.json
+  by-owner: expected/by-owner.json
+  with-owner: expected/with-owner.json
+  missing-owner: expected/missing-owner.json
+  by-runs-on: expected/by-runs-on.json
+  with-runs-on: expected/with-runs-on.json
+  missing-runs-on: expected/missing-runs-on.json
+  critical-without-owner: expected/critical-without-owner.json
+  services-per-owner: expected/services-per-owner.json
+invalid:
+- data/invalid/missing-key.ttl
+sources: sources.yaml
+diagram: model.mmd
+license: unspecified; set this before sharing

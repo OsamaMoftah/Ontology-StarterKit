@@ -1,0 +1,35 @@
+- id: all-records
+  question: Which Product records exist?
+  query: queries/all-records.rq
+- id: record-details
+  question: What does the data say about one Product? A field that is left out is
+    unknown.
+  query: queries/record-details.rq
+  inputs:
+    sku:
+      type: string
+      description: The sku of the Product
+      example: '00417'
+- id: by-supplier
+  question: What is the supplier (Supplier) of each Product?
+  query: queries/by-supplier.rq
+- id: with-supplier
+  question: Which Product records have a given supplier (Supplier)?
+  query: queries/with-supplier.rq
+  inputs:
+    supplier:
+      type: string
+      description: The supplier to look for
+      example: Nordlys
+- id: missing-supplier
+  question: Which Product records have no supplier?
+  query: queries/missing-supplier.rq
+- id: missing-eol
+  question: Which Product records have no eol?
+  query: queries/missing-eol.rq
+- id: below-reorder-level
+  question: Which products have fallen below their reorder level, with the quantity on hand (qty_oh) and the reorder level (rl)?
+  query: queries/below-reorder-level.rq
+- id: being-phased-out
+  question: Which products are being phased out, and what is the last day we sell them (eol)?
+  query: queries/being-phased-out.rq

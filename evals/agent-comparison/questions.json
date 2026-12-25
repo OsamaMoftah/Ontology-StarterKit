@@ -1,0 +1,177 @@
+[
+  {
+    "number": 1,
+    "data": "services",
+    "question": "Who owns the Payments API?",
+    "answer": [
+      "Team Aurora"
+    ]
+  },
+  {
+    "number": 2,
+    "data": "services",
+    "question": "Who owns Reports?",
+    "answer": null
+  },
+  {
+    "number": 3,
+    "data": "services",
+    "question": "Which services does Team Meridian own?",
+    "answer": [
+      "billing-export",
+      "returns",
+      "shipping",
+      "labels"
+    ]
+  },
+  {
+    "number": 4,
+    "data": "services",
+    "question": "Which services have no owner on record?",
+    "answer": [
+      "reports",
+      "sessions",
+      "stock-sync",
+      "audit",
+      "exports"
+    ]
+  },
+  {
+    "number": 5,
+    "data": "services",
+    "question": "Which services does Team Auroa own?",
+    "answer": null
+  },
+  {
+    "number": 6,
+    "data": "services",
+    "question": "Which tier 1 services have no owner?",
+    "answer": [
+      "sessions"
+    ]
+  },
+  {
+    "number": 7,
+    "data": "services",
+    "question": "Which cluster does Stock Sync run on?",
+    "answer": null
+  },
+  {
+    "number": 8,
+    "data": "services",
+    "question": "On which date did Login launch?",
+    "answer": [
+      "2022-06-01"
+    ]
+  },
+  {
+    "number": 9,
+    "data": "services",
+    "question": "Who is on call for Billing?",
+    "answer": null
+  },
+  {
+    "number": 10,
+    "data": "services",
+    "question": "How many services does Team Borealis own?",
+    "answer": [
+      "5"
+    ]
+  },
+  {
+    "number": 11,
+    "data": "products",
+    "question": "What is the unit price of article 00417?",
+    "answer": [
+      "39.90"
+    ]
+  },
+  {
+    "number": 12,
+    "data": "products",
+    "question": "Who supplies the Notebook with article number 00502?",
+    "answer": null
+  },
+  {
+    "number": 13,
+    "data": "products",
+    "question": "Which products have no supplier on record?",
+    "answer": [
+      "00502",
+      "00511",
+      "00630",
+      "00711",
+      "00900",
+      "00902"
+    ]
+  },
+  {
+    "number": 14,
+    "data": "products",
+    "question": "Which products have fallen below their reorder level?",
+    "answer": [
+      "00418",
+      "00503",
+      "00510",
+      "00621",
+      "00622",
+      "00701",
+      "00702",
+      "00802",
+      "00803",
+      "00900"
+    ]
+  },
+  {
+    "number": 15,
+    "data": "products",
+    "question": "Which products are below their reorder level and are not being phased out?",
+    "answer": [
+      "00418",
+      "00503",
+      "00621",
+      "00701",
+      "00702",
+      "00802",
+      "00900"
+    ]
+  },
+  {
+    "number": 16,
+    "data": "products",
+    "question": "Which products are being phased out?",
+    "answer": [
+      "00510",
+      "00622",
+      "00803"
+    ]
+  },
+  {
+    "number": 17,
+    "data": "products",
+    "question": "On which date will we stop selling the Office chair?",
+    "answer": null
+  },
+  {
+    "number": 18,
+    "data": "products",
+    "question": "How many cable trays are in the warehouse?",
+    "answer": [
+      "5"
+    ]
+  },
+  {
+    "number": 19,
+    "data": "products",
+    "question": "How long does Klemm take to deliver?",
+    "answer": null
+  },
+  {
+    "number": 20,
+    "data": "products",
+    "question": "Which product has the highest unit price?",
+    "answer": [
+      "00701"
+    ]
+  }
+]
