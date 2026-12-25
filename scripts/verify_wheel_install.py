@@ -27,6 +27,11 @@ def verify(wheel: str | Path, examples: str | Path) -> None:
             str(python), "-c",
             "from ontology_starterkit.packs import load_pack; from ontology_starterkit.validation import run_named_query; print(run_named_query(load_pack('examples/hello-ontology'), 'manager'))",
         ], check=True, cwd=root)
+        # Without a checkout, the bundled pack and a new pack must both work.
+        elsewhere = root / "elsewhere"
+        elsewhere.mkdir()
+        for arguments in (["test", "hello-ontology"], ["init", "my-services"], ["test", "my-services"]):
+            subprocess.run([str(python), "-m", "ontology_starterkit", *arguments], check=True, cwd=elsewhere)
 
 
 def main() -> None:

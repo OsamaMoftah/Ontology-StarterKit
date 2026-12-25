@@ -27,6 +27,7 @@ Technical docs live next to the code:
 
 ## Learn
 
+- [Use your own data](learn/use-your-own-data.md) — create, test and serve a pack from a CSV.
 - [Learning path](learn/README.md) — ontology concepts, evidence, competency questions and SHACL.
 - [Glossary](glossary.md)
 

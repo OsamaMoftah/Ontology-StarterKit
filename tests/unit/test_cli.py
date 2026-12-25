@@ -47,3 +47,37 @@ def test_cli_validation_and_eval_fail_with_nonzero_status(tmp_path):
     expected.write_text('[{"person": "https://ontology-starterkit.dev/hello/maya", "personName": "Maya Chen"}]')
     evaluated = runner.invoke(app, ["eval", str(invalid_pack), "manager"])
     assert evaluated.exit_code != 0
+
+
+def test_cli_creates_and_tests_a_pack_from_csv(tmp_path):
+    source = tmp_path / "service.csv"
+    source.write_text("id,owner\npayments,Aurora\n", encoding="utf-8")
+    target = tmp_path / "catalog"
+    created = runner.invoke(app, ["init", str(target), "--csv", str(source), "--link", "owner=Team"])
+    assert created.exit_code == 0
+    assert "by-owner" in created.stdout
+    tested = runner.invoke(app, ["test", str(target), "--json"])
+    assert tested.exit_code == 0
+    assert json.loads(tested.stdout)["passed"] is True
+    (target / "expected/by-owner.json").write_text("[]")
+    broken = runner.invoke(app, ["test", str(target)])
+    assert broken.exit_code == 1
+    assert "FAIL  question by-owner" in broken.stdout
+
+
+def test_cli_tests_every_pack_in_a_directory():
+    result = runner.invoke(app, ["test", str(ROOT / "examples")])
+    assert result.exit_code == 0
+    assert "0 failed" in result.stdout
+
+
+def test_cli_reports_bad_links_and_missing_packs(tmp_path):
+    assert runner.invoke(app, ["init", str(tmp_path / "demo"), "--link", "owner"]).exit_code == 2
+    assert runner.invoke(app, ["test", str(tmp_path)]).exit_code == 2
+    assert runner.invoke(app, ["serve", str(tmp_path)]).exit_code == 2
+
+
+def test_cli_finds_a_named_example_from_any_directory(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "examples").mkdir()
+    assert runner.invoke(app, ["test", "hello-ontology"]).exit_code == 0

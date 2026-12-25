@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — create, test and serve
+
+- Added `ontokit init`, which drafts a complete pack from a CSV file or a small starter table.
+- Added `ontokit test`, which checks the rules, confirms that bad examples fail, and compares every answer. `--update` accepts reviewed changes.
+- Added `ontokit serve`, which starts the MCP server for one pack or a directory of packs. Tools now have descriptions, and `list_packs` returns each question in plain words.
+- The installed package now includes the hello pack, so it works without a checkout.
+- Rewrote the README around these commands. Planning, consulting and history pages stay in the documentation index.
+
 ## Unreleased — quick start and trust repairs
 
 - Added the missing `jsonschema` development dependency, so the README's `pytest` step works on a clean install.

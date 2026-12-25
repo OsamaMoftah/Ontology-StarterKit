@@ -14,6 +14,8 @@ import queue
 import time
 from typing import Any
 
+import yaml
+
 from .packs import Pack, PackError, discover_packs, load_pack
 from .validation import run_named_query, validate_pack
 
@@ -29,13 +31,15 @@ def _query_worker(pack_path: str, query_id: str, result_queue: Any, delay_second
         result_queue.put(("error", str(exc)))
 
 
+def _describe_queries(pack: Pack) -> list[dict[str, str]]:
+    questions = yaml.safe_load(pack.resolve(str(pack.manifest["questions"])).read_text(encoding="utf-8"))
+    text = {str(item["id"]): str(item.get("question", "")) for item in questions}
+    return [{"pack": pack.pack_id, "query": query_id, "question": text.get(query_id, "")} for query_id in pack.manifest["queries"]]
+
+
 def list_pack_tools(examples_root: str | Path) -> list[dict[str, str]]:
-    """Describe the safe tools exposed for each local pack."""
-    return [
-        {"pack": pack.pack_id, "query": query_id}
-        for pack in discover_packs(examples_root).values()
-        for query_id in pack.manifest.get("queries", {})
-    ]
+    """Describe every question the local packs can answer."""
+    return [item for pack in discover_packs(examples_root).values() for item in _describe_queries(pack)]
 
 
 def _bounded_pack_path(pack_path: str | Path, examples_root: str | Path | None) -> Path:
@@ -153,23 +157,44 @@ def run_query_tool(
     }
 
 
-def serve(examples_root: str | Path) -> None:
-    """Run a stdio MCP server when the optional dependency is installed."""
+def serve(examples_root: str | Path, *, only_pack: Pack | None = None) -> None:
+    """Run a stdio MCP server when the optional dependency is installed.
+
+    With ``only_pack``, sibling packs in the same directory stay hidden.
+    """
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:  # pragma: no cover - exercised by installation docs
-        raise RuntimeError("install ontology-starterkit[mcp] to run the MCP adapter") from exc
+        raise RuntimeError("the agent server needs the 'mcp' extra; install ontology-starterkit[mcp]") from exc
 
-    server = FastMCP("ontology-starterkit")
+    server = FastMCP(
+        "ontology-starterkit",
+        instructions=(
+            "Answers fixed, tested questions about an ontology. Call list_packs first, pick the question "
+            "that matches, then call query. If no question matches, say so instead of guessing. "
+            "Empty rows mean the data does not say; they are not a 'no'."
+        ),
+    )
     examples_root = Path(examples_root).resolve()
+
+    def locate(pack: str) -> Path:
+        """Accept a pack ID or its directory name, within the served scope."""
+        if only_pack is not None:
+            if pack not in {only_pack.pack_id, only_pack.root.name}:
+                raise PackError(f"unknown pack: {pack}; this server serves only {only_pack.pack_id}")
+            return only_pack.root
+        packs = discover_packs(examples_root)
+        return packs[pack].root if pack in packs else _bounded_pack_path(pack, examples_root)
 
     @server.tool()
     def list_packs() -> list[dict[str, str]]:
-        return list_pack_tools(examples_root)
+        """List the questions you can ask. Each item has the pack, the query ID and the question it answers."""
+        return _describe_queries(only_pack) if only_pack is not None else list_pack_tools(examples_root)
 
     @server.tool()
     def validate(pack_path: str) -> dict[str, object]:
-        return validate_pack_tool(pack_path, examples_root=examples_root)
+        """Check whether a pack's data follows its rules. Pass the pack value from list_packs."""
+        return validate_pack_tool(locate(pack_path), examples_root=examples_root)
 
     @server.tool()
     def query(
@@ -179,8 +204,12 @@ def serve(examples_root: str | Path) -> None:
         max_bytes: int = 64_000,
         timeout_seconds: float = 5.0,
     ) -> dict[str, Any]:
+        """Answer one listed question. Pass the pack and query values from list_packs.
+
+        Empty rows mean the data holds no answer, not that the answer is no.
+        """
         return run_query_tool(
-            pack_path,
+            locate(pack_path),
             query_id,
             examples_root=examples_root,
             max_rows=max_rows,

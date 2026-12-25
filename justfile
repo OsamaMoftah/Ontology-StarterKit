@@ -12,7 +12,7 @@ typecheck:
 
 validate:
     python -m ontology_starterkit.cli packs
-    for pack in examples/*; do python -m ontology_starterkit.cli validate "$pack"; done
+    python -m ontology_starterkit.cli test examples
 
 lessons:
     python scripts/verify_lesson_commands.py

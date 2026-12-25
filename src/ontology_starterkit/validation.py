@@ -87,7 +87,7 @@ def run_named_query(pack: Pack, query_id: str, *, data_path: str | None = None, 
     if parameters:
         raise PackError("query parameters are not supported by this offline runner")
     data = load_graph(pack.resolve(data_path or pack.manifest.get("data", "data.ttl")))
-    query = pack.resolve(str(queries[query_id])).read_text()
+    query = pack.resolve(str(queries[query_id])).read_text(encoding="utf-8")
     validate_named_query(query)
     rows: list[dict[str, str]] = []
     for result in data.query(query):

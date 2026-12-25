@@ -36,7 +36,7 @@ jobs:
       - name: Validate packs
         run: |
           ontokit packs
-          for pack in examples/*; do ontokit validate "$pack"; done
+          ontokit test examples
       - name: Check documentation links
         run: python scripts/check_links.py
       - name: Check public writing patterns

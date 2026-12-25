@@ -49,7 +49,7 @@ def load_pack(path: str | Path) -> Pack:
         raise PackError(f"pack requires manifest.yaml: {root}")
     Pack(root, {}).resolve("manifest.yaml")
     try:
-        manifest = yaml.safe_load(manifest_path.read_text()) or {}
+        manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
     except yaml.YAMLError as exc:
         raise PackError(f"invalid manifest YAML: {manifest_path}") from exc
     if not isinstance(manifest, dict):
@@ -86,7 +86,7 @@ def load_pack(path: str | Path) -> Pack:
             f"missing query={sorted(expected_ids - query_ids)}"
         )
     try:
-        questions = yaml.safe_load(Pack(root, manifest).resolve(str(manifest["questions"])).read_text()) or []
+        questions = yaml.safe_load(Pack(root, manifest).resolve(str(manifest["questions"])).read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         raise PackError("questions file is not valid YAML") from exc
     if not isinstance(questions, list) or not all(isinstance(item, dict) and item.get("id") and item.get("query") for item in questions):

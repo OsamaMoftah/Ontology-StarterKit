@@ -27,7 +27,7 @@ def load_expected(pack: Pack, query_id: str) -> list[dict[str, str]]:
     if not path:
         raise PackError(f"no expected output declared for query: {query_id}")
     try:
-        value: Any = json.loads(pack.resolve(str(path)).read_text())
+        value: Any = json.loads(pack.resolve(str(path)).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise PackError(f"could not read expected output for query: {query_id}") from exc
     if isinstance(value, dict) and isinstance(value.get("bindings"), list):

@@ -45,7 +45,7 @@ Install `pip install -e '.[mcp]'`. The adapter exposes pack listing, SHACL
 validation and manifest-declared named queries over stdio:
 
 ```bash
-python -c 'from ontology_starterkit.mcp_server import serve; serve("examples")'
+ontokit serve examples
 ```
 
 It does not accept arbitrary SPARQL or write to a graph. Each query call bounds

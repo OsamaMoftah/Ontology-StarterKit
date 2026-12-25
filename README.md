@@ -1,57 +1,36 @@
 # Ontology StarterKit
 
-![Ontology workshop hero](media/source/illustrations/ontology-workshop-hero.png)
+**Give your AI agent a tested vocabulary, not a guess.**
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Offline packs](https://img.shields.io/badge/core-offline--first-purple)](docs/learn/README.md)
+[![Python checks](https://github.com/OsamaMoftah/Ontology-StarterKit/actions/workflows/python-checks.yml/badge.svg)](https://github.com/OsamaMoftah/Ontology-StarterKit/actions/workflows/python-checks.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-> Build ontology-backed AI products. Start here.
+Turn a CSV into a small ontology, test it like code, and let Claude or any other MCP client ask it questions. It runs on your laptop, with no database and no API key.
 
-This starter repo shows how to add ontologies, knowledge graphs, and GraphRAG to AI products without prior semantic-web expertise.
+```console
+$ ontokit init catalog --csv services.csv --class Service --link owner=Team
+Created catalog with 3 questions: all-records, by-owner, missing-owner
 
-Start with the [10-minute offline path](docs/learn/README.md), browse the [visual gallery](media/gallery.md), run a [business ownership pack](examples/business-projects/README.md), a [life-science annotation pack](examples/life-science-annotations/README.md), or the [life-sciences consulting path](docs/consulting/README.md). Neo4j and LLM integrations are optional extensions.
+$ ontokit test catalog
+catalog
+  PASS  data follows the rules
+  PASS  rules reject data/invalid/missing-key.ttl
+  PASS  question all-records
+  PASS  question by-owner
+  PASS  question missing-owner
+5 passed, 0 failed
 
-The repo is opinionated:
+$ ontokit serve catalog      # your agent can now ask these questions
+```
 
-- Start with business value, not ontology purity.
-- Use modern AI tooling such as LangChain and Neo4j where it speeds adoption.
-- Governance, validation, and reproducibility are built into the CI.
-- Clearly distinguish between what is implemented today and what is planned next.
+## Why
 
-## What Is Implemented Today
+An agent that reads raw tables has to guess what a column means and which record you mean. An ontology writes that down: the kinds of things you have, how they connect, and what valid data looks like. This kit adds the part that is usually missing, which is tests.
 
-### For AI Engineers
+- **Rules** say what valid data looks like, and a bad example proves they work.
+- **Questions** are fixed queries with expected answers, so a change in meaning fails a test.
+- **Unknown stays unknown.** `missing-owner` lists what the data does not say.
 
-- [KG-RAG example](src/integrations/langchain/kg-rag/README.md): an experimental LangChain + Neo4j example. Regex checks are not a security boundary; use a database-enforced read-only account.
-- [Sample ontology assets](src/ontology/README.md): sample SHACL shapes and RDF data for validation exercises.
-- [Example packs](examples/hello-ontology/README.md): model, data, shapes, questions, expected outputs and evidence metadata.
-
-### For Product Managers
-
-- [ROI calculator](docs/for-product-managers/roi-calculator/README.md): ROI, NPV, and payback-period templates with fillable formulas.
-- [Decision framework](docs/for-product-managers/decision-framework.md): how to choose between RDF, property graphs, and hybrid vector-graph systems.
-- [Investment one-pager](docs/for-product-managers/investment-one-pager.md): a one-page template for pitching the investment.
-
-### For Founders and Small Teams
-
-- [30-day sprint guide](docs/for-startups/30-day-sprint.md): a 30-day plan from problem framing to launch.
-
-### Governance and Release
-
-- [Schema change review policy](docs/governance/schema-change-review.md): review expectations and compatibility guidance for ontology changes.
-- [Release process](docs/governance/release-process.md): release checklist, versioning rules, and note quality standards.
-
-### Learn and Apply
-
-- [Learning path](docs/learn/README.md)
-- [History of ontology in business, life sciences and AI](docs/history/README.md)
-- [Consulting use cases](docs/consulting/README.md)
-- [Visual assets](assets/README.md)
-- [Infographic lessons](docs/learn/infographics.md)
-- [Fictional workshop stories](docs/stories/README.md)
-- [Generated ontology references and authoring guide](docs/reference/authoring.md)
-- [LinkML workflow and adapter decision](docs/reference/linkml.md)
-- [Additional adapter and hybrid retrieval decision](docs/reference/adapter-decision.md)
-- [Quality/supply change-impact pack](examples/quality-supply-impact/README.md)
+An ontology does not stop an agent from making mistakes. It gives the agent defined terms and tested questions, and gives you something to check.
 
 ## Quick Start
 
@@ -62,83 +41,92 @@ git clone https://github.com/OsamaMoftah/Ontology-StarterKit.git
 cd Ontology-StarterKit
 ```
 
-### 2. Create a local environment
+### 2. Install
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e '.[dev]'
-cp .env.example .env
+pip install -e '.[mcp]'
 ```
 
-### 3. Run tests
+### 3. Create a pack from your data
 
 ```bash
+cat > services.csv <<'CSV'
+id,name,owner,launched
+payments,Payments API,Team Aurora,2025-03-01
+search,Search API,Team Borealis,2025-09-15
+reports,Reports,,2026-01-20
+CSV
+ontokit init catalog --csv services.csv --class Service --link owner=Team
+```
+
+`--link owner=Team` makes each owner a Team of its own instead of a piece of text. Leave out `--csv` to start from a small example.
+
+### 4. Test it
+
+```bash
+ontokit test catalog
+```
+
+The rules and expected answers are drafted from your rows, so read `catalog/shapes.ttl` and `catalog/expected/` before you rely on them.
+
+### 5. Ask a question
+
+```bash
+ontokit query catalog missing-owner
+```
+
+### 6. Work on the kit itself
+
+```bash
+pip install -e '.[dev]'
 pytest
 ```
 
-The core test run skips GraphRAG-only modules when their optional dependencies
-are absent. To exercise that adapter too, install `pip install -e '.[dev,graphrag]'`.
+## Connect an agent
 
-### 4. Run ontology validation locally
-
-```bash
-ontokit validate examples/hello-ontology
-```
-
-### 5. Run the offline competency query
+`ontokit serve` speaks MCP over standard input and output. For Claude Code, run this from the cloned folder:
 
 ```bash
-ontokit packs
-python - <<'PY'
-from ontology_starterkit.packs import load_pack
-from ontology_starterkit.validation import run_named_query
-pack = load_pack('examples/hello-ontology')
-print(run_named_query(pack, 'manager'))
-PY
+claude mcp add catalog -- "$PWD/.venv/bin/ontokit" serve "$PWD/catalog"
 ```
 
-### 6. Run the optional KG-RAG example
+Then ask: "Which services have no owner?" For Claude Desktop, Cursor and other clients, see [use your own data](docs/learn/use-your-own-data.md#connect-an-agent).
 
-```bash
-python3 src/integrations/langchain/kg-rag/graph_rag.py --allow-experimental-cypher --query "Who manages the team that works on the Alpha Project?"
-```
+The agent can list questions, run them and check the rules. It cannot write data or send its own queries.
 
-For a local Neo4j only, opt in to the pinned Compose service with
-`docker compose --profile services up -d`. Keep the default password local and
-replace it before any shared environment.
+## What is in a pack
 
-See the [documentation index](docs/README.md) for the full learning, consulting and engineering paths.
+| File | What it holds |
+| --- | --- |
+| `ontology.ttl` | Classes and relations, in OWL |
+| `shapes.ttl` | Rules for valid data, in SHACL |
+| `data/` | Your data, plus examples that must fail |
+| `questions.yaml`, `queries/` | Questions in plain words, and their SPARQL |
+| `expected/` | The answers each question must return |
+| `sources.yaml` | Where the data came from |
 
-## Repository Structure
+These are open W3C formats, so you can move a pack to a graph database later.
 
-```text
-Ontology-StarterKit/
-├── .github/workflows/            # CI workflows for tests and ontology validation
-├── docs/                         # Learn, history, consulting, PM and governance
-├── examples/                     # Self-contained domain packs
-├── media/                        # Manifest and generated diagrams
-├── scripts/                      # Deterministic visual/build helpers
-├── src/
-│   ├── integrations/langchain/   # LLM and graph integration examples
-│   └── ontology/                 # Sample ontology data and SHACL shapes
-└── tests/                        # Smoke tests for executable examples
-```
+## Examples
 
-## Project Positioning
+- [Hello ontology](examples/hello-ontology/README.md): people, teams and projects
+- [Business projects](examples/business-projects/README.md): who owns what
+- [Quality and supply impact](examples/quality-supply-impact/README.md): what a change affects
+- [Evidence room](examples/consulting-evidence-room/README.md): which claims are supported
+- [Life-science annotations](examples/life-science-annotations/README.md): evidence behind annotations
 
-This is a starter kit, not a framework. The offline examples run in the test suite; the Neo4j and LLM examples need their services and credentials. The default query path is manifest-declared named queries. Generated Cypher remains an explicitly opted-in experiment until a live, database-enforced read-only and cancellation benchmark passes.
+All example data is fictional.
 
-Read the [independent review and remaining upgrade work](docs/reviews/2026-09-16-luna-review.md) for the delivery status against the original plan.
+## Learn more
 
-## Current boundary
+- [Do you need an ontology?](docs/learn/when-do-you-need-an-ontology.md) and the [full learning path](docs/learn/README.md)
+- [Use your own data](docs/learn/use-your-own-data.md)
+- [All documentation](docs/README.md), including planning guides and optional Neo4j and LangChain examples
 
-The repository now ships deterministic teaching and consulting visuals, four
-multi-question packs, evidence-shaped answer helpers, and experimental optional
-adapters. Production deployments still need a service-specific security review,
-client-owned terminology licenses, domain reviewers, and live Neo4j/LLM
-acceptance tests.
+## Status
 
-## License
+This is an early starter kit. It suits learning, prototypes and small, reviewed datasets. Questions do not take inputs yet, and the server has no sign-in, so run it locally.
 
-Released under the [MIT License](LICENSE).
+[Contributions](CONTRIBUTING.md) are welcome. Released under the [MIT License](LICENSE).

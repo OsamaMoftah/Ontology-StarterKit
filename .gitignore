@@ -25,3 +25,7 @@ env/
 .DS_Store
 .vscode/
 .idea/
+
+# README Quick Start output
+/services.csv
+/catalog/

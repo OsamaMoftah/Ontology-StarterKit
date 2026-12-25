@@ -35,6 +35,9 @@ ontokit = "ontology_starterkit.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/ontology_starterkit"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"examples/hello-ontology" = "ontology_starterkit/bundled/hello-ontology"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
