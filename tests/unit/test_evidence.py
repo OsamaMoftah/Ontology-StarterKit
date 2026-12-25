@@ -52,7 +52,7 @@ def test_verified_answer_requires_actual_graph_paths():
     triple = (URIRef("urn:maya"), URIRef("urn:name"), URIRef("urn:maya-name"))
     graph.add(triple)
     result = build_verified_answer("Maya", ["claim-1"], graph, {"claim-1": (triple,)}, "demo@1", source_records={"claim-1": "crm-7"}, source_spans={"claim-1": "p1:4-8"})
-    assert result.status == "supported"
+    assert result.status == "unverified"
     assert result.graph_path_valid is True
     assert result.source_records == (("claim-1", "crm-7"),)
     assert result.source_support == "unverified"
@@ -76,7 +76,7 @@ def test_build_verified_answer_never_infers_review_from_fabricated_source_metada
         source_spans={"claim-1": "missing-document@0:999999"},
     )
 
-    assert result.status == "supported"
+    assert result.status == "unverified"
     assert result.graph_path_valid is True
     assert result.source_support == "unverified"
     assert result.source_span_valid is False
