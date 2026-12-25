@@ -48,7 +48,7 @@ validation and manifest-declared named queries over stdio:
 ontokit serve examples
 ```
 
-It does not accept arbitrary SPARQL or write to a graph. Each query call bounds
+It does not accept arbitrary SPARQL or write to a graph. Input values are type-checked and bound as RDF terms, not pasted into the query. Each query call bounds
 rows, response bytes, and the local worker deadline. The query runs in a fresh
 spawned process, which is terminated and reaped at the deadline; the isolation
 benchmark checks that repeated timeouts leave no worker accumulation:

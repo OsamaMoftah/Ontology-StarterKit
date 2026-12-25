@@ -30,7 +30,7 @@ def verify(wheel: str | Path, examples: str | Path) -> None:
         # Without a checkout, the bundled pack and a new pack must both work.
         elsewhere = root / "elsewhere"
         elsewhere.mkdir()
-        for arguments in (["test", "hello-ontology"], ["init", "my-services"], ["test", "my-services"]):
+        for arguments in (["test", "hello-ontology"], ["init", "my-services"], ["test", "my-services"], ["query", "my-services", "record-details", "--input", "id=payments", "--evidence"]):
             subprocess.run([str(python), "-m", "ontology_starterkit", *arguments], check=True, cwd=elsewhere)
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 import re
 
 import yaml
@@ -39,6 +39,11 @@ class Pack:
         if not candidate.exists():
             raise PackError(f"manifest path does not exist: {relative}")
         return candidate
+
+    def questions(self) -> list[dict[str, Any]]:
+        """Read the plain-words questions declared by the pack."""
+        value = yaml.safe_load(self.resolve(str(self.manifest["questions"])).read_text(encoding="utf-8")) or []
+        return cast("list[dict[str, Any]]", value)
 
 
 def load_pack(path: str | Path) -> Pack:
@@ -86,13 +91,17 @@ def load_pack(path: str | Path) -> Pack:
             f"missing query={sorted(expected_ids - query_ids)}"
         )
     try:
-        questions = yaml.safe_load(Pack(root, manifest).resolve(str(manifest["questions"])).read_text(encoding="utf-8")) or []
+        questions = Pack(root, manifest).questions()
     except yaml.YAMLError as exc:
         raise PackError("questions file is not valid YAML") from exc
     if not isinstance(questions, list) or not all(isinstance(item, dict) and item.get("id") and item.get("query") for item in questions):
         raise PackError("questions must be a list of records with id and query")
     if {str(item["id"]) for item in questions} != query_ids:
         raise PackError("questions IDs must match manifest query IDs")
+    from .inputs import question_inputs  # inputs.py builds on this module
+
+    for question in questions:
+        question_inputs(question)
     invalid = manifest.get("invalid", [])
     if not isinstance(invalid, list) or not all(isinstance(value, str) for value in invalid):
         raise PackError("manifest field must be a list of paths: invalid")

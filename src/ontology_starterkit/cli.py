@@ -7,6 +7,7 @@ from pathlib import Path
 
 import typer
 
+from .answers import answer_question
 from .evals import evaluate_query
 from .pack_tests import run_pack_tests, update_expected
 from .packs import Pack, PackError, discover_packs, load_pack
@@ -39,6 +40,16 @@ def _parse_links(values: list[str]) -> dict[str, str]:
             raise typer.BadParameter(f"use COLUMN=Class, for example owner=Team; got {value!r}")
         links[column.strip()] = class_name.strip()
     return links
+
+
+def _parse_inputs(values: list[str]) -> dict[str, object]:
+    inputs: dict[str, object] = {}
+    for item in values:
+        name, separator, value = item.partition("=")
+        if not separator or not name.strip():
+            raise typer.BadParameter(f"use NAME=VALUE, for example id=payments; got {item!r}")
+        inputs[name.strip()] = value
+    return inputs
 
 
 @app.command("init")
@@ -141,14 +152,20 @@ def validate_pack(pack_path: Path) -> None:
 
 
 @app.command("query")
-def query_pack(pack_path: Path, query_id: str) -> None:
+def query_pack(
+    pack_path: Path,
+    query_id: str,
+    values: list[str] = typer.Option([], "--input", help="A value the question needs, as NAME=VALUE. Repeatable."),
+    evidence: bool = typer.Option(False, "--evidence", help="Also show the statements behind each row, notes and sources."),
+) -> None:
     """Run a named competency question from a pack."""
     try:
         pack = load_pack(_pack_path(pack_path))
-        rows = run_named_query(pack, query_id)
+        inputs = _parse_inputs(values)
+        result = answer_question(pack, query_id, inputs) if evidence else run_named_query(pack, query_id, inputs=inputs)
     except PackError as exc:
         raise typer.BadParameter(str(exc)) from exc
-    typer.echo(json.dumps(rows, indent=2))
+    typer.echo(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 @app.command("eval")

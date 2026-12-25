@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 import json
 
 from .evals import evaluate_query
+from .inputs import example_inputs
 from .packs import Pack, PackError
 from .validation import run_named_query, validate_pack
 
@@ -62,7 +63,7 @@ def update_expected(pack: Pack) -> list[str]:
     for query_id, relative in pack.manifest["expected"].items():
         if evaluate_query(pack, query_id)["passed"]:
             continue
-        rows = run_named_query(pack, query_id)
+        rows = run_named_query(pack, query_id, inputs=example_inputs(pack, query_id))
         current = json.loads(pack.resolve(relative).read_text(encoding="utf-8"))
         pending.append((query_id, {**current, "bindings": rows} if isinstance(current, dict) else rows))
     for query_id, document in pending:

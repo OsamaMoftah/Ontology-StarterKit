@@ -75,7 +75,10 @@ The rules and expected answers are drafted from your rows, so read `catalog/shap
 
 ```bash
 ontokit query catalog missing-owner
+ontokit query catalog record-details --input id=payments --evidence
 ```
+
+`--evidence` adds the statements in your data that produced each row.
 
 ### 6. Work on the kit itself
 
@@ -92,9 +95,9 @@ pytest
 claude mcp add catalog -- "$PWD/.venv/bin/ontokit" serve "$PWD/catalog"
 ```
 
-Then ask: "Which services have no owner?" For Claude Desktop, Cursor and other clients, see [use your own data](docs/learn/use-your-own-data.md#connect-an-agent).
+Then ask: "Who owns the payments service?" or "Which services have no owner?" For Claude Desktop, Cursor and other clients, see [use your own data](docs/learn/use-your-own-data.md#connect-an-agent).
 
-The agent can list questions, run them and check the rules. It cannot write data or send its own queries.
+Each answer comes with the statements behind it and the source of the data. The agent can list questions, fill in their inputs and check the rules. It cannot write data or send its own queries.
 
 ## What is in a pack
 
@@ -127,6 +130,6 @@ All example data is fictional.
 
 ## Status
 
-This is an early starter kit. It suits learning, prototypes and small, reviewed datasets. Questions do not take inputs yet, and the server has no sign-in, so run it locally.
+This is an early starter kit. It suits learning, prototypes and small, reviewed datasets. Evidence shows what your data says, not that it is right. The server has no sign-in, so run it locally.
 
 [Contributions](CONTRIBUTING.md) are welcome. Released under the [MIT License](LICENSE).

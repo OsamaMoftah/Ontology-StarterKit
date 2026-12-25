@@ -7,6 +7,7 @@ import yaml
 from ontology_starterkit.pack_tests import run_pack_tests, update_expected
 from ontology_starterkit.packs import PackError, load_pack
 from ontology_starterkit.scaffold import create_pack
+from ontology_starterkit.validation import run_named_query
 
 
 def _pack(tmp_path, text, name="demo", encoding="utf-8", **options):
@@ -23,7 +24,7 @@ def test_starter_pack_passes_its_own_tests(tmp_path):
     pack = load_pack(create_pack(tmp_path / "my-services"))
     results = run_pack_tests(pack)
     assert all(result.passed for result in results)
-    assert set(pack.manifest["queries"]) == {"all-records", "by-owner", "missing-owner"}
+    assert set(pack.manifest["queries"]) == {"all-records", "record-details", "by-owner", "with-owner", "missing-owner"}
     assert _expected(pack, "missing-owner") == [{"id": "reports", "name": "Reports"}]
 
 
@@ -99,9 +100,9 @@ def test_pack_tests_catch_a_changed_answer_and_update_accepts_it(tmp_path):
     data = pack.root / "data/valid.ttl"
     data.write_text(data.read_text(encoding="utf-8").replace("Payments API", "Billing API"), encoding="utf-8")
     failed = [result for result in run_pack_tests(pack) if not result.passed]
-    assert [result.name for result in failed] == ["question all-records"]
+    assert [result.name for result in failed] == ["question all-records", "question record-details", "question with-owner"]
     assert "Billing API" in failed[0].detail
-    assert update_expected(pack) == ["all-records"]
+    assert update_expected(pack) == ["all-records", "record-details", "with-owner"]
     assert all(result.passed for result in run_pack_tests(pack))
 
 
@@ -147,3 +148,19 @@ def test_separators_inside_quotes_do_not_confuse_detection(tmp_path, separator):
 def test_a_ragged_comma_file_still_gets_a_clear_error(tmp_path):
     with pytest.raises(PackError, match="data row 2 has 2 cells; the header has 3"):
         _pack(tmp_path, "id,name,note\na,x,y\nb,z\n")
+
+
+def test_details_question_reads_one_record_and_leaves_unknown_fields_out(tmp_path):
+    pack = load_pack(create_pack(tmp_path / "demo"))
+    assert run_named_query(pack, "record-details", inputs={"id": "reports"}) == [
+        {"id": "reports", "name": "Reports", "launched": "2026-01-20"}
+    ]
+    assert run_named_query(pack, "with-owner", inputs={"owner": "Team Borealis"}) == [{"id": "search", "name": "Search API"}]
+
+
+def test_input_questions_follow_the_key_type_and_self_links(tmp_path):
+    pack = _pack(tmp_path, "number,manager\n7,\n8,7\n", class_name="Person", links={"manager": "Person"})
+    assert run_named_query(pack, "record-details", inputs={"number": 8}) == [{"number": "8", "manager_Person": "7"}]
+    assert run_named_query(pack, "with-manager", inputs={"manager": "7"}) == [{"number": "8"}]
+    with pytest.raises(PackError, match="type integer"):
+        run_named_query(pack, "with-manager", inputs={"manager": "seven"})

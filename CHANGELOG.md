@@ -5,6 +5,9 @@
 - Added `ontokit init`, which drafts a complete pack from a CSV file or a small starter table.
 - Added `ontokit test`, which checks the rules, confirms that bad examples fail, and compares every answer. `--update` accepts reviewed changes.
 - Added `ontokit serve`, which starts the MCP server for one pack or a directory of packs. Tools now have descriptions, and `list_packs` returns each question in plain words.
+- Questions can take typed inputs, such as "What does the data say about this service?". Each input needs an example, which `ontokit test` runs. `ontokit init` drafts a details question and one question per link.
+- Answers now carry evidence: the statements in the data behind each row, notes on what they cannot show, and the sources. Agents always get it; on the command line, use `ontokit query --evidence`.
+- `run_named_query` takes `inputs` in place of `parameters`, which it always rejected.
 - The installed package now includes the hello pack, so it works without a checkout.
 - Rewrote the README around these commands. Planning, consulting and history pages stay in the documentation index.
 

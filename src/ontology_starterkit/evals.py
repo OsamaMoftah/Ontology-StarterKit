@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from typing import Any
 
+from .inputs import example_inputs
 from .packs import Pack, PackError
 from .validation import run_named_query
 
@@ -38,8 +39,11 @@ def load_expected(pack: Pack, query_id: str) -> list[dict[str, str]]:
 
 
 def evaluate_query(pack: Pack, query_id: str) -> dict[str, object]:
-    """Compare a named query with its fixture and return a JSON-safe report."""
-    actual = run_named_query(pack, query_id)
+    """Compare a named query with its fixture and return a JSON-safe report.
+
+    A question with inputs is run with its declared examples.
+    """
+    actual = run_named_query(pack, query_id, inputs=example_inputs(pack, query_id))
     expected = load_expected(pack, query_id)
     actual_set = Counter(tuple(sorted(row.items())) for row in actual)
     expected_set = Counter(tuple(sorted(row.items())) for row in expected)

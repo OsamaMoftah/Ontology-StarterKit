@@ -81,3 +81,14 @@ def test_cli_finds_a_named_example_from_any_directory(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "examples").mkdir()
     assert runner.invoke(app, ["test", "hello-ontology"]).exit_code == 0
+
+
+def test_cli_asks_a_question_with_an_input_and_shows_evidence():
+    path = str(ROOT / "examples/hello-ontology")
+    asked = runner.invoke(app, ["query", path, "project-manager", "--input", "project=Alpha Project", "--evidence"])
+    assert asked.exit_code == 0
+    answer = json.loads(asked.stdout)
+    assert answer["rows"][0]["personName"] == "Maya Chen"
+    assert any("manages" in statement[1] for statement in answer["evidence"][0])
+    assert runner.invoke(app, ["query", path, "project-manager"]).exit_code == 2
+    assert runner.invoke(app, ["query", path, "project-manager", "--input", "project"]).exit_code == 2

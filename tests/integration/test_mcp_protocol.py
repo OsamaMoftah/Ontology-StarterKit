@@ -95,3 +95,30 @@ def test_serve_accepts_a_pack_id_that_differs_from_its_directory(tmp_path):
                 assert len(result.structuredContent['rows']) == 2
 
     asyncio.run(asyncio.wait_for(exercise(), timeout=20))
+
+
+def test_agent_can_fill_in_an_input_and_read_the_evidence():
+    async def exercise():
+        params = StdioServerParameters(command=sys.executable, args=[
+            '-m', 'ontology_starterkit', 'serve', str(ROOT / 'examples' / 'hello-ontology'),
+        ])
+        async with stdio_client(params) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                listed = (await session.call_tool('list_packs', {})).structuredContent['result']
+                question = next(item for item in listed if item['query'] == 'project-manager')
+                assert question['inputs'][0]['name'] == 'project'
+                call = {'pack_path': question['pack'], 'query_id': question['query']}
+                given = {'project': question['inputs'][0]['example']}
+                answer = (await session.call_tool('query', {**call, 'inputs': given})).structuredContent
+                assert answer['rows'][0]['personName'] == 'Maya Chen'
+                assert len(answer['evidence'][0]) == 5
+                assert answer['sources']
+                unknown = (await session.call_tool('query', {**call, 'inputs': {'project': 'Beta'}})).structuredContent
+                assert unknown['rows'] == []
+                assert 'does not contain' in unknown['notes'][0]
+                missing = await session.call_tool('query', call)
+                assert missing.isError
+                assert 'needs inputs: project' in missing.content[0].text
+
+    asyncio.run(asyncio.wait_for(exercise(), timeout=20))

@@ -2,22 +2,28 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 from pyparsing import ParseResults
 
 from pyshacl import validate
-from rdflib import Graph, RDF
+from rdflib import RDF, XSD, Graph, Literal
 from rdflib.namespace import SH
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
+from rdflib.term import Identifier, Variable
 
+from .inputs import bind_inputs
 from .packs import Pack, PackError
 
 
-def validate_named_query(query: str) -> None:
-    """Accept one local SELECT; reject dataset loading and federated queries."""
+def validate_named_query(query: str) -> set[str]:
+    """Accept one local SELECT and return its variables.
+
+    Dataset loading and federated queries are rejected.
+    """
     try:
         parsed = parseQuery(query)
     except Exception as exc:
@@ -25,7 +31,11 @@ def validate_named_query(query: str) -> None:
     if parsed[1].name != "SelectQuery":
         raise PackError("named query must be a local read SELECT operation")
 
+    variables: set[str] = set()
+
     def inspect(value: Any) -> None:
+        if isinstance(value, Variable):
+            variables.add(str(value))
         if isinstance(value, CompValue):
             if value.name in {"ServiceGraphPattern", "DatasetClause"}:
                 raise PackError("named queries may only contain one local read operation; SERVICE and FROM are forbidden")
@@ -36,6 +46,7 @@ def validate_named_query(query: str) -> None:
                 inspect(item)
 
     inspect(parsed)
+    return variables
 
 
 @dataclass(frozen=True)
@@ -79,18 +90,35 @@ def validate_pack(pack: Pack, *, data_path: str | None = None) -> ValidationRepo
     return ValidationReport(bool(conforms), messages)
 
 
-def run_named_query(pack: Pack, query_id: str, *, data_path: str | None = None, parameters: dict[str, Any] | None = None) -> list[dict[str, str]]:
-    """Run a manifest-declared SPARQL query, with no arbitrary query input."""
+def open_question(pack: Pack, query_id: str, inputs: Mapping[str, object] | None = None, *, data_path: str | None = None) -> tuple[Graph, str, dict[str, Identifier]]:
+    """Load the data, the declared query and its checked inputs."""
     queries = pack.manifest.get("queries", {})
     if query_id not in queries:
         raise PackError(f"unknown named query: {query_id}")
-    if parameters:
-        raise PackError("query parameters are not supported by this offline runner")
-    data = load_graph(pack.resolve(data_path or pack.manifest.get("data", "data.ttl")))
+    terms = bind_inputs(pack, query_id, inputs)
     query = pack.resolve(str(queries[query_id])).read_text(encoding="utf-8")
-    validate_named_query(query)
-    rows: list[dict[str, str]] = []
-    for result in data.query(query):
-        row = cast(Any, result).asdict()
-        rows.append({str(variable): str(value) for variable, value in row.items()})
-    return rows
+    unused = sorted(set(terms) - validate_named_query(query))
+    if unused:
+        raise PackError(f"question {query_id} declares input {', '.join(unused)}, but its query has no variable with that name")
+    data = load_graph(pack.resolve(data_path or pack.manifest.get("data", "data.ttl")))
+    if any(isinstance(term, Literal) and term.datatype is None for term in terms.values()):
+        # "x" and "x"^^xsd:string are the same value in RDF 1.1, but RDFLib keeps them apart.
+        for subject, predicate, value in list(data):
+            if isinstance(value, Literal) and value.datatype == XSD.string:
+                data.remove((subject, predicate, value))
+                data.add((subject, predicate, Literal(str(value))))
+    return data, query, terms
+
+
+def query_rows(data: Graph, query: str, terms: Mapping[str, Identifier]) -> list[dict[str, Identifier]]:
+    """Run a checked query with its inputs bound to variables of the same name."""
+    return [
+        {str(variable): value for variable, value in cast(Any, result).asdict().items()}
+        for result in data.query(query, initBindings=dict(terms))
+    ]
+
+
+def run_named_query(pack: Pack, query_id: str, *, data_path: str | None = None, inputs: Mapping[str, object] | None = None) -> list[dict[str, str]]:
+    """Run a manifest-declared SPARQL query, with no arbitrary query input."""
+    data, query, terms = open_question(pack, query_id, inputs, data_path=data_path)
+    return [{name: str(value) for name, value in row.items()} for row in query_rows(data, query, terms)]

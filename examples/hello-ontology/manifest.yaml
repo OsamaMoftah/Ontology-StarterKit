@@ -7,12 +7,14 @@ data: data/valid.ttl
 questions: questions.yaml
 queries:
   manager: queries/manager.rq
+  project-manager: queries/project-manager.rq
   people: queries/people.rq
   teams: queries/teams.rq
   projects: queries/projects.rq
   evidence: queries/evidence.rq
 expected:
   manager: expected/manager.json
+  project-manager: expected/project-manager.json
   people: expected/people.json
   teams: expected/teams.json
   projects: expected/projects.json

@@ -24,6 +24,7 @@ from rdflib import OWL, RDF, RDFS, XSD, BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import SH
 import yaml
 
+from .inputs import example_inputs
 from .packs import PackError, load_pack
 from .validation import run_named_query, validate_pack
 
@@ -259,30 +260,72 @@ def _invalid(ns: Namespace, class_name: str, columns: Sequence[_Column]) -> Grap
     return graph
 
 
-def _questions(ns: Namespace, class_name: str, key: _Column, columns: Sequence[_Column]) -> list[tuple[str, str, str]]:
+@dataclass(frozen=True)
+class _Question:
+    id: str
+    text: str
+    query: str
+    inputs: Mapping[str, Mapping[str, str]] | None = None
+
+    def record(self) -> dict[str, object]:
+        inputs = {"inputs": {name: dict(spec) for name, spec in self.inputs.items()}} if self.inputs else {}
+        return {"id": self.id, "question": self.text, "query": f"queries/{self.id}.rq", **inputs}
+
+
+def _questions(ns: Namespace, class_name: str, key: _Column, columns: Sequence[_Column], rows: Sequence[Mapping[str, str]]) -> list[_Question]:
     # Property names never contain "_", so these variables cannot collide with a column.
     prefix = f"PREFIX ex: <{ns}>\nPREFIX rdfs: <{RDFS}>\n"
     base = f"?_record a ex:{class_name} ; ex:{key.prop} ?{key.prop} ."
     label = next((column for column in columns if column.prop in _LABEL_COLUMNS and column != key and not column.link), None)
     shown = f"?{key.prop}" + (f" ?{label.prop}" if label else "")
     extra = f" OPTIONAL {{ ?_record ex:{label.prop} ?{label.prop} . }}" if label else ""
-    questions = [("all-records", f"Which {class_name} records exist?", f"{prefix}SELECT {shown} WHERE {{ {base}{extra} }} ORDER BY ?{key.prop}\n")]
+    questions = [_Question("all-records", f"Which {class_name} records exist?", f"{prefix}SELECT {shown} WHERE {{ {base}{extra} }} ORDER BY ?{key.prop}\n")]
+    key_type = str(key.datatype).rpartition("#")[2]
+    details, variables = "", f"?{key.prop}"
+    for column in columns:
+        if column == key:
+            continue
+        variable = f"{column.prop}_{column.link}" if column.link else column.prop
+        value = f"?_{column.prop} . ?_{column.prop} {_label_path(column, class_name, key)} ?{variable}" if column.link else f"?{variable}"
+        details += f"\n  OPTIONAL {{ ?_record ex:{column.prop} {value} . }}"
+        variables += f" ?{variable}"
+    questions.append(_Question(
+        "record-details",
+        f"What does the data say about one {class_name}? A field that is left out is unknown.",
+        f"{prefix}SELECT {variables} WHERE {{\n  {base}{details}\n}}\n",
+        {key.prop: {"type": key_type, "description": f"The {key.header} of the {class_name}", "example": rows[0][key.header]}},
+    ))
     for column in columns:
         if column.link:
-            target_label = f"ex:{key.prop}" if column.link == class_name else "rdfs:label"
+            target_label = _label_path(column, class_name, key)
             variable = f"{column.prop}_{column.link}"
-            questions.append((
+            questions.append(_Question(
                 f"by-{_kebab(column.prop)}",
                 f"What is the {column.header} ({column.link}) of each {class_name}?",
                 f"{prefix}SELECT ?{key.prop} ?{variable} WHERE {{ {base} ?_record ex:{column.prop} ?_target . ?_target {target_label} ?{variable} . }} ORDER BY ?{key.prop}\n",
             ))
+            questions.append(_Question(
+                f"with-{_kebab(column.prop)}",
+                f"Which {class_name} records have a given {column.header} ({column.link})?",
+                f"{prefix}SELECT {shown} WHERE {{ {base}{extra} ?_record ex:{column.prop} ?_target . ?_target {target_label} ?{column.prop} . }} ORDER BY ?{key.prop}\n",
+                {column.prop: {
+                    "type": key_type if column.link == class_name else "string",
+                    "description": f"The {column.header} to look for",
+                    "example": next(row[column.header] for row in rows if row[column.header]),
+                }},
+            ))
         if not column.complete:
-            questions.append((
+            questions.append(_Question(
                 f"missing-{_kebab(column.prop)}",
                 f"Which {class_name} records have no {column.header}?",
                 f"{prefix}SELECT {shown} WHERE {{ {base}{extra} FILTER NOT EXISTS {{ ?_record ex:{column.prop} ?_missing . }} }} ORDER BY ?{key.prop}\n",
             ))
     return questions
+
+
+def _label_path(column: _Column, class_name: str, key: _Column) -> str:
+    """Name a linked record by its key, and any other linked thing by its label."""
+    return f"ex:{key.prop}" if column.link == class_name else "rdfs:label"
 
 
 def _diagram(class_name: str, columns: Sequence[_Column]) -> str:
@@ -326,7 +369,7 @@ def create_pack(
         raise PackError(f"key column {key!r} cannot also be a link")
     columns = _columns(headers, rows, links or {})
     key_column = next(column for column in columns if column.header == key)
-    questions = _questions(ns, name, key_column, columns)
+    questions = _questions(ns, name, key_column, columns, rows)
     title = target.name
 
     with tempfile.TemporaryDirectory(prefix="ontokit-init-") as directory:
@@ -338,17 +381,17 @@ def create_pack(
         _write_turtle(_invalid(ns, name, columns), draft / "data/invalid/missing-key.ttl")
         (draft / "queries").mkdir()
         (draft / "expected").mkdir()
-        for query_id, _, query in questions:
-            (draft / f"queries/{query_id}.rq").write_text(query, encoding="utf-8")
-            (draft / f"expected/{query_id}.json").write_text("[]\n", encoding="utf-8")
+        for question in questions:
+            (draft / f"queries/{question.id}.rq").write_text(question.query, encoding="utf-8")
+            (draft / f"expected/{question.id}.json").write_text("[]\n", encoding="utf-8")
         documents: dict[str, object] = {
-            "questions.yaml": [{"id": query_id, "question": question, "query": f"queries/{query_id}.rq"} for query_id, question, _ in questions],
+            "questions.yaml": [question.record() for question in questions],
             "sources.yaml": [{"id": "source-table", "title": source_title, "version": date.today().isoformat(), "license": "unspecified"}],
             "manifest.yaml": {
                 "id": pack_id, "title": title, "version": "0.1.0",
                 "ontology": "ontology.ttl", "shapes": "shapes.ttl", "data": "data/valid.ttl", "questions": "questions.yaml",
-                "queries": {query_id: f"queries/{query_id}.rq" for query_id, _, _ in questions},
-                "expected": {query_id: f"expected/{query_id}.json" for query_id, _, _ in questions},
+                "queries": {question.id: f"queries/{question.id}.rq" for question in questions},
+                "expected": {question.id: f"expected/{question.id}.json" for question in questions},
                 "invalid": ["data/invalid/missing-key.ttl"],
                 "sources": "sources.yaml", "diagram": "model.mmd", "license": "unspecified; set this before sharing",
             },
@@ -361,8 +404,11 @@ def create_pack(
         report = validate_pack(pack)
         if not report.conforms:
             raise PackError("the drafted pack does not pass its own rules: " + " ".join(report.messages))
-        for query_id, _, _ in questions:
-            rows_out = run_named_query(pack, query_id)
+        for question in questions:
+            query_id = question.id
+            rows_out = run_named_query(pack, query_id, inputs=example_inputs(pack, query_id))
+            if query_id == "record-details" and len(rows_out) != 1:
+                raise PackError(f"drafted query returned {len(rows_out)} records for one key")
             if query_id == "all-records" and len(rows_out) != len(rows):
                 raise PackError(f"drafted query returned {len(rows_out)} of {len(rows)} records")
             (draft / f"expected/{query_id}.json").write_text(json.dumps(rows_out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
