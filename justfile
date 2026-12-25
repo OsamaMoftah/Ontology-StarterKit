@@ -62,3 +62,9 @@ enterprise-down:
 
 services-down:
     docker compose --profile services down
+
+glossary:
+    python scripts/render_glossary.py
+
+site:
+    uvx --with-requirements requirements/site.lock mkdocs serve

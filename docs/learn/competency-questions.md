@@ -6,4 +6,4 @@ Keep exact expected bindings for deterministic queries. Add unsupported and miss
 
 ## Try, break, explain
 
-Run `python -m ontology_starterkit.cli eval examples/hello-ontology manager` and compare the rows with `expected/manager.json`. Break the question by asking for `does-not-exist`; the CLI returns an unknown named-query error rather than silently running arbitrary text. The evaluation checks the declared question and expected output; it does not measure whether the question is useful to a real decision maker.
+Run `ontokit eval examples/hello-ontology manager` and compare the rows with `expected/manager.json`. Break the question by asking for `does-not-exist`; the CLI returns an unknown named-query error rather than silently running arbitrary text. The evaluation checks the declared question and expected output; it does not measure whether the question is useful to a real decision maker.

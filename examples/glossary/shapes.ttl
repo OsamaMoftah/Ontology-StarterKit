@@ -1,0 +1,27 @@
+# A term needs a definition, an example and a related term. A source is optional.
+@prefix ex: <https://ontology-starterkit.dev/glossary/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:TermShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:term ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ex:source ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:definition ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:example ],
+        [ sh:class ex:Term ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:related ] ;
+    sh:targetClass ex:Term .
+

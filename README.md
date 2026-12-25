@@ -10,16 +10,18 @@ Turn a CSV into a small ontology, test it like code, and let Claude or any other
 
 ```console
 $ ontokit init catalog --csv services.csv --class Service --link owner=Team
-Created catalog with 3 questions: all-records, by-owner, missing-owner
+Created catalog with 5 questions: all-records, record-details, by-owner, with-owner, missing-owner
 
 $ ontokit test catalog
 catalog
   PASS  data follows the rules
   PASS  rules reject data/invalid/missing-key.ttl
   PASS  question all-records
+  PASS  question record-details
   PASS  question by-owner
+  PASS  question with-owner
   PASS  question missing-owner
-5 passed, 0 failed
+7 passed, 0 failed
 
 $ ontokit serve catalog      # your agent can now ask these questions
 ```
@@ -117,16 +119,19 @@ These are open W3C formats, so you can move a pack to a graph database later.
 ## Examples
 
 - [Hello ontology](examples/hello-ontology/README.md): people, teams and projects
+- [Glossary](examples/glossary/README.md): the words used here, as an ontology an agent can query
 - [Business projects](examples/business-projects/README.md): who owns what
 - [Quality and supply impact](examples/quality-supply-impact/README.md): what a change affects
 - [Evidence room](examples/consulting-evidence-room/README.md): which claims are supported
 - [Life-science annotations](examples/life-science-annotations/README.md): evidence behind annotations
 
-All example data is fictional.
+Apart from the glossary, all example data is fictional.
 
 ## Learn more
 
-- [Do you need an ontology?](docs/learn/when-do-you-need-an-ontology.md) and the [full learning path](docs/learn/README.md)
+- [Learn in six lessons](docs/learn/README.md), and look words up in the [glossary](docs/glossary.md)
+- [Do AI agents need an ontology?](docs/questions/do-ai-agents-need-an-ontology.md)
+- [Ontology or knowledge graph?](docs/questions/ontology-vs-knowledge-graph.md)
 - [Use your own data](docs/learn/use-your-own-data.md)
 - [All documentation](docs/README.md), including planning guides and optional Neo4j and LangChain examples
 

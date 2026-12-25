@@ -29,3 +29,6 @@ env/
 # README Quick Start output
 /services.csv
 /catalog/
+
+# Built documentation site
+/site/

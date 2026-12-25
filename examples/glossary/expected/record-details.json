@@ -1,0 +1,8 @@
+[
+  {
+    "term": "Agent",
+    "definition": "Software that uses a language model to choose and run steps, such as calling a tool, to reach a goal.",
+    "example": "Claude answering \"who owns payments?\" by running a named question.",
+    "related_Term": "Named question"
+  }
+]

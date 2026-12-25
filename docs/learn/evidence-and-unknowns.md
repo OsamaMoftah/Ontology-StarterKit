@@ -18,4 +18,4 @@ scientific and editorial review is tracked in
 
 ## Try, break, explain
 
-Run `python -m ontology_starterkit.cli eval examples/consulting-evidence-room claim-status` and inspect the explicit `has-evidence` and `no-evidence` rows. Then call `build_verified_answer` with a citation whose graph path is absent; it returns `insufficient-evidence` even when the caller supplied an entity ID. With a path that does exist, it returns `unverified`: a real path does not show that the answer text follows from it. This checks graph-path membership, not whether a source document is scientifically or legally authoritative.
+Run `ontokit eval examples/consulting-evidence-room claim-status` and inspect the explicit `has-evidence` and `no-evidence` rows. Then call `build_verified_answer` with a citation whose graph path is absent; it returns `insufficient-evidence` even when the caller supplied an entity ID. With a path that does exist, it returns `unverified`: a real path does not show that the answer text follows from it. This checks graph-path membership, not whether a source document is scientifically or legally authoritative.

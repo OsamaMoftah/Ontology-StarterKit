@@ -1,0 +1,178 @@
+@prefix ex: <https://ontology-starterkit.dev/glossary/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ontology-starterkit.dev/glossary/id/Term/GraphRAG> a ex:Term ;
+    ex:definition "Retrieval for a language model that uses a graph of linked items. It can use an ontology but does not need one."^^xsd:string ;
+    ex:example "Following links from a service to its team before writing an answer."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Knowledge%20graph> ;
+    ex:source "https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/"^^xsd:string ;
+    ex:term "GraphRAG"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/IRI> a ex:Term ;
+    ex:definition "A web-style address that identifies one thing across files and systems. Its label can change while the IRI stays the same."^^xsd:string ;
+    ex:example "https://example.org/id/Service/payments"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/RDF> ;
+    ex:source "https://www.w3.org/TR/rdf11-concepts/"^^xsd:string ;
+    ex:term "IRI"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Inference> a ex:Term ;
+    ex:definition "Deriving a new statement from existing statements and the model's axioms."^^xsd:string ;
+    ex:example "Maya is a Manager and every Manager is a Person, so Maya is a Person."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/OWL> ;
+    ex:source "https://www.w3.org/TR/owl2-overview/"^^xsd:string ;
+    ex:term "Inference"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Instance> a ex:Term ;
+    ex:definition "One particular thing of a class."^^xsd:string ;
+    ex:example "Team Aurora is an instance of Team."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Class> ;
+    ex:source "https://www.w3.org/TR/owl2-overview/"^^xsd:string ;
+    ex:term "Instance"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/MCP> a ex:Term ;
+    ex:definition "Model Context Protocol, an open standard for connecting agents to tools and data."^^xsd:string ;
+    ex:example "ontokit serve offers a pack's questions over MCP."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Agent> ;
+    ex:source "https://modelcontextprotocol.io/"^^xsd:string ;
+    ex:term "MCP"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Pack> a ex:Term ;
+    ex:definition "One folder in this kit holding a model, rules, data, questions and expected answers."^^xsd:string ;
+    ex:example "examples/hello-ontology"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Named%20question> ;
+    ex:term "Pack"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Property> a ex:Term ;
+    ex:definition "A named relation or attribute that connects a thing to another thing or to a value."^^xsd:string ;
+    ex:example "owner connects a Service to a Team."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Class> ;
+    ex:source "https://www.w3.org/TR/rdf11-concepts/"^^xsd:string ;
+    ex:term "Property"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/SPARQL> a ex:Term ;
+    ex:definition "The W3C query language for RDF data."^^xsd:string ;
+    ex:example "SELECT ?service WHERE { ?service ex:owner ex:Aurora }"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/RDF> ;
+    ex:source "https://www.w3.org/TR/sparql11-query/"^^xsd:string ;
+    ex:term "SPARQL"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Turtle> a ex:Term ;
+    ex:definition "A readable text format for RDF. Files end in .ttl."^^xsd:string ;
+    ex:example "ex:payments ex:owner ex:Aurora ."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/RDF> ;
+    ex:source "https://www.w3.org/TR/turtle/"^^xsd:string ;
+    ex:term "Turtle"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Agent> a ex:Term ;
+    ex:definition "Software that uses a language model to choose and run steps, such as calling a tool, to reach a goal."^^xsd:string ;
+    ex:example "Claude answering \"who owns payments?\" by running a named question."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Named%20question> ;
+    ex:term "Agent"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Closed-world%20assumption> a ex:Term ;
+    ex:definition "Reading missing information as false. Most databases and SHACL's required fields work this way."^^xsd:string ;
+    ex:example "No owner in the table means there is no owner."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Open-world%20assumption> ;
+    ex:term "Closed-world assumption"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Competency%20question> a ex:Term ;
+    ex:definition "A question the model must be able to answer, written down before the model is built and kept as a test."^^xsd:string ;
+    ex:example "Which services have no owner?"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Named%20question> ;
+    ex:term "Competency question"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Evidence> a ex:Term ;
+    ex:definition "The statements in the data that an answer rests on. It shows what the data says, not that the data is right."^^xsd:string ;
+    ex:example "payments owner Team Aurora"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Provenance> ;
+    ex:term "Evidence"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/OWL> a ex:Term ;
+    ex:definition "The W3C language for describing classes, relations and what follows from them."^^xsd:string ;
+    ex:example "Every Manager is a Person."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Ontology> ;
+    ex:source "https://www.w3.org/TR/owl2-overview/"^^xsd:string ;
+    ex:term "OWL"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Open-world%20assumption> a ex:Term ;
+    ex:definition "Reading missing information as unknown, not false. RDF and OWL work this way."^^xsd:string ;
+    ex:example "No owner in the data means the owner is unknown."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Closed-world%20assumption> ;
+    ex:source "https://www.w3.org/TR/owl2-primer/"^^xsd:string ;
+    ex:term "Open-world assumption"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Provenance> a ex:Term ;
+    ex:definition "A record of where a statement came from, how it was made and who was responsible."^^xsd:string ;
+    ex:example "Imported from services.csv on 1 March by the platform team."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Evidence> ;
+    ex:source "https://www.w3.org/TR/prov-o/"^^xsd:string ;
+    ex:term "Provenance"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/SHACL> a ex:Term ;
+    ex:definition "The W3C language for checking RDF data against rules."^^xsd:string ;
+    ex:example "Every Service must have exactly one id."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Shape> ;
+    ex:source "https://www.w3.org/TR/shacl/"^^xsd:string ;
+    ex:term "SHACL"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/SKOS> a ex:Term ;
+    ex:definition "The W3C vocabulary for word lists, taxonomies and thesauri."^^xsd:string ;
+    ex:example "Invoice is narrower than Document."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Taxonomy> ;
+    ex:source "https://www.w3.org/TR/skos-reference/"^^xsd:string ;
+    ex:term "SKOS"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Shape> a ex:Term ;
+    ex:definition "A set of SHACL rules for one kind of thing."^^xsd:string ;
+    ex:example "ServiceShape requires an id and allows one owner."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/SHACL> ;
+    ex:source "https://www.w3.org/TR/shacl/"^^xsd:string ;
+    ex:term "Shape"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Statement> a ex:Term ;
+    ex:definition "One fact with a subject, a predicate and an object. Also called a triple."^^xsd:string ;
+    ex:example "payments, owner, Team Aurora"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/RDF> ;
+    ex:source "https://www.w3.org/TR/rdf11-concepts/"^^xsd:string ;
+    ex:term "Statement"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Taxonomy> a ex:Term ;
+    ex:definition "Terms arranged from broad to narrow. It sorts things but does not describe other relations."^^xsd:string ;
+    ex:example "Document, then Invoice, then Credit note."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/SKOS> ;
+    ex:source "https://www.w3.org/TR/skos-reference/"^^xsd:string ;
+    ex:term "Taxonomy"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Class> a ex:Term ;
+    ex:definition "A kind of thing in the model."^^xsd:string ;
+    ex:example "Team is a class."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Ontology> ;
+    ex:source "https://www.w3.org/TR/owl2-overview/"^^xsd:string ;
+    ex:term "Class"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Knowledge%20graph> a ex:Term ;
+    ex:definition "Data stored as things and the links between them. An ontology can say what those things and links mean."^^xsd:string ;
+    ex:example "Services, teams and who owns what."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Ontology> ;
+    ex:term "Knowledge graph"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Named%20question> a ex:Term ;
+    ex:definition "A question in plain words tied to one fixed query and one expected answer. An agent can run it but cannot change it."^^xsd:string ;
+    ex:example "missing-owner"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Competency%20question> ;
+    ex:term "Named question"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/Ontology> a ex:Term ;
+    ex:definition "A shared, formal description of the kinds of things in a subject and how they connect."^^xsd:string ;
+    ex:example "Services, teams, and the rule that a team can own a service."^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Knowledge%20graph> ;
+    ex:source "https://www.w3.org/TR/owl2-overview/"^^xsd:string ;
+    ex:term "Ontology"^^xsd:string .
+
+<https://ontology-starterkit.dev/glossary/id/Term/RDF> a ex:Term ;
+    ex:definition "The W3C data model that writes every fact as a subject, a predicate and an object."^^xsd:string ;
+    ex:example "payments, owner, Team Aurora"^^xsd:string ;
+    ex:related <https://ontology-starterkit.dev/glossary/id/Term/Statement> ;
+    ex:source "https://www.w3.org/TR/rdf11-concepts/"^^xsd:string ;
+    ex:term "RDF"^^xsd:string .
+

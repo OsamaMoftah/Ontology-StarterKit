@@ -1,0 +1,68 @@
+name: Site
+
+on:
+  pull_request:
+    paths: ['docs/**', 'media/hero/**', 'mkdocs.yml', 'scripts/site_hooks.py', 'requirements/site.lock', '.github/workflows/site.yml']
+  push:
+    branches: [main]
+    paths: ['docs/**', 'media/hero/**', 'mkdocs.yml', 'scripts/site_hooks.py', 'requirements/site.lock', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+      - name: Build the site and fail on broken links
+        run: |
+          python -m pip install --require-hashes -r requirements/site.lock
+          mkdocs build --strict
+          ls site/assets/stylesheets/main.*.css site/assets/javascripts/bundle.*.js
+      - name: Check whether GitHub Pages is turned on
+        id: pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" --silent; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The site was built but not published. Turn on GitHub Pages with GitHub Actions as its source."
+          fi
+      - name: Upload the site
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the site
+        id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0

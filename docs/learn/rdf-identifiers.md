@@ -6,4 +6,4 @@ Avoid using a name as an identity key. A mapping from two source records to one 
 
 ## Try, break, explain
 
-Run `python -m ontology_starterkit.cli query examples/business-projects owner` to see stable IRIs in the result. Break the identity assumption by creating two source rows with the same display name; the entity-resolution exercise queues the collision rather than merging it. A stable IRI makes a reference repeatable, but it does not make a mapping correct without review.
+Run `ontokit query examples/business-projects owner` to see stable IRIs in the result. Break the identity assumption by creating two source rows with the same display name; the entity-resolution exercise queues the collision rather than merging it. A stable IRI makes a reference repeatable, but it does not make a mapping correct without review.
