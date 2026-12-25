@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — quick start and trust repairs
+
+- Added the missing `jsonschema` development dependency, so the README's `pytest` step works on a clean install.
+- `build_verified_answer` now returns `unverified` instead of `supported`; a valid graph path does not show that the answer follows from it. Use `assess_answer` for a reviewed `supported` status.
+- CI now runs the README Quick Start as written, and lock freshness moved to a weekly job so new upstream releases no longer fail unrelated pull requests.
+
 ## Unreleased — remaining upgrade implementation
 
 - Added bounded named Neo4j query templates, MCP output/deadline limits, real-protocol boundary tests, and replace-style seed deltas.

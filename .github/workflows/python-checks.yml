@@ -29,8 +29,6 @@ jobs:
           uv pip install --system -r "requirements/optional-py${LOCK_VERSION}.lock"
           uv pip install --system -e . --no-deps
           python -m pip install 'pytest-cov>=5,<8' 'ruff>=0.8,<1' 'mypy>=1.10,<2'
-      - name: Verify versioned lock freshness
-        run: python scripts/regenerate_locks.py --versioned-only --python-platform x86_64-unknown-linux-gnu
       - name: Lint
         run: ruff check .
       - name: Type check
@@ -67,6 +65,18 @@ jobs:
       - name: Verify LinkML generator from the locked optional environment
         if: matrix.python-version == '3.11'
         run: python scripts/verify_linkml_generator.py
+
+  readme-quickstart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+      - name: Run the README Quick Start as written
+        run: python scripts/verify_readme_quickstart.py
 
   locked-environments:
     name: locked-${{ matrix.profile }}-${{ matrix.python-version }}
