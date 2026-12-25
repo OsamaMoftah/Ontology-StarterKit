@@ -1,43 +1,53 @@
-# Infographic lessons
+# Diagrams you can reuse
 
-Use the gallery as a visual index, then run the matching pack command. The
-diagrams are concise; the text equivalents below carry the exact
-lesson for screen readers and readers working without images.
+Eight pictures for a talk, a workshop or a wiki page. They're under the MIT license, so take what you need. The text under each heading says the same thing in words.
 
-1. **One word, three meanings.** Sales, support, and finance can each mean a
-   different thing by Customer. Scope, exclusions, and a version turn a debate
-   into a reusable contract.
-2. **Glossary to graph.** A glossary names a concept. An ontology adds the
-   relations. A knowledge graph binds those relations to governed instances.
-3. **OWL versus SHACL.** Manager is a subclass of Person: Maya being a Manager entails
-   Maya being a Person. SHACL separately asks
-   whether the data has the fields required for publication.
-4. **Question to evidence.** A competency question becomes a named query,
-   rows, assertion paths, and a versioned answer. Every step is inspectable.
-5. **Unknown versus false.** An absent active flag is unknown. An explicit boolean
-   `active false` records a value for that property. It does not make every
-   claim about the project false.
-6. **Reuse before mint.** Search existing terms, inspect scope and license,
-   map differences, then create a new term only when reuse is unsafe.
-7. **Life-science evidence.** A gene-product annotation needs its evidence
-   code, reference, taxon, and review status to remain reproducible.
-8. **Term migration.** Deprecation needs a replacement, mapping, sunset date,
-   and retested queries so downstream users have a landing zone.
+## One word, three meanings
 
-The three consulting visuals add a value chain from strategy to market, a
-review room for supported/contested/unknown claims, and a pilot scorecard that
-shows hypothetical baseline and target values. These are teaching examples,
-not measured client results.
+Sales, support and finance all say "customer" and mean different things. Agree on scope before you count anything.
 
-Three additional consulting visuals make the review semantics concrete: [claim
-to source](../../media/exports/consulting-claim-to-source.svg) traces a source
-span and graph path; [identity crosswalk](../../media/exports/consulting-identity-crosswalk.svg)
-keeps collisions unresolved; [quality impact](../../media/exports/consulting-quality-impact.svg)
-separates suggested dependencies from an approved disposition. Each has a
-matching text exercise and editable YAML brief.
+![Diagram: One word, three meanings](../../media/exports/infographic-one-word-three-meanings.svg)
 
-Each lesson also has a dedicated portrait composition in `media/exports/mobile-*.svg`.
-The portrait files are designed for a 390px viewport and should be read with the
-text equivalent and the linked pack exercise. The YAML files under
-`media/source/infographics/` are editorial briefs; the Python renderers are the
-executable sources.
+## Glossary, ontology, graph
+
+A glossary names things. An ontology adds how they connect. A knowledge graph fills in the actual things.
+
+![Diagram: Glossary, ontology, graph](../../media/exports/infographic-vocabulary-ontology-graph.svg)
+
+## OWL and SHACL
+
+From "every manager is a person" and "Maya is a manager", OWL concludes that Maya is a person. SHACL checks whether Maya's record has the fields you require.
+
+![Diagram: OWL and SHACL](../../media/exports/infographic-owl-versus-shacl.svg)
+
+## From question to evidence
+
+A question becomes a fixed query, the query returns rows, and each row points back to statements in the data.
+
+![Diagram: From question to evidence](../../media/exports/infographic-question-to-evidence.svg)
+
+## Unknown or false?
+
+A missing "active" field means nobody recorded it. "active: false" means somebody did. Treat them differently.
+
+![Diagram: Unknown or false?](../../media/exports/infographic-unknown-versus-false.svg)
+
+## Reuse before you invent
+
+Look for an existing term first. Check its meaning and its licence, and create your own only if neither fits.
+
+![Diagram: Reuse before you invent](../../media/exports/infographic-reuse-before-mint.svg)
+
+## A finding needs its context
+
+A statement about a protein is only useful with its species, its kind of evidence, its reference and its review status.
+
+![Diagram: A finding needs its context](../../media/exports/infographic-life-science-evidence.svg)
+
+## Retiring a term
+
+Say what replaces it, set a date, and run every question again before you remove it.
+
+![Diagram: Retiring a term](../../media/exports/infographic-term-migration.svg)
+
+There are more in the [visual gallery](../../media/gallery.md), including tall versions for phones.

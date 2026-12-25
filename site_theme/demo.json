@@ -1,0 +1,157 @@
+[
+  {
+    "question": "Who owns the Payments API?",
+    "reply": "Team Aurora.",
+    "command": "ontokit query catalog record-details --input id=payments --evidence",
+    "records": [
+      "payments"
+    ],
+    "row": {
+      "id": "payments",
+      "name": "Payments API",
+      "owner_Team": "Team Aurora",
+      "launched": "2025-03-01"
+    },
+    "evidence": [
+      [
+        "payments",
+        "type",
+        "Service"
+      ],
+      [
+        "payments",
+        "id",
+        "payments"
+      ],
+      [
+        "payments",
+        "launched",
+        "2025-03-01"
+      ],
+      [
+        "payments",
+        "name",
+        "Payments API"
+      ],
+      [
+        "payments",
+        "owner",
+        "Team Aurora"
+      ],
+      [
+        "Team Aurora",
+        "label",
+        "Team Aurora"
+      ]
+    ],
+    "notes": []
+  },
+  {
+    "question": "Who owns Reports?",
+    "reply": "The data doesn't say.",
+    "command": "ontokit query catalog record-details --input id=reports --evidence",
+    "records": [
+      "reports"
+    ],
+    "row": {
+      "id": "reports",
+      "name": "Reports",
+      "launched": "2026-01-20"
+    },
+    "evidence": [
+      [
+        "reports",
+        "type",
+        "Service"
+      ],
+      [
+        "reports",
+        "id",
+        "reports"
+      ],
+      [
+        "reports",
+        "launched",
+        "2026-01-20"
+      ],
+      [
+        "reports",
+        "name",
+        "Reports"
+      ]
+    ],
+    "notes": []
+  },
+  {
+    "question": "What does Team Borealis own?",
+    "reply": "The Search API.",
+    "command": "ontokit query catalog with-owner --input owner=\"Team Borealis\" --evidence",
+    "records": [
+      "search"
+    ],
+    "row": {
+      "id": "search",
+      "name": "Search API"
+    },
+    "evidence": [
+      [
+        "search",
+        "type",
+        "Service"
+      ],
+      [
+        "search",
+        "id",
+        "search"
+      ],
+      [
+        "search",
+        "name",
+        "Search API"
+      ],
+      [
+        "search",
+        "owner",
+        "Team Borealis"
+      ],
+      [
+        "Team Borealis",
+        "label",
+        "Team Borealis"
+      ]
+    ],
+    "notes": []
+  },
+  {
+    "question": "Which services have no owner?",
+    "reply": "One: Reports.",
+    "command": "ontokit query catalog missing-owner --evidence",
+    "records": [
+      "reports"
+    ],
+    "row": {
+      "id": "reports",
+      "name": "Reports"
+    },
+    "evidence": [
+      [
+        "reports",
+        "type",
+        "Service"
+      ],
+      [
+        "reports",
+        "id",
+        "reports"
+      ],
+      [
+        "reports",
+        "name",
+        "Reports"
+      ]
+    ],
+    "notes": [
+      "This question also checks that something is missing from the data. No statement can show that, so the evidence covers only the rest."
+    ]
+  }
+]

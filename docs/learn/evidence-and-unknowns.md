@@ -1,21 +1,74 @@
 # Evidence and unknown answers
 
-An answer should identify the assertions that support it, the data version and the limitations. If no supporting assertion is retrieved, return “Insufficient evidence in this dataset.” Do not turn absence into a negative fact and do not let a language model invent a citation.
+"Who owns Reports?" has a tempting wrong answer: nobody. The table doesn't say that. It says nothing, and an agent that reports a gap as a fact will sooner or later mislead someone.
 
-Use `ontology_starterkit.evidence.build_answer` for this contract. It rejects evidence IDs outside the retrieved set and deduplicates citations.
+## Ask about the gap
 
-The helper returns `unverified` for cited text: ID membership and supplied paths
-do not establish that the text follows from the graph or its source records.
-It returns `insufficient-evidence` when citations or requested paths are missing.
-For a reviewed evaluation set, `assess_answer` keeps citation membership, graph
-path validity, source review (`supported`, `unknown`, `conflicting`, or `stale`),
-and answer correctness as separate fields. See
-[`expected/evidence-assessment.json`](../../examples/consulting-evidence-room/expected/evidence-assessment.json).
-Offset spans use `source-id@start:end` and are checked against the supplied
-source document before a record can claim verified source support. External
-scientific and editorial review is tracked in
-[`domain-review-register.yaml`](../reviews/domain-review-register.yaml).
+```bash
+ontokit query catalog record-details --input id=reports --evidence
+```
 
-## Try, break, explain
+```json
+{
+  "pack": "catalog",
+  "version": "0.1.0",
+  "query": "record-details",
+  "inputs": {
+    "id": "reports"
+  },
+  "rows": [
+    {
+      "id": "reports",
+      "name": "Reports",
+      "launched": "2026-01-20"
+    }
+  ],
+  "evidence": [
+...
+  ],
+  "notes": [],
+...
+}
+```
 
-Run `ontokit eval examples/consulting-evidence-room claim-status` and inspect the explicit `has-evidence` and `no-evidence` rows. Then call `build_verified_answer` with a citation whose graph path is absent; it returns `insufficient-evidence` even when the caller supplied an entity ID. With a path that does exist, it returns `unverified`: a real path does not show that the answer text follows from it. This checks graph-path membership, not whether a source document is scientifically or legally authoritative.
+There's no owner in the row. The kit leaves the field out, and doesn't fill it with "none" or an empty string. `evidence` lists the statements in your data that produced the row, so you can check them.
+
+## Three kinds of nothing
+
+They look alike and mean different things:
+
+| You ask | You get | It means |
+| --- | --- | --- |
+| Who owns Reports? | A row without an owner | We know the service. Its owner isn't recorded. |
+| What does Team Auroa own? | No rows, and a note | That name isn't in the data. Check the spelling. |
+| Which services launched before 2020? | No rows | Nothing in the data matches |
+
+Try the misspelled one:
+
+```bash
+ontokit query catalog with-owner --input owner="Team Auroa" --evidence
+```
+
+```json
+{
+...
+  "rows": [],
+  "evidence": [],
+  "notes": [
+    "The data does not contain owner 'Team Auroa'. Check the spelling before you treat this as an answer."
+  ],
+...
+}
+```
+
+An agent connected to the pack gets these notes too, and is asked to pass them on.
+
+## What evidence can't tell you
+
+Evidence shows what the data says. It doesn't show that the data is right. If the CSV names the wrong team, you'll get the wrong team, with evidence.
+
+It also can't show you something that isn't there. Ask `missing-owner`, and the kit cites the record it found, then adds a note that no statement can prove a gap.
+
+Specialists call this the open-world assumption: what isn't stated is unknown, not false. Most databases assume the opposite, which is fine for a payroll and risky for an org chart that nobody has updated since spring.
+
+Next: [use your own data](use-your-own-data.md).

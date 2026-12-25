@@ -1,31 +1,32 @@
-# Learn ontologies by running them
+# Learn ontologies in six short lessons
 
-Six short lessons take you from "do I need one?" to an agent that answers from your own data. You need the kit installed, but no database and no API key.
+You'll take a table of three services, turn it into a tested ontology, and end up with an agent that answers from your own data. Each lesson takes a few minutes, and all six use the same example.
 
-1. [When do you need an ontology?](when-do-you-need-an-ontology.md)
-2. [Classes, instances and relations](classes-instances-relations.md)
-3. [Competency questions](competency-questions.md)
-4. [OWL and SHACL](owl-versus-shacl.md)
-5. [Evidence and unknown answers](evidence-and-unknowns.md)
-6. [Use your own data and connect an agent](use-your-own-data.md)
+You need Python 3.10 or later and a terminal. You don't need a database, an API key or any background in logic.
 
-Each lesson has a command to run, something to break, and a note on what the result does not prove. Look up any word in the [glossary](../glossary.md).
+1. [Do you need an ontology?](when-do-you-need-an-ontology.md) Decide, then set up the example.
+2. [Classes, instances and relations](classes-instances-relations.md) Read what the kit wrote.
+3. [Competency questions](competency-questions.md) Write a question and test its answer.
+4. [OWL and SHACL](owl-versus-shacl.md) Break a rule and read the report.
+5. [Evidence and unknown answers](evidence-and-unknowns.md) Tell "no" apart from "not in the data".
+6. [Use your own data](use-your-own-data.md) Bring a CSV and connect Claude.
 
-## Common questions
+The project's tests run each `ontokit` command in these lessons and compare the result with the output you see here.
+
+Stuck on a word? It's probably in the [glossary](../glossary.md).
+
+## Before you decide
 
 - [Do AI agents need an ontology?](../questions/do-ai-agents-need-an-ontology.md)
-- [Ontology or knowledge graph?](../questions/ontology-vs-knowledge-graph.md)
+- [What is the difference between an ontology and a knowledge graph?](../questions/ontology-vs-knowledge-graph.md)
 - [Ontology, taxonomy or database schema?](../questions/ontology-vs-taxonomy-vs-schema.md)
 - [How do I give Claude an ontology over MCP?](../questions/connect-an-ontology-to-claude-with-mcp.md)
 
-## Go further
+## When you want more
 
-- [RDF and stable identifiers](rdf-identifiers.md)
-- [Extracting facts from text with an ontology](extraction.md)
-- [Infographic lessons](infographics.md)
-- [Workshop stories](../stories/README.md)
-- [Life-science annotations](../../examples/life-science-annotations/README.md)
-- [Consulting evidence rooms](../consulting/README.md)
+- [Identifiers](rdf-identifiers.md): why names make bad keys
+- [Extracting facts from text](extraction.md) without letting a model write to your data
+- [Three stories](../stories/README.md) about teams that disagreed on a word
 - [A short history of ontology](../history/README.md)
-
-The examples are fictional. Before you use a pattern with real data, replace the sources, the reviewer and the expected answers. Contributors can check the lesson commands with `python scripts/verify_lesson_commands.py`.
+- [Diagrams](infographics.md) you can reuse in a talk
+- Larger examples: [life-science annotations](../../examples/life-science-annotations/README.md) and [consulting evidence](../consulting/README.md)

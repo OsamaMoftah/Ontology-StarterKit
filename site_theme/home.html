@@ -1,0 +1,141 @@
+{% extends "main.html" %}
+{% block htmltitle %}<title>Ontology StarterKit: a tested vocabulary for your AI agent</title>{% endblock %}
+{% block container %}
+<div class="home">
+
+<section class="home-hero">
+  <div class="home-wrap">
+    <h1>Your agent is guessing what your data means</h1>
+    <div class="home-lead">
+      <p>Ontology StarterKit turns a CSV into a small ontology with rules and tests. Claude and other agents ask it questions, and every answer comes with the facts behind it.</p>
+      <p class="home-actions">
+        <a class="home-button" href="{{ 'learn/when-do-you-need-an-ontology/' | url }}">Start the first lesson</a>
+        <a class="home-link" href="{{ config.repo_url }}">Get the code on GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="home-wrap demo">
+    <div class="sheet">
+    <p id="sheet-name">services.csv</p>
+    <table aria-labelledby="sheet-name">
+      <thead><tr><th scope="col">service</th><th scope="col">owner</th></tr></thead>
+      <tbody>
+        <tr class="row-payments"><td>Payments API</td><td>Team Aurora</td></tr>
+        <tr class="row-search"><td>Search API</td><td>Team Borealis</td></tr>
+        <tr class="row-reports"><td>Reports</td><td><span class="gap"><span>empty</span></span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <form class="ask" autocomplete="off">
+      <fieldset>
+        <legend>Ask it something</legend>
+        {% for item in demo %}
+        <input type="radio" name="question" id="q{{ loop.index }}" {% if loop.index == 2 %}checked{% endif %}>
+        <label for="q{{ loop.index }}">{{ item.question }}</label>
+        {% endfor %}
+      </fieldset>
+      {% for item in demo %}
+      <div class="answer" id="a{{ loop.index }}">
+        <p class="reply">{{ item.reply }}</p>
+        <p class="why">Facts it used:</p>
+        <ul>
+          {% for s in item.evidence %}<li><span>{{ s[0] }}</span> <b>{{ s[1] }}</b> <span>{{ s[2] }}</span></li>{% endfor %}
+        </ul>
+        {% if item.notes %}<p class="note">{{ item.notes[0] }}</p>{% endif %}
+        <pre><code>{{ item.command }}</code></pre>
+      </div>
+      {% endfor %}
+    </form>
+    <p class="demo-foot">The facts and notes are the kit's own output. An agent would phrase the reply itself.</p>
+  </div>
+</section>
+
+<section class="home-wrap home-steps">
+  <h2>Three commands, start to finish</h2>
+  <ol>
+    <li>
+      <h3>Create it from a CSV</h3>
+      <p>The kit reads your rows and drafts the model, the rules and a first set of questions. You review the draft, because a guess from three rows is still a guess.</p>
+      <pre><code>ontokit init catalog \
+  --csv services.csv \
+  --class Service --link owner=Team</code></pre>
+    </li>
+    <li>
+      <h3>Test it like code</h3>
+      <p>Good data has to pass, bad data has to fail, and every question has to return the answer you expect. Run it on each change.</p>
+      <pre><code>ontokit test catalog</code></pre>
+    </li>
+    <li>
+      <h3>Give it to your agent</h3>
+      <p>The kit serves your questions over MCP, so Claude, Cursor and other clients can ask them. It stays on your computer and needs no API key.</p>
+      <pre><code>ontokit serve catalog</code></pre>
+    </li>
+  </ol>
+</section>
+
+<section class="home-break">
+  <div class="home-wrap">
+    <div>
+      <h2>Somebody renames a team. You find out first.</h2>
+      <p>The file is still valid, so nothing crashes. Without a test, you'd hear about it when an agent gives a colleague the wrong name.</p>
+      <p>Here, the question that depends on it fails and shows you both answers. Accept the new one, or fix the data.</p>
+    </div>
+<pre><code>  <i class="ok">PASS</i>  data follows the rules
+  <i class="bad">FAIL</i>  question by-owner
+        missing: [{"id": "payments",
+          "owner_Team": "Team Aurora"}]
+        unexpected: [{"id": "payments",
+          "owner_Team": "Team Dawn"}]</code></pre>
+  </div>
+</section>
+
+<section class="home-wrap home-questions">
+  <h2>Before you spend an evening on it</h2>
+  <dl>
+    <div>
+      <dt>Do I even need an ontology?</dt>
+      <dd>Maybe not. If one team owns the data and agrees on what it means, a tidy table is enough. <a href="{{ 'questions/do-ai-agents-need-an-ontology/' | url }}">When agents need one</a></dd>
+    </div>
+    <div>
+      <dt>Is it the same as a knowledge graph?</dt>
+      <dd>No. The ontology says a team can own a service. The graph says Team Aurora owns Payments. <a href="{{ 'questions/ontology-vs-knowledge-graph/' | url }}">See both in one answer</a></dd>
+    </div>
+    <div>
+      <dt>Will it stop my agent making things up?</dt>
+      <dd>It gives the agent less room to. The agent can still misread an answer, and wrong data still gives wrong answers. <a href="{{ 'learn/evidence-and-unknowns/' | url }}">What evidence can't tell you</a></dd>
+    </div>
+    <div>
+      <dt>How big can my data be?</dt>
+      <dd>Think thousands of rows, not millions. The kit suits small, reviewed data and isn't connected to live systems. <a href="{{ 'learn/use-your-own-data/' | url }}#where-it-stops">Where it stops</a></dd>
+    </div>
+    <div>
+      <dt>Why not a database schema?</dt>
+      <dd>For one application, use one. An ontology earns its keep when several systems have to agree. <a href="{{ 'questions/ontology-vs-taxonomy-vs-schema/' | url }}">Compare the three</a></dd>
+    </div>
+    <div>
+      <dt>What does it cost?</dt>
+      <dd>Nothing. It's MIT licensed, and the files it writes are open W3C formats that other tools can read. <a href="{{ config.repo_url }}">Read the source</a></dd>
+    </div>
+  </dl>
+</section>
+
+<section class="home-learn">
+  <div class="home-wrap">
+    <div>
+      <h2>Learn it in six short lessons</h2>
+      <p>One example runs through all of them. You build it, break it, and connect it to Claude at the end. Our tests run each <code>ontokit</code> command and compare the output with the page.</p>
+    </div>
+    <ol>
+      <li><a href="{{ 'learn/when-do-you-need-an-ontology/' | url }}">Do you need an ontology?</a></li>
+      <li><a href="{{ 'learn/classes-instances-relations/' | url }}">Classes, instances and relations</a></li>
+      <li><a href="{{ 'learn/competency-questions/' | url }}">Competency questions</a></li>
+      <li><a href="{{ 'learn/owl-versus-shacl/' | url }}">OWL and SHACL</a></li>
+      <li><a href="{{ 'learn/evidence-and-unknowns/' | url }}">Evidence and unknown answers</a></li>
+      <li><a href="{{ 'learn/use-your-own-data/' | url }}">Use your own data</a></li>
+    </ol>
+  </div>
+</section>
+
+</div>
+{% endblock %}

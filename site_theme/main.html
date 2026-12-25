@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'site.css' | url }}">
+{% endblock %}
+{% block extrahead %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ page.title if page and not page.is_homepage else 'Ontology StarterKit: a tested vocabulary for your AI agent' }}">
+  <meta property="og:description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}media/hero/readme-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}

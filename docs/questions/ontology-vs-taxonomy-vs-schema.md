@@ -1,28 +1,28 @@
-# Ontology, taxonomy or database schema: which do you need?
+# Ontology, taxonomy or database schema?
 
-Use a taxonomy to sort things, a database schema to store them, and an ontology to say what they mean and how they relate across systems. Start with the simplest one that answers your question.
+A taxonomy sorts things. A database schema stores them. An ontology says what they mean and how they relate, across more than one system. Pick the simplest one that settles your problem.
 
 | | Taxonomy | Database schema | Ontology |
 | --- | --- | --- | --- |
-| Answers | What kind of document is this? | What columns does this table have? | What does "owner" mean, and what follows from it? |
-| Relations | Broader and narrower | Keys between tables | Any named relation |
-| Missing data | Not covered | Usually `NULL`, which each query must handle | Unknown, not false |
-| Common formats | SKOS, spreadsheets | SQL | OWL, with SHACL for rules |
-| Works best for | Search, tagging, navigation | One application | Several systems, teams or agents |
+| Question it answers | What kind of document is this? | Which columns does this table have? | What counts as an owner? |
+| Shape | A tree, broad to narrow | Tables and keys | Things and named links |
+| A gap means | Nothing in particular | `NULL`, and each query deals with it | Unknown |
+| Typical format | A spreadsheet, or SKOS | SQL | OWL, often with SHACL rules |
+| Best at | Search filters, tags, menus | Running one application | Sharing meaning between systems |
 
-They work together. A schema stores your services, a taxonomy sorts them by type, and an ontology links both to teams and incidents.
+They work well together. A company might store invoices in a database, tag them with a taxonomy, and use an ontology to say that a "customer" on an invoice is the same thing as an "account" in the sales system.
 
-## Signs that you have outgrown a schema
+## You have outgrown the schema when
 
-- Two systems use the same word for different things, such as "customer".
-- The meaning of a column is explained in a chat message.
-- You join data on names because no shared identifier exists.
-- An agent needs instructions for every table.
+- two systems use one word for different things
+- the real meaning of a column lives in someone's head
+- you join on names, because there's no shared identifier
+- you explain every table to your agent, one prompt at a time
 
-## Signs that you have not
+## Stay with the schema when
 
-- One application owns the data.
-- The questions are totals and trends.
-- Nobody has time to keep definitions up to date. An ontology that nobody maintains misleads people.
+- one application owns the data
+- your questions are totals and trends
+- nobody has time to maintain definitions
 
-Next: [when do you need an ontology?](../learn/when-do-you-need-an-ontology.md), or read the story of [three teams with three meanings of "customer"](../stories/three-teams-three-customers.md).
+Read [three teams, three customers](../stories/three-teams-three-customers.md) to see how the first of these goes wrong, or [decide whether you need an ontology](../learn/when-do-you-need-an-ontology.md).

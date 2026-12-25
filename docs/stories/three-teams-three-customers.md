@@ -1,24 +1,23 @@
-# Three teams, three Customers
+# Three teams, three customers
 
-The fictional company Northstar had a familiar migration problem. Sales called
-every paying account a Customer. Support called the person who opened a ticket
-a Customer. Finance called a legal entity a Customer. A dashboard joined the
-three tables on a display name and quietly counted subsidiaries twice.
+*A made-up story, for workshops.*
 
-The ontology workshop did not begin with a class diagram. It began with the
-decision: “Which accounts should receive the new service tier?” The team wrote
-three competency questions, listed exclusions, and assigned an owner to the
-definition. `Customer` became a scoped term; `Person`, `Organization`, and
-`Account` remained separate classes. Source identifiers stayed attached to each
-mapping decision.
+Northstar was about to launch a new service tier, and the director asked a simple question: how many customers qualify?
 
-Try the same shape in the [business pack](../../examples/business-projects/README.md)
-and the [one-word visual](../../media/exports/infographic-one-word-three-meanings.svg).
-The pack models service ownership; customer identity reconciliation and its
-review queue remain workshop exercises. The pack is synthetic, so a passing query demonstrates repeatability, not a
-real account decision.
+Sales said 412. Support said 1,900. Finance said 367.
 
-The first pilot measured false merges and review time, not revenue. When two
-records still had the same legal name, the resolver abstained and put them in a
-queue. That small refusal was more valuable than an apparently complete table:
-the team could see exactly where a human needed to decide.
+Nobody was wrong. To Sales, a customer was an account that paid. To Support, it was a person who had opened a ticket. To Finance, it was a legal entity with a tax number. The dashboard joined all three on company name, so a parent company and its subsidiary with the same name counted as two or one, depending on the month.
+
+The first workshop went badly, because everyone tried to define "customer". The second began with a different question: what are we deciding? They were deciding which accounts to offer the new tier. That needed accounts, the organisation behind each one, and who to contact. It didn't need the word "customer" at all.
+
+So they wrote down three kinds of things, *account*, *organisation* and *person*, and gave each its own identifier. "Customer" became a label each team could keep using, with a note saying which of the three it meant.
+
+Some records still shared a name and nothing else. The team didn't let the software merge those. They went on a list, and a person worked through it.
+
+## What to take from it
+
+- Start from the decision. The definitions follow.
+- When one word has three meanings, you probably have three things.
+- A short list of "we're not sure" beats a tidy table with silent mistakes.
+
+The [business example](../../examples/business-projects/README.md) has a small version of this, including the list of doubtful matches. It covers teams and services, not customers.

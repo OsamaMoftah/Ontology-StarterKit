@@ -1,6 +1,8 @@
 # Glossary of ontology terms
 
-Short definitions of the words used in ontology and knowledge graph work, each with an example. The page is generated from an [ontology pack](../examples/glossary/README.md), so an AI agent can look up the same definitions.
+Plain definitions of the words you'll meet, each with an example.
+
+This page is an ontology too. We put the terms in a CSV, ran `ontokit init` on it, and generated what you're reading from the result. You can [connect it to Claude](questions/connect-an-ontology-to-claude-with-mcp.md) and ask about any term, or [see how it's made](../examples/glossary/README.md).
 
 ## Agent
 

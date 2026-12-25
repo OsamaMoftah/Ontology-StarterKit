@@ -1,34 +1,42 @@
 # Do AI agents need an ontology?
 
-Often not. An agent that reads one clean, well-named table, or answers from documents, can do without one. An ontology starts to help when the agent must be consistent about meaning: several sources, words that mean different things to different teams, or answers that someone will act on.
+Most don't. An agent that reads one well-named table, or searches a pile of documents, gets by without one. It starts to pay off when the agent has to be right about what words mean, and somebody acts on the answer.
 
-## What it changes
+## What changes with one
 
-| Without one | With a small, tested one |
-| --- | --- |
-| The agent guesses what `owner` means from the column name | The model says that an owner is a team, and which things can have one |
-| It writes a new query each time | It picks from questions with fixed queries |
-| An empty cell may turn into a confident answer | "Not in the data" is a normal result |
-| You notice a change in meaning when an answer is wrong | A test fails first |
+Take "Who owns the Reports service?", asked of a table where that cell is empty.
 
-It does not stop a model from misreading a result, choosing the wrong question or ignoring an answer. It gives the agent fewer ways to go wrong, and gives you something to check.
+| Step | With only the table | With a small ontology |
+| --- | --- | --- |
+| Reading `owner` | Is it a person, a team or a cost centre? The agent decides | The model says it's a team |
+| Getting the data | The agent writes a new query each time | It picks a question somebody has tested |
+| Meeting the empty cell | It might say "nobody", or pick the likeliest team | It gets a record with no owner, and reports that |
+| When somebody edits the data | You find out from a wrong answer | A test fails |
 
-## When something simpler is enough
+A good model will often get this right from the table alone. The ontology matters for the times it doesn't, because those look exactly like the times it does.
 
-- **One table, one team:** good column names and a short description.
-- **Finding text in documents:** ordinary search or retrieval.
-- **Agreeing on words only:** a glossary.
-- **Exact numbers from a warehouse:** a tested set of SQL queries or a metrics layer.
+## What doesn't change
 
-## Try it before you decide
+The agent can still pick the wrong question, misread a result or ignore it. An ontology also repeats whatever errors are in your data. It narrows the room for mistakes and gives you something to check.
 
-Take ten rows of your own data and one question an agent gets wrong today.
+## Try something simpler first
 
-```bash
-ontokit init catalog --csv services.csv --class Service --link owner=Team
-ontokit test catalog
-```
+- **One table, one team?** Rename the columns and describe them.
+- **Looking things up in documents?** Use search.
+- **People disagree about words?** Write a glossary.
+- **Totals and trends from a warehouse?** Use tested SQL or a metrics layer.
 
-Ask your agent the question with and without the pack, several times each, and compare the answers. If nothing improves, you have your answer. This project has not measured the effect for you, and one good demo does not prove it.
+If you've done that and answers still go wrong over meaning, an ontology is the next step.
 
-Next: [use your own data](../learn/use-your-own-data.md), or [connect the pack to Claude](connect-an-ontology-to-claude-with-mcp.md).
+## Test it on your own data
+
+Don't take our word for it. We haven't measured how much this helps, and one good demo proves little.
+
+1. Collect ten questions your agent has got wrong, or that you'd hate it to get wrong.
+2. Write down the right answers.
+3. Ask each one five times, with and without the ontology.
+4. Count.
+
+If the numbers don't move, you've saved yourself the upkeep.
+
+Next: [build one from a CSV](../learn/use-your-own-data.md), or [connect one to Claude](connect-an-ontology-to-claude-with-mcp.md).

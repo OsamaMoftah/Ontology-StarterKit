@@ -1,9 +1,7 @@
-# Stories: ontology under pressure
+# Three stories about one word
 
-These are fictional, composite stories written for workshops. Names, metrics,
-and records are invented. Each story points to a runnable pack and calls out
-the decision boundary where a graph still needs a human reviewer.
+These are made up, and written for workshops. The companies and numbers don't exist. The arguments might sound familiar.
 
-- [Three teams, three Customers](three-teams-three-customers.md) — align a commercial vocabulary before a migration.
-- [The evidence room at Northstar](service-incident.md) — keep a consulting recommendation honest when sources disagree.
-- [Two labs, one question](two-labs-one-question.md) — preserve annotation context across life-science datasets.
+- [Three teams, three customers](three-teams-three-customers.md): a dashboard counts the same company twice.
+- [The paragraph that agreed with everyone](service-incident.md): an AI summary hides a disagreement between sources.
+- [Two labs, one question](two-labs-one-question.md): two results share a label and little else.

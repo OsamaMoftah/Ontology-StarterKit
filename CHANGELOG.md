@@ -5,7 +5,9 @@
 - Cut the learning path to six lessons that end with your own data connected to an agent. The other lessons, stories and history moved to "Go further".
 - Added pages for four common questions: whether agents need an ontology, ontology or knowledge graph, ontology or taxonomy or schema, and connecting an ontology to Claude over MCP.
 - The glossary grew from 12 to 26 terms and is now a pack, made with `ontokit init`, that agents can query. `docs/glossary.md` is generated from it.
-- Added a documentation site built from the same Markdown files. It is published once GitHub Pages is turned on.
+- Rewrote the lessons, question pages, stories and glossary introduction in plainer words. The six lessons now follow one CSV from start to finish.
+- The tests run the lessons' `ontokit` commands in order and compare the output with the page.
+- Added a documentation site built from the same Markdown files, with a home page where you can try four real questions. It is published once GitHub Pages is turned on.
 - Corrected the sample output in the README.
 
 ## Unreleased — create, test and serve
