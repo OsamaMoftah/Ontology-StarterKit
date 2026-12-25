@@ -54,6 +54,12 @@ separate accounts. Add a pending publisher with these values:
 | Workflow | `publish.yml` | `publish.yml` |
 | Environment | `pypi` | `testpypi` |
 
+In GitHub, open Settings, then Environments, and create `pypi`. Add yourself as
+a required reviewer and allow only tags that match `v*`. Do this before you add
+the publisher on PyPI. The workflow checks that a tag is on `main`, but anyone
+who can push a tag could change the workflow in it. Your approval is what stops
+that.
+
 Then, for each release:
 
 1. In GitHub, open Actions, choose "Publish to PyPI", pick the version tag and
