@@ -1,0 +1,3 @@
+PREFIX ex: <https://example.org/services/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?owner_Team WHERE { ?_record a ex:Service ; ex:id ?id . ?_record ex:owner ?_target . ?_target rdfs:label ?owner_Team . } ORDER BY ?id

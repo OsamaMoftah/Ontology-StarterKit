@@ -1,0 +1,3 @@
+PREFIX ex: <https://example.org/services/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?runsOn_Cluster WHERE { ?_record a ex:Service ; ex:id ?id . ?_record ex:runsOn ?_target . ?_target rdfs:label ?runsOn_Cluster . } ORDER BY ?id

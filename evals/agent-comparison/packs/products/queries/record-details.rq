@@ -1,0 +1,11 @@
+PREFIX ex: <https://example.org/products/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?sku ?product ?supplier_Supplier ?unitPrice ?qtyOh ?rl ?eol WHERE {
+  ?_record a ex:Product ; ex:sku ?sku .
+  OPTIONAL { ?_record ex:product ?product . }
+  OPTIONAL { ?_record ex:supplier ?_supplier . ?_supplier rdfs:label ?supplier_Supplier . }
+  OPTIONAL { ?_record ex:unitPrice ?unitPrice . }
+  OPTIONAL { ?_record ex:qtyOh ?qtyOh . }
+  OPTIONAL { ?_record ex:rl ?rl . }
+  OPTIONAL { ?_record ex:eol ?eol . }
+}

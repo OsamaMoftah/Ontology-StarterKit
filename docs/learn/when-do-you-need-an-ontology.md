@@ -17,16 +17,29 @@ There is a price: somebody has to keep it up to date. If nobody will, stop here.
 
 ## Set up the example
 
-Clone and install the kit:
+Make a folder for your work, open a terminal in it, and install the kit there.
+
+On macOS and Linux:
 
 <!-- skip -->
 ```bash
-git clone https://github.com/OsamaMoftah/Ontology-StarterKit.git
-cd Ontology-StarterKit
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e '.[mcp]'
+pip install "ontology-starterkit[mcp] @ https://github.com/OsamaMoftah/Ontology-StarterKit/archive/refs/heads/main.zip"
 ```
+
+On Windows, in PowerShell:
+
+<!-- skip -->
+```powershell
+py -m venv .venv
+.venv\Scripts\activate
+pip install "ontology-starterkit[mcp] @ https://github.com/OsamaMoftah/Ontology-StarterKit/archive/refs/heads/main.zip"
+```
+
+If Windows says that running scripts is disabled, run `Set-ExecutionPolicy -Scope Process RemoteSigned` and activate again. That setting lasts until you close the window.
+
+When you come back in a new terminal, run the `activate` line again. Without it, `ontokit` won't be found.
 
 Save this table as `services.csv`. It lists three services at a made-up company, and nobody has said who owns Reports.
 

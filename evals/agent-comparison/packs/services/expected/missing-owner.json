@@ -1,0 +1,22 @@
+[
+  {
+    "id": "audit",
+    "name": "Audit Log"
+  },
+  {
+    "id": "exports",
+    "name": "Data Exports"
+  },
+  {
+    "id": "reports",
+    "name": "Reports"
+  },
+  {
+    "id": "sessions",
+    "name": "Session Store"
+  },
+  {
+    "id": "stock-sync",
+    "name": "Stock Sync"
+  }
+]

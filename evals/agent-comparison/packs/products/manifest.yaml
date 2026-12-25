@@ -1,0 +1,30 @@
+id: products
+title: products
+version: 0.1.0
+ontology: ontology.ttl
+shapes: shapes.ttl
+data: data/valid.ttl
+questions: questions.yaml
+queries:
+  all-records: queries/all-records.rq
+  record-details: queries/record-details.rq
+  by-supplier: queries/by-supplier.rq
+  with-supplier: queries/with-supplier.rq
+  missing-supplier: queries/missing-supplier.rq
+  missing-eol: queries/missing-eol.rq
+  below-reorder-level: queries/below-reorder-level.rq
+  being-phased-out: queries/being-phased-out.rq
+expected:
+  all-records: expected/all-records.json
+  record-details: expected/record-details.json
+  by-supplier: expected/by-supplier.json
+  with-supplier: expected/with-supplier.json
+  missing-supplier: expected/missing-supplier.json
+  missing-eol: expected/missing-eol.json
+  below-reorder-level: expected/below-reorder-level.json
+  being-phased-out: expected/being-phased-out.json
+invalid:
+- data/invalid/missing-key.ttl
+sources: sources.yaml
+diagram: model.mmd
+license: unspecified; set this before sharing

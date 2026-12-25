@@ -1,0 +1,2 @@
+PREFIX ex: <https://example.org/services/>
+SELECT ?id WHERE { ?s a ex:Service ; ex:id ?id ; ex:tier 1 . FILTER NOT EXISTS { ?s ex:owner ?o } } ORDER BY ?id

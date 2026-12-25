@@ -1,0 +1,213 @@
+@prefix ex: <https://example.org/services/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/services/id/Service/audit> a ex:Service ;
+    ex:id "audit"^^xsd:string ;
+    ex:launched "2024-07-01"^^xsd:date ;
+    ex:name "Audit Log"^^xsd:string ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/avatars> a ex:Service ;
+    ex:id "avatars"^^xsd:string ;
+    ex:launched "2024-10-07"^^xsd:date ;
+    ex:name "Avatars"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Cascade> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-c> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/billing> a ex:Service ;
+    ex:id "billing"^^xsd:string ;
+    ex:launched "2023-11-06"^^xsd:date ;
+    ex:name "Billing"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Aurora> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 1 .
+
+<https://example.org/services/id/Service/billing-export> a ex:Service ;
+    ex:id "billing-export"^^xsd:string ;
+    ex:launched "2024-05-13"^^xsd:date ;
+    ex:name "Billing Export"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Meridian> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-c> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/catalog> a ex:Service ;
+    ex:id "catalog"^^xsd:string ;
+    ex:launched "2023-03-27"^^xsd:date ;
+    ex:name "Catalog"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Dune> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/email> a ex:Service ;
+    ex:id "email"^^xsd:string ;
+    ex:launched "2023-12-04"^^xsd:date ;
+    ex:name "Email Templates"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Borealis> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/exports> a ex:Service ;
+    ex:id "exports"^^xsd:string ;
+    ex:launched "2026-03-02"^^xsd:date ;
+    ex:name "Data Exports"^^xsd:string ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-c> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/flags> a ex:Service ;
+    ex:id "flags"^^xsd:string ;
+    ex:launched "2024-03-11"^^xsd:date ;
+    ex:name "Feature Flags"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Borealis> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/fraud> a ex:Service ;
+    ex:id "fraud"^^xsd:string ;
+    ex:launched "2025-06-30"^^xsd:date ;
+    ex:name "Fraud Checks"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Aurora> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 1 .
+
+<https://example.org/services/id/Service/invoices> a ex:Service ;
+    ex:id "invoices"^^xsd:string ;
+    ex:launched "2024-08-19"^^xsd:date ;
+    ex:name "Invoices"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Aurora> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/labels> a ex:Service ;
+    ex:id "labels"^^xsd:string ;
+    ex:launched "2023-10-09"^^xsd:date ;
+    ex:name "Shipping Labels"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Meridian> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-c> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/login> a ex:Service ;
+    ex:id "login"^^xsd:string ;
+    ex:launched "2022-06-01"^^xsd:date ;
+    ex:name "Login"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Cascade> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 1 .
+
+<https://example.org/services/id/Service/notify> a ex:Service ;
+    ex:id "notify"^^xsd:string ;
+    ex:launched "2024-02-19"^^xsd:date ;
+    ex:name "Notifications"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Borealis> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/payments> a ex:Service ;
+    ex:id "payments"^^xsd:string ;
+    ex:launched "2025-03-01"^^xsd:date ;
+    ex:name "Payments API"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Aurora> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 1 .
+
+<https://example.org/services/id/Service/pricing> a ex:Service ;
+    ex:id "pricing"^^xsd:string ;
+    ex:launched "2023-04-17"^^xsd:date ;
+    ex:name "Pricing"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Dune> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 1 .
+
+<https://example.org/services/id/Service/profile> a ex:Service ;
+    ex:id "profile"^^xsd:string ;
+    ex:launched "2022-08-22"^^xsd:date ;
+    ex:name "Profile"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Cascade> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/reports> a ex:Service ;
+    ex:id "reports"^^xsd:string ;
+    ex:launched "2026-01-20"^^xsd:date ;
+    ex:name "Reports"^^xsd:string ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/returns> a ex:Service ;
+    ex:id "returns"^^xsd:string ;
+    ex:launched "2024-01-15"^^xsd:date ;
+    ex:name "Returns"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Meridian> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-c> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/search> a ex:Service ;
+    ex:id "search"^^xsd:string ;
+    ex:launched "2025-09-15"^^xsd:date ;
+    ex:name "Search API"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Borealis> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/sessions> a ex:Service ;
+    ex:id "sessions"^^xsd:string ;
+    ex:launched "2022-06-01"^^xsd:date ;
+    ex:name "Session Store"^^xsd:string ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-a> ;
+    ex:tier 1 .
+
+<https://example.org/services/id/Service/shipping> a ex:Service ;
+    ex:id "shipping"^^xsd:string ;
+    ex:launched "2023-09-25"^^xsd:date ;
+    ex:name "Shipping"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Meridian> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-c> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/sitemap> a ex:Service ;
+    ex:id "sitemap"^^xsd:string ;
+    ex:launched "2025-02-10"^^xsd:date ;
+    ex:name "Sitemap"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Borealis> ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Service/stock> a ex:Service ;
+    ex:id "stock"^^xsd:string ;
+    ex:launched "2023-04-17"^^xsd:date ;
+    ex:name "Stock Levels"^^xsd:string ;
+    ex:owner <https://example.org/services/id/Team/Team%20Dune> ;
+    ex:runsOn <https://example.org/services/id/Cluster/cluster-b> ;
+    ex:tier 2 .
+
+<https://example.org/services/id/Service/stock-sync> a ex:Service ;
+    ex:id "stock-sync"^^xsd:string ;
+    ex:launched "2025-12-08"^^xsd:date ;
+    ex:name "Stock Sync"^^xsd:string ;
+    ex:tier 3 .
+
+<https://example.org/services/id/Team/Team%20Cascade> a ex:Team ;
+    rdfs:label "Team Cascade"^^xsd:string .
+
+<https://example.org/services/id/Team/Team%20Dune> a ex:Team ;
+    rdfs:label "Team Dune"^^xsd:string .
+
+<https://example.org/services/id/Team/Team%20Aurora> a ex:Team ;
+    rdfs:label "Team Aurora"^^xsd:string .
+
+<https://example.org/services/id/Team/Team%20Meridian> a ex:Team ;
+    rdfs:label "Team Meridian"^^xsd:string .
+
+<https://example.org/services/id/Team/Team%20Borealis> a ex:Team ;
+    rdfs:label "Team Borealis"^^xsd:string .
+
+<https://example.org/services/id/Cluster/cluster-c> a ex:Cluster ;
+    rdfs:label "cluster-c"^^xsd:string .
+
+<https://example.org/services/id/Cluster/cluster-a> a ex:Cluster ;
+    rdfs:label "cluster-a"^^xsd:string .
+
+<https://example.org/services/id/Cluster/cluster-b> a ex:Cluster ;
+    rdfs:label "cluster-b"^^xsd:string .
+

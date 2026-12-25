@@ -1,0 +1,64 @@
+name: Publish to PyPI
+
+# Only a maintainer can start this. See docs/governance/release-process.md.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to publish. Try testpypi first.
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+      - name: Check that the tag matches the package version and is on main
+        run: |
+          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          if [ "$GITHUB_REF" != "refs/tags/v${VERSION}" ]; then
+            echo "::error::Run this from the tag v${VERSION}, not ${GITHUB_REF}."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::This tag points at a commit that isn't on main."
+            exit 1
+          fi
+      - name: Build, then install the wheel outside the checkout
+        run: |
+          python -m pip install build
+          python -m build
+          python scripts/verify_wheel_install.py dist/*.whl
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist/
+      - name: Publish with the short-lived identity GitHub gives this job
+        env:
+          UPLOAD_URL: ${{ inputs.target == 'pypi' && 'https://upload.pypi.org/legacy/' || 'https://test.pypi.org/legacy/' }}
+        run: |
+          python3 -m venv /tmp/uv
+          /tmp/uv/bin/pip install uv==0.10.10
+          /tmp/uv/bin/uv publish --trusted-publishing always --publish-url "$UPLOAD_URL" dist/*

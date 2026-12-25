@@ -1,0 +1,67 @@
+# The title and description search engines show for each page. Menu names stay in mkdocs.yml.
+index.md:
+  title: "Ontology StarterKit: answers your AI agent can back up"
+  description: Turn a CSV into a small, tested ontology that Claude and other AI agents can ask questions. Free, open source, and runs on your own computer.
+glossary.md:
+  title: Glossary of ontology terms, in plain words
+  description: Ontology, knowledge graph, RDF, OWL, SHACL, SPARQL and 20 more terms, each explained in a sentence or two with an example.
+about.md:
+  title: About the project
+  description: Who maintains Ontology StarterKit, what it's for, what it doesn't do yet, and how to ask a question or help.
+learn/README.md:
+  title: Learn ontologies in six short lessons
+  description: Turn a small table into a tested ontology, break it on purpose, then connect your own data to an AI agent. You need Python and a terminal.
+learn/when-do-you-need-an-ontology.md:
+  title: Do you need an ontology? How to tell, with an example
+  description: Four signs that you need an ontology, one good reason to skip it, and a small example you can build from a CSV in a few commands.
+learn/classes-instances-relations.md:
+  title: Classes, instances and relations explained
+  description: Four words cover most of what you'll read in an ontology. See each one in a real file, then change a name and watch what follows.
+learn/competency-questions.md:
+  title: "Competency questions: examples and how to test them"
+  description: A competency question is one your ontology has to answer. Write one in SPARQL, record the expected answer, and turn it into a test.
+learn/owl-versus-shacl.md:
+  title: "OWL vs SHACL: what is the difference?"
+  description: OWL says what things mean. SHACL checks whether data is good enough to use. See how each treats a missing fact, and read a SHACL report.
+learn/evidence-and-unknowns.md:
+  title: How to stop an agent reading "missing" as "none"
+  description: A gap in the data, a misspelled name and an empty result look alike and mean different things. See how to tell an agent which one it has.
+learn/use-your-own-data.md:
+  title: Turn your own CSV into an ontology for AI agents
+  description: Make a tested ontology from your own CSV, check the draft, add questions, and connect it to Claude, Cursor or another MCP client.
+learn/rdf-identifiers.md:
+  title: Why names make bad identifiers
+  description: Names change, repeat and get misspelled. Give each thing an identifier that never changes, and store its name as a fact about it.
+learn/extraction.md:
+  title: Extract facts from text without trusting the model
+  description: Let a language model suggest facts, check each one against your ontology, and have a person approve what goes in. A small offline example.
+questions/do-ai-agents-need-an-ontology.md:
+  title: Do AI agents need an ontology?
+  description: Most don't. What an ontology changes for an agent, what it doesn't, what to try first, and how to test it on your own questions.
+questions/does-an-ontology-make-agents-more-accurate.md:
+  title: Does an ontology make AI agents more accurate? We tested it
+  description: We gave an agent 20 questions with and without an ontology, five times each. On small, tidy tables it made no difference. Here are the results.
+questions/ontology-vs-knowledge-graph.md:
+  title: "Ontology vs knowledge graph: what is the difference?"
+  description: An ontology says what kinds of things exist and how they connect. A knowledge graph holds the things themselves. See both in one answer.
+questions/ontology-vs-taxonomy-vs-schema.md:
+  title: Ontology vs taxonomy vs database schema
+  description: A taxonomy sorts things, a schema stores them, and an ontology says what they mean. Compare the three and pick the simplest that works.
+questions/connect-an-ontology-to-claude-with-mcp.md:
+  title: How to give Claude an ontology over MCP
+  description: Run a small server on your own computer that offers Claude a fixed list of tested questions, with the evidence behind every answer.
+stories/README.md:
+  title: Three stories about one word
+  description: Three short, made-up stories about teams, labs and an AI summary that went wrong over what a word meant. Written for workshops.
+stories/service-incident.md:
+  title: The paragraph that agreed with everyone
+  description: An AI summary made three conflicting sources sound as if they agreed. One analyst looked for the sentence behind a claim and couldn't find it.
+stories/three-teams-three-customers.md:
+  title: Three teams, three customers
+  description: Sales counted 412 customers, support 1,900 and finance 367. Nobody was wrong. A short story about one word with three meanings.
+stories/two-labs-one-question.md:
+  title: Two labs, one question
+  description: Two labs said yes to the same question, and the merged spreadsheet hid why that wasn't enough. A short story about losing context.
+history/README.md:
+  title: A short history of ontology, from philosophy to AI agents
+  description: How a word from philosophy reached libraries, gene research, the web, Google and AI agents. A timeline from 1960 to 2024, with sources.

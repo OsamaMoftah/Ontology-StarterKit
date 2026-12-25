@@ -1,0 +1,98 @@
+[
+  {
+    "id": "audit",
+    "name": "Audit Log"
+  },
+  {
+    "id": "avatars",
+    "name": "Avatars"
+  },
+  {
+    "id": "billing",
+    "name": "Billing"
+  },
+  {
+    "id": "billing-export",
+    "name": "Billing Export"
+  },
+  {
+    "id": "catalog",
+    "name": "Catalog"
+  },
+  {
+    "id": "email",
+    "name": "Email Templates"
+  },
+  {
+    "id": "exports",
+    "name": "Data Exports"
+  },
+  {
+    "id": "flags",
+    "name": "Feature Flags"
+  },
+  {
+    "id": "fraud",
+    "name": "Fraud Checks"
+  },
+  {
+    "id": "invoices",
+    "name": "Invoices"
+  },
+  {
+    "id": "labels",
+    "name": "Shipping Labels"
+  },
+  {
+    "id": "login",
+    "name": "Login"
+  },
+  {
+    "id": "notify",
+    "name": "Notifications"
+  },
+  {
+    "id": "payments",
+    "name": "Payments API"
+  },
+  {
+    "id": "pricing",
+    "name": "Pricing"
+  },
+  {
+    "id": "profile",
+    "name": "Profile"
+  },
+  {
+    "id": "reports",
+    "name": "Reports"
+  },
+  {
+    "id": "returns",
+    "name": "Returns"
+  },
+  {
+    "id": "search",
+    "name": "Search API"
+  },
+  {
+    "id": "sessions",
+    "name": "Session Store"
+  },
+  {
+    "id": "shipping",
+    "name": "Shipping"
+  },
+  {
+    "id": "sitemap",
+    "name": "Sitemap"
+  },
+  {
+    "id": "stock",
+    "name": "Stock Levels"
+  },
+  {
+    "id": "stock-sync",
+    "name": "Stock Sync"
+  }
+]

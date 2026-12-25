@@ -1,14 +1,21 @@
 """The glossary page, its pack and its CSV must agree, and site links must resolve."""
+import json
 from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
 
 import pytest
 from rdflib.compare import isomorphic
+from typer.testing import CliRunner
 
+from ontology_starterkit.cli import app
 from ontology_starterkit.scaffold import create_pack
 from ontology_starterkit.validation import load_graph
 from scripts.render_glossary import OUTPUT, render
 from scripts.render_home_demo import OUTPUT as DEMO, render as render_demo
-from scripts.site_hooks import REPOSITORY, missing_files, rewrite_links, summary
+from scripts.site_hooks import REPOSITORY, missing_files, page_details, rewrite_links
 from scripts.verify_lessons import matches, verify
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +27,44 @@ def test_glossary_page_matches_the_pack():
 
 def test_home_page_shows_what_the_kit_answers():
     assert DEMO.read_text(encoding="utf-8") == render_demo()
+
+
+def test_home_page_commands_work_on_the_table_beside_them(tmp_path, monkeypatch):
+    """Someone who copies the table and the commands must see the same facts."""
+    demo = json.loads(DEMO.read_text(encoding="utf-8"))
+    monkeypatch.chdir(tmp_path)
+    Path("services.csv").write_text("\n".join(",".join(row) for row in demo["table"]) + "\n", encoding="utf-8")
+    home = (ROOT / "site_theme/home.html").read_text(encoding="utf-8")
+    create = re.search(r"ontokit (init catalog --csv [^<]+)</code>", home)
+    assert create and CliRunner().invoke(app, shlex.split(create[1])).exit_code == 0
+    assert CliRunner().invoke(app, ["test", "catalog"]).exit_code == 0
+    for item in demo["questions"]:
+        result = CliRunner().invoke(app, shlex.split(item["command"])[1:])
+        assert result.exit_code == 0, item["command"]
+        assert [row["id"] for row in json.loads(result.stdout)["rows"]] == item["records"]
+
+
+def test_every_page_has_its_own_search_title_and_description():
+    details = page_details()
+    nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8").partition("\nnav:")[2]
+    assert set(details) == set(re.findall(r"[\w/-]+\.md", nav))
+    for name in ("title", "description"):
+        assert len({page[name] for page in details.values()}) == len(details)
+    for path, page in details.items():
+        assert len(page["title"]) <= 65, path
+        assert 80 <= len(page["description"]) <= 160 and page["description"][-1] in ".?", path
+
+
+def test_measured_results_match_the_pages():
+    scores = subprocess.run([sys.executable, str(ROOT / "evals/agent-comparison/score.py")], capture_output=True, text=True, check=True).stdout
+    page = (ROOT / "docs/questions/does-an-ontology-make-agents-more-accurate.md").read_text(encoding="utf-8")
+    home = (ROOT / "site_theme/home.html").read_text(encoding="utf-8")
+    shown = {"table": "The CSV files alone", "described": "The CSV files and a note on each column", "kit": "This kit"}
+    for arm, label in shown.items():
+        tally = re.search(rf"^{arm}: (\d+ of \d+) right, \d+ wrong, (\d+) invented", scores, re.MULTILINE)
+        assert tally
+        assert f"| {label} | {tally[1]} | {tally[2]} |" in page
+        assert f"<dt>{label}</dt><dd>{tally[1]} right</dd>" in home
 
 
 def test_every_command_in_the_lessons_prints_what_the_page_shows():
@@ -59,10 +104,6 @@ def test_glossary_pack_is_what_init_makes_from_its_csv(tmp_path):
 )
 def test_links_that_leave_the_site_go_to_github(link, expected):
     assert rewrite_links(link, "learn/a.md", {"learn/a.md", "learn/b.md"}) == expected
-
-
-def test_summary_is_plain_text_without_quotes_that_break_html():
-    assert summary('# Title\n\n![x](y.png)\n\nAn `agent` asks "why" in [a page](b.md).\n') == "An agent asks 'why' in a page."
 
 
 def test_links_to_missing_files_are_reported(tmp_path):

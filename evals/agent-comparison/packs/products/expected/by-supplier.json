@@ -1,0 +1,74 @@
+[
+  {
+    "sku": "00417",
+    "supplier_Supplier": "Nordlys"
+  },
+  {
+    "sku": "00418",
+    "supplier_Supplier": "Nordlys"
+  },
+  {
+    "sku": "00421",
+    "supplier_Supplier": "Nordlys"
+  },
+  {
+    "sku": "00503",
+    "supplier_Supplier": "Papirhuset"
+  },
+  {
+    "sku": "00504",
+    "supplier_Supplier": "Papirhuset"
+  },
+  {
+    "sku": "00510",
+    "supplier_Supplier": "Papirhuset"
+  },
+  {
+    "sku": "00620",
+    "supplier_Supplier": "Sedia"
+  },
+  {
+    "sku": "00621",
+    "supplier_Supplier": "Sedia"
+  },
+  {
+    "sku": "00622",
+    "supplier_Supplier": "Sedia"
+  },
+  {
+    "sku": "00700",
+    "supplier_Supplier": "Bordwerk"
+  },
+  {
+    "sku": "00701",
+    "supplier_Supplier": "Bordwerk"
+  },
+  {
+    "sku": "00702",
+    "supplier_Supplier": "Bordwerk"
+  },
+  {
+    "sku": "00710",
+    "supplier_Supplier": "Bordwerk"
+  },
+  {
+    "sku": "00800",
+    "supplier_Supplier": "Klemm"
+  },
+  {
+    "sku": "00801",
+    "supplier_Supplier": "Klemm"
+  },
+  {
+    "sku": "00802",
+    "supplier_Supplier": "Klemm"
+  },
+  {
+    "sku": "00803",
+    "supplier_Supplier": "Klemm"
+  },
+  {
+    "sku": "00901",
+    "supplier_Supplier": "Papirhuset"
+  }
+]

@@ -1,0 +1,42 @@
+# Drafted from the data. Review every rule: a full column is not always a required one.
+@prefix ex: <https://example.org/products/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ProductShape a sh:NodeShape ;
+    sh:property [ sh:class ex:Supplier ;
+            sh:maxCount 1 ;
+            sh:path ex:supplier ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path ex:eol ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:sku ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:unitPrice ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:qtyOh ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:product ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:rl ] ;
+    sh:targetClass ex:Product .
+
+ex:SupplierShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ex:Supplier .
+

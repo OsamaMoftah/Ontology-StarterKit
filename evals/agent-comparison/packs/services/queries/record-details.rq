@@ -1,0 +1,10 @@
+PREFIX ex: <https://example.org/services/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?name ?owner_Team ?launched ?tier ?runsOn_Cluster WHERE {
+  ?_record a ex:Service ; ex:id ?id .
+  OPTIONAL { ?_record ex:name ?name . }
+  OPTIONAL { ?_record ex:owner ?_owner . ?_owner rdfs:label ?owner_Team . }
+  OPTIONAL { ?_record ex:launched ?launched . }
+  OPTIONAL { ?_record ex:tier ?tier . }
+  OPTIONAL { ?_record ex:runsOn ?_runsOn . ?_runsOn rdfs:label ?runsOn_Cluster . }
+}

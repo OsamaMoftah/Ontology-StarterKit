@@ -2,7 +2,7 @@
 
 An ontology says what kinds of things there are and how they can connect. A knowledge graph holds the things themselves. "A team can own a service" belongs in the ontology. "Team Aurora owns the Payments API" belongs in the graph.
 
-| | Ontology | Knowledge graph |
+| Compare | Ontology | Knowledge graph |
 | --- | --- | --- |
 | Holds | Kinds, relations and what they mean | Particular things and their links |
 | Changes | Seldom, and after a discussion | Whenever the facts do |
@@ -16,7 +16,7 @@ People mix the terms up all the time, and some use "ontology" for both. When som
 The kit comes with a tiny example. Ask who manages the team working on a project, and ask for the evidence:
 
 ```bash
-ontokit query examples/hello-ontology manager --evidence
+ontokit query hello-ontology manager --evidence
 ```
 
 ```json

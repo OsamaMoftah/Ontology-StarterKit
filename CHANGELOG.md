@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — website corrections and a measured result
+
+- Asked an agent 20 questions with and without the kit, five times each. On two small tables it made no difference to accuracy, so the website and README now promise answers you can test and trace. The questions, answers and scoring script are in `evals/agent-comparison/`.
+- The home page shows the exact file its commands use, starts with the install step, and says how to connect an agent. Lessons cover Windows.
+- The kit installs without a clone, and the package now includes every example pack, so `ontokit query glossary ...` works anywhere.
+- Every page has its own search title and description. Links in text are underlined, faint text is darker, and an accessibility check runs on each change to the site.
+- Added an About page, a page on the measurement, three diagrams, a picture for shared links and a useful "not found" page.
+- Set the next version to 0.3.0 and added a workflow that can publish it to PyPI. It runs only when a maintainer starts it.
+
 ## Unreleased — knowledge area
 
 - Cut the learning path to six lessons that end with your own data connected to an agent. The other lessons, stories and history moved to "Go further".

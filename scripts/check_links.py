@@ -38,6 +38,8 @@ def broken_links(root: str | Path) -> list[tuple[str, str]]:
     base = Path(root).resolve()
     broken: list[tuple[str, str]] = []
     for document in sorted(base.rglob("*.md")):
+        if "node_modules" in document.parts:
+            continue
         for raw_target in link_targets(document.read_text(encoding="utf-8")):
             target = raw_target.strip()
             target = target[1:].split(">", 1)[0] if target.startswith("<") else target.split(" ", 1)[0]

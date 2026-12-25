@@ -1,157 +1,185 @@
-[
-  {
-    "question": "Who owns the Payments API?",
-    "reply": "Team Aurora.",
-    "command": "ontokit query catalog record-details --input id=payments --evidence",
-    "records": [
-      "payments"
+{
+  "table": [
+    [
+      "id",
+      "name",
+      "owner",
+      "launched"
     ],
-    "row": {
-      "id": "payments",
-      "name": "Payments API",
-      "owner_Team": "Team Aurora",
-      "launched": "2025-03-01"
-    },
-    "evidence": [
-      [
-        "payments",
-        "type",
-        "Service"
-      ],
-      [
-        "payments",
-        "id",
+    [
+      "payments",
+      "Payments API",
+      "Team Aurora",
+      "2025-03-01"
+    ],
+    [
+      "search",
+      "Search API",
+      "Team Borealis",
+      "2025-09-15"
+    ],
+    [
+      "reports",
+      "Reports",
+      "",
+      "2026-01-20"
+    ]
+  ],
+  "questions": [
+    {
+      "question": "Who owns the Payments API?",
+      "reply": "Team Aurora.",
+      "command": "ontokit query catalog record-details --input id=payments --evidence",
+      "records": [
         "payments"
       ],
-      [
-        "payments",
-        "launched",
-        "2025-03-01"
+      "row": {
+        "id": "payments",
+        "name": "Payments API",
+        "owner_Team": "Team Aurora",
+        "launched": "2025-03-01"
+      },
+      "evidence": [
+        [
+          "payments",
+          "type",
+          "Service"
+        ],
+        [
+          "payments",
+          "id",
+          "payments"
+        ],
+        [
+          "payments",
+          "launched",
+          "2025-03-01"
+        ],
+        [
+          "payments",
+          "name",
+          "Payments API"
+        ],
+        [
+          "payments",
+          "owner",
+          "Team Aurora"
+        ],
+        [
+          "Team Aurora",
+          "label",
+          "Team Aurora"
+        ]
       ],
-      [
-        "payments",
-        "name",
-        "Payments API"
-      ],
-      [
-        "payments",
-        "owner",
-        "Team Aurora"
-      ],
-      [
-        "Team Aurora",
-        "label",
-        "Team Aurora"
-      ]
-    ],
-    "notes": []
-  },
-  {
-    "question": "Who owns Reports?",
-    "reply": "The data doesn't say.",
-    "command": "ontokit query catalog record-details --input id=reports --evidence",
-    "records": [
-      "reports"
-    ],
-    "row": {
-      "id": "reports",
-      "name": "Reports",
-      "launched": "2026-01-20"
+      "notes": []
     },
-    "evidence": [
-      [
-        "reports",
-        "type",
-        "Service"
-      ],
-      [
-        "reports",
-        "id",
+    {
+      "question": "Who owns Reports?",
+      "reply": "The data doesn't say.",
+      "command": "ontokit query catalog record-details --input id=reports --evidence",
+      "records": [
         "reports"
       ],
-      [
-        "reports",
-        "launched",
-        "2026-01-20"
+      "row": {
+        "id": "reports",
+        "name": "Reports",
+        "launched": "2026-01-20"
+      },
+      "evidence": [
+        [
+          "reports",
+          "type",
+          "Service"
+        ],
+        [
+          "reports",
+          "id",
+          "reports"
+        ],
+        [
+          "reports",
+          "launched",
+          "2026-01-20"
+        ],
+        [
+          "reports",
+          "name",
+          "Reports"
+        ]
       ],
-      [
-        "reports",
-        "name",
-        "Reports"
-      ]
-    ],
-    "notes": []
-  },
-  {
-    "question": "What does Team Borealis own?",
-    "reply": "The Search API.",
-    "command": "ontokit query catalog with-owner --input owner=\"Team Borealis\" --evidence",
-    "records": [
-      "search"
-    ],
-    "row": {
-      "id": "search",
-      "name": "Search API"
+      "notes": []
     },
-    "evidence": [
-      [
-        "search",
-        "type",
-        "Service"
-      ],
-      [
-        "search",
-        "id",
+    {
+      "question": "What does Team Borealis own?",
+      "reply": "The Search API.",
+      "command": "ontokit query catalog with-owner --input owner=\"Team Borealis\" --evidence",
+      "records": [
         "search"
       ],
-      [
-        "search",
-        "name",
-        "Search API"
+      "row": {
+        "id": "search",
+        "name": "Search API"
+      },
+      "evidence": [
+        [
+          "search",
+          "type",
+          "Service"
+        ],
+        [
+          "search",
+          "id",
+          "search"
+        ],
+        [
+          "search",
+          "name",
+          "Search API"
+        ],
+        [
+          "search",
+          "owner",
+          "Team Borealis"
+        ],
+        [
+          "Team Borealis",
+          "label",
+          "Team Borealis"
+        ]
       ],
-      [
-        "search",
-        "owner",
-        "Team Borealis"
-      ],
-      [
-        "Team Borealis",
-        "label",
-        "Team Borealis"
-      ]
-    ],
-    "notes": []
-  },
-  {
-    "question": "Which services have no owner?",
-    "reply": "One: Reports.",
-    "command": "ontokit query catalog missing-owner --evidence",
-    "records": [
-      "reports"
-    ],
-    "row": {
-      "id": "reports",
-      "name": "Reports"
+      "notes": []
     },
-    "evidence": [
-      [
-        "reports",
-        "type",
-        "Service"
-      ],
-      [
-        "reports",
-        "id",
+    {
+      "question": "Which services have no owner?",
+      "reply": "One: Reports.",
+      "command": "ontokit query catalog missing-owner --evidence",
+      "records": [
         "reports"
       ],
-      [
-        "reports",
-        "name",
-        "Reports"
+      "row": {
+        "id": "reports",
+        "name": "Reports"
+      },
+      "evidence": [
+        [
+          "reports",
+          "type",
+          "Service"
+        ],
+        [
+          "reports",
+          "id",
+          "reports"
+        ],
+        [
+          "reports",
+          "name",
+          "Reports"
+        ]
+      ],
+      "notes": [
+        "This question also checks that something is missing from the data. No statement can show that, so the evidence covers only the rest."
       ]
-    ],
-    "notes": [
-      "This question also checks that something is missing from the data. No statement can show that, so the evidence covers only the rest."
-    ]
-  }
-]
+    }
+  ]
+}

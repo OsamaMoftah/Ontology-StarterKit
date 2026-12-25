@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from html import escape
 import json
 from pathlib import Path
 import posixpath
@@ -40,22 +41,18 @@ def rewrite_links(markdown: str, page: str, published: set[str]) -> str:
     return "".join(part if part.startswith("```") else _LINK.sub(replace, part) for part in _FENCE.split(markdown))
 
 
-def summary(markdown: str) -> str:
-    """Return the first paragraph as plain text, for search results."""
-    for block in re.split(r"\n\s*\n", _FENCE.sub("", markdown)):
-        text = " ".join(block.split())
-        if text and not re.match(r"[#!\[|>\-]|\d+\.|Run ", text):
-            plain = re.sub(r"[`*]", "", _LINK.sub(lambda match: match["text"], text))
-            plain = plain.replace('"', "'")  # the theme puts this in an HTML attribute unescaped
-            return plain if len(plain) <= 160 else plain[:157].rsplit(" ", 1)[0] + "..."
-    return ""
+def page_details() -> dict[str, dict[str, str]]:
+    """Return the search title and description of every page, by path in ``docs``."""
+    import yaml
+
+    return yaml.safe_load((ROOT / "site_theme/pages.yml").read_text(encoding="utf-8"))
 
 
 def on_files(files: Any, config: Any) -> Any:
     from mkdocs.structure.files import File
 
-    hero = ROOT / "media/hero/readme-hero.png"  # the picture shown when someone shares a link
-    files.append(File.generated(config, hero.relative_to(ROOT).as_posix(), abs_src_path=str(hero)))
+    for picture in sorted((ROOT / "media/site").glob("*.[ps][nv]g")):
+        files.append(File.generated(config, picture.relative_to(ROOT).as_posix(), abs_src_path=str(picture)))
     return files
 
 
@@ -66,11 +63,16 @@ def on_env(env: Any, config: Any, files: Any) -> Any:
 
 
 def on_page_markdown(markdown: str, page: Any, config: Any, files: Any) -> str:
-    description = summary(markdown)
-    if description:
-        page.meta.setdefault("description", description)
+    details = page_details()[page.file.src_uri]
+    # The theme puts these in HTML attributes without escaping them.
+    page.meta.update({name: escape(text) for name, text in details.items()})
     published = {file.src_uri for file in files if file.inclusion.is_included()}
     return rewrite_links(markdown, page.file.src_uri, published)
+
+
+def on_post_page(output: str, page: Any, config: Any) -> str:
+    """Name the search box for screen readers, which the theme leaves out."""
+    return output.replace('data-md-component="search" role="dialog"', 'data-md-component="search" role="dialog" aria-label="Search"')
 
 
 def missing_files(site: Path, base: str) -> list[str]:

@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/services/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/services/id/Cluster/example> a ex:Cluster ;
+    rdfs:label "example"^^xsd:string .
+
+<https://example.org/services/id/Service/missing-key> a ex:Service .
+
+<https://example.org/services/id/Team/example> a ex:Team ;
+    rdfs:label "example"^^xsd:string .
+

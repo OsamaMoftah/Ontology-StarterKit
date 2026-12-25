@@ -2,7 +2,9 @@
 
 OWL says what things mean. SHACL checks whether your data is good enough to use. You'll often want both, and they treat a missing fact in opposite ways.
 
-| | OWL | SHACL |
+![The rule is "every service has an owner", and Reports has none on record. OWL concludes that it has one, but we don't know who. SHACL reports that Reports fails the check.](../../media/site/owl-and-shacl.svg)
+
+| Compare | OWL | SHACL |
 | --- | --- | --- |
 | Job | Describe meaning, so software can draw conclusions | Check data against rules |
 | "Every service has an owner" | Then Reports has an owner. We don't know who. | Reports fails the check |

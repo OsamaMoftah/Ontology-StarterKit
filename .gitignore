@@ -32,3 +32,4 @@ env/
 
 # Built documentation site
 /site/
+node_modules/

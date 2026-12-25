@@ -1,0 +1,62 @@
+[
+  {
+    "sku": "00418",
+    "product": "Floor lamp",
+    "onHand": "0",
+    "reorderLevel": "4"
+  },
+  {
+    "sku": "00503",
+    "product": "Notebook, lined",
+    "onHand": "80",
+    "reorderLevel": "100"
+  },
+  {
+    "sku": "00510",
+    "product": "Pencil set",
+    "onHand": "0",
+    "reorderLevel": "50"
+  },
+  {
+    "sku": "00621",
+    "product": "Task chair",
+    "onHand": "3",
+    "reorderLevel": "5"
+  },
+  {
+    "sku": "00622",
+    "product": "Stool",
+    "onHand": "0",
+    "reorderLevel": "5"
+  },
+  {
+    "sku": "00701",
+    "product": "Desk, 160 cm",
+    "onHand": "2",
+    "reorderLevel": "3"
+  },
+  {
+    "sku": "00702",
+    "product": "Desk frame",
+    "onHand": "0",
+    "reorderLevel": "2"
+  },
+  {
+    "sku": "00802",
+    "product": "Cable tray",
+    "onHand": "5",
+    "reorderLevel": "12"
+  },
+  {
+    "sku": "00803",
+    "product": "Cable clips",
+    "onHand": "0",
+    "reorderLevel": "80"
+  },
+  {
+    "sku": "00900",
+    "product": "Whiteboard",
+    "onHand": "1",
+    "reorderLevel": "2"
+  }
+]

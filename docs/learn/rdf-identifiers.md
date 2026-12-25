@@ -13,7 +13,7 @@ The address doesn't have to open a page. It has to be unique and stay the same. 
 ## See one
 
 ```bash
-ontokit query examples/business-projects services
+ontokit query business-projects services
 ```
 
 ```json

@@ -1,15 +1,14 @@
 {% extends "main.html" %}
-{% block htmltitle %}<title>Ontology StarterKit: a tested vocabulary for your AI agent</title>{% endblock %}
 {% block container %}
 <div class="home">
 
 <section class="home-hero">
   <div class="home-wrap">
-    <h1>Your agent is guessing what your data means</h1>
+    <h1 id="ontology-starterkit">Give your agent answers you can test</h1>
     <div class="home-lead">
-      <p>Ontology StarterKit turns a CSV into a small ontology with rules and tests. Claude and other agents ask it questions, and every answer comes with the facts behind it.</p>
+      <p>Ontology StarterKit turns a CSV into a small ontology with rules and tests. Claude and other agents ask it questions. Every answer shows the facts behind it, and a test fails when an answer changes.</p>
       <p class="home-actions">
-        <a class="home-button" href="{{ 'learn/when-do-you-need-an-ontology/' | url }}">Start the first lesson</a>
+        <a class="home-button" href="#install">Try it in four steps</a>
         <a class="home-link" href="{{ config.repo_url }}">Get the code on GitHub</a>
       </p>
     </div>
@@ -19,23 +18,23 @@
     <div class="sheet">
     <p id="sheet-name">services.csv</p>
     <table aria-labelledby="sheet-name">
-      <thead><tr><th scope="col">service</th><th scope="col">owner</th></tr></thead>
+      <thead><tr>{% for name in demo.table[0] %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
       <tbody>
-        <tr class="row-payments"><td>Payments API</td><td>Team Aurora</td></tr>
-        <tr class="row-search"><td>Search API</td><td>Team Borealis</td></tr>
-        <tr class="row-reports"><td>Reports</td><td><span class="gap"><span>empty</span></span></td></tr>
+        {% for row in demo.table[1:] %}
+        <tr class="row-{{ row[0] }}">{% for cell in row %}<td>{% if cell %}{{ cell }}{% else %}<span class="gap">empty</span>{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
       </tbody>
     </table>
     </div>
     <form class="ask" autocomplete="off">
       <fieldset>
         <legend>Ask it something</legend>
-        {% for item in demo %}
+        {% for item in demo.questions %}
         <input type="radio" name="question" id="q{{ loop.index }}" {% if loop.index == 2 %}checked{% endif %}>
         <label for="q{{ loop.index }}">{{ item.question }}</label>
         {% endfor %}
       </fieldset>
-      {% for item in demo %}
+      {% for item in demo.questions %}
       <div class="answer" id="a{{ loop.index }}">
         <p class="reply">{{ item.reply }}</p>
         <p class="why">Facts it used:</p>
@@ -51,15 +50,20 @@
   </div>
 </section>
 
-<section class="home-wrap home-steps">
-  <h2>Three commands, start to finish</h2>
+<section class="home-wrap home-steps" id="install">
+  <h2>From a CSV to your agent in four steps</h2>
   <ol>
     <li>
+      <h3>Install it</h3>
+      <p>You need Python 3.10 or later. These lines are for macOS and Linux. <a href="{{ 'learn/when-do-you-need-an-ontology/' | url }}#set-up-the-example">Windows has its own</a>.</p>
+      <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install "ontology-starterkit[mcp] @ https://github.com/OsamaMoftah/Ontology-StarterKit/archive/refs/heads/main.zip"</code></pre>
+    </li>
+    <li>
       <h3>Create it from a CSV</h3>
-      <p>The kit reads your rows and drafts the model, the rules and a first set of questions. You review the draft, because a guess from three rows is still a guess.</p>
-      <pre><code>ontokit init catalog \
-  --csv services.csv \
-  --class Service --link owner=Team</code></pre>
+      <p>The kit reads your rows and drafts the model, the rules and a first set of questions. You review the draft, because a guess from three rows is still a guess. No file yet? <code>ontokit init catalog</code> on its own starts from the table above.</p>
+      <pre><code>ontokit init catalog --csv services.csv --class Service --link owner=Team</code></pre>
     </li>
     <li>
       <h3>Test it like code</h3>
@@ -67,9 +71,9 @@
       <pre><code>ontokit test catalog</code></pre>
     </li>
     <li>
-      <h3>Give it to your agent</h3>
-      <p>The kit serves your questions over MCP, so Claude, Cursor and other clients can ask them. It stays on your computer and needs no API key.</p>
-      <pre><code>ontokit serve catalog</code></pre>
+      <h3>Connect your agent</h3>
+      <p>This line adds it to Claude Code. The kit runs on your computer and needs no API key. For Claude Desktop, Cursor and others, <a href="{{ 'learn/use-your-own-data/' | url }}#connect-an-agent">copy these settings</a>.</p>
+      <pre><code>claude mcp add catalog -- "$PWD/.venv/bin/ontokit" serve "$PWD/catalog"</code></pre>
     </li>
   </ol>
 </section>
@@ -90,6 +94,39 @@
   </div>
 </section>
 
+<section class="home-wrap home-talk">
+  <div>
+    <h2>What Claude says about a gap</h2>
+    <p>We gave Claude Haiku the table above through the kit and nothing else. This is its reply, word for word, from 25 December 2026.</p>
+    <p>It called the kit from the command line, with the same functions and instructions the MCP server uses.</p>
+  </div>
+  <div class="talk">
+    <p class="asked">Who owns Reports? And what else has no owner?</p>
+    <ul class="calls" aria-label="What Claude ran">
+      <li><code>list_packs</code></li>
+      <li><code>query catalog by-owner</code></li>
+      <li><code>query catalog missing-owner</code></li>
+      <li><code>query catalog record-details id=reports</code></li>
+    </ul>
+    <p class="said">Reports has no owner in the data: the services.csv source (version 2026-12-25) has a Service record for Reports with no owner (Team) statement, and the missing-owner question returns only Reports. The only owners the data records are Team Aurora for payments and Team Borealis for search. The tool also notes that it cannot prove something is missing, so "no owner" means the data does not name one, and the tool only covers Service records.</p>
+  </div>
+</section>
+
+<section class="home-measure">
+  <div class="home-wrap">
+    <div>
+      <h2>Will it make your agent more accurate?</h2>
+      <p>On small, tidy tables, no. We asked Claude Haiku 20 questions about two tables, five times in each set-up, and it did just as well without the kit.</p>
+      <p>Use the kit when you need to test, trace and limit what an agent answers. <a href="{{ 'questions/does-an-ontology-make-agents-more-accurate/' | url }}">See the test and its limits</a></p>
+    </div>
+    <dl>
+      <div><dt>The CSV files alone</dt><dd>99 of 100 right</dd></div>
+      <div><dt>The CSV files and a note on each column</dt><dd>100 of 100 right</dd></div>
+      <div><dt>This kit</dt><dd>99 of 100 right</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="home-wrap home-questions">
   <h2>Before you spend an evening on it</h2>
   <dl>
@@ -103,7 +140,7 @@
     </div>
     <div>
       <dt>Will it stop my agent making things up?</dt>
-      <dd>It gives the agent less room to. The agent can still misread an answer, and wrong data still gives wrong answers. <a href="{{ 'learn/evidence-and-unknowns/' | url }}">What evidence can't tell you</a></dd>
+      <dd>No tool can promise that. The kit gives you the facts behind each answer, so you can catch it. Wrong data still gives wrong answers. <a href="{{ 'learn/evidence-and-unknowns/' | url }}">What evidence can't tell you</a></dd>
     </div>
     <div>
       <dt>How big can my data be?</dt>
@@ -124,7 +161,7 @@
   <div class="home-wrap">
     <div>
       <h2>Learn it in six short lessons</h2>
-      <p>One example runs through all of them. You build it, break it, and connect it to Claude at the end. Our tests run each <code>ontokit</code> command and compare the output with the page.</p>
+      <p>Build a small example, break it on purpose, then bring your own CSV and connect it to Claude. Our tests run the lessons' commands and compare the output with the page.</p>
     </div>
     <ol>
       <li><a href="{{ 'learn/when-do-you-need-an-ontology/' | url }}">Do you need an ontology?</a></li>

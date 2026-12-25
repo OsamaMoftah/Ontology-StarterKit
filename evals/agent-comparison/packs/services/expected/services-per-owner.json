@@ -1,0 +1,22 @@
+[
+  {
+    "team": "Team Aurora",
+    "services": 4
+  },
+  {
+    "team": "Team Borealis",
+    "services": 5
+  },
+  {
+    "team": "Team Cascade",
+    "services": 3
+  },
+  {
+    "team": "Team Dune",
+    "services": 3
+  },
+  {
+    "team": "Team Meridian",
+    "services": 4
+  }
+]
