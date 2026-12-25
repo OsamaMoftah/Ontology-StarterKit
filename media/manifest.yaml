@@ -156,3 +156,12 @@ assets:
     provenance: Original generated illustration.
     review_status: reviewed
     status: generated-original
+  - id: readme-hero
+    source: media/hero/readme-hero.svg
+    output: media/hero/readme-hero.png
+    alt: A CSV of services and owners becomes a tested ontology, and an agent answers that Payments is owned by Team Aurora and Reports has no owner on record.
+    caption: From a CSV to a tested ontology to an agent's answers.
+    lesson: docs/learn/use-your-own-data.md
+    provenance: Original repository artwork.
+    review_status: reviewed
+    status: source

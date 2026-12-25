@@ -1,5 +1,7 @@
 # Ontology StarterKit
 
+![A CSV of services and owners becomes a tested ontology. An agent then answers that Team Aurora owns Payments, and that Reports has no owner on record.](media/hero/readme-hero.png)
+
 **Give your AI agent a tested vocabulary, not a guess.**
 
 [![Python checks](https://github.com/OsamaMoftah/Ontology-StarterKit/actions/workflows/python-checks.yml/badge.svg)](https://github.com/OsamaMoftah/Ontology-StarterKit/actions/workflows/python-checks.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
