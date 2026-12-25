@@ -2,10 +2,10 @@ name: Site
 
 on:
   pull_request:
-    paths: ['docs/**', 'media/hero/**', 'mkdocs.yml', 'scripts/site_hooks.py', 'requirements/site.lock', '.github/workflows/site.yml']
+    paths: ['docs/**', 'media/site/**', 'mkdocs.yml', 'scripts/site_check/**', 'scripts/site_hooks.py', 'site_theme/**', 'requirements/site.lock', '.github/workflows/site.yml']
   push:
     branches: [main]
-    paths: ['docs/**', 'media/hero/**', 'mkdocs.yml', 'scripts/site_hooks.py', 'requirements/site.lock', '.github/workflows/site.yml']
+    paths: ['docs/**', 'media/site/**', 'mkdocs.yml', 'scripts/site_check/**', 'scripts/site_hooks.py', 'site_theme/**', 'requirements/site.lock', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,11 @@ jobs:
         run: |
           python -m pip install --require-hashes -r requirements/site.lock
           mkdocs build --strict
+      - name: Check accessibility, script errors and page width
+        working-directory: scripts/site_check
+        run: |
+          npm ci
+          npm run check -- "$GITHUB_WORKSPACE/site"
       - name: Check whether GitHub Pages is turned on
         id: pages
         if: github.ref == 'refs/heads/main'

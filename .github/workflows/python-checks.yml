@@ -69,6 +69,26 @@ jobs:
         if: matrix.python-version == '3.11'
         run: python scripts/verify_linkml_generator.py
 
+  installed-package:
+    name: install-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+      - name: Install the wheel and use it outside the checkout
+        shell: bash
+        run: |
+          python -m pip install build
+          python -m build --wheel
+          python scripts/verify_wheel_install.py dist/*.whl
+
   readme-quickstart:
     runs-on: ubuntu-latest
     steps:

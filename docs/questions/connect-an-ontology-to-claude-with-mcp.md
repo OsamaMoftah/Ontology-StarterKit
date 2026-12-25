@@ -4,19 +4,21 @@ Run a small server that offers Claude a fixed list of questions. MCP, the Model 
 
 ## Try it now
 
-You need the kit [installed](../learn/when-do-you-need-an-ontology.md#set-up-the-example) and Claude Code. The kit's own glossary makes a good first test. From the project folder:
+You need the kit [installed](../learn/when-do-you-need-an-ontology.md#set-up-the-example) and Claude Code. The kit's own glossary comes with it and makes a good first test. From the folder that holds `.venv`:
 
 <!-- skip -->
 ```bash
-claude mcp add ontology-glossary -- "$PWD/.venv/bin/ontokit" serve "$PWD/examples/glossary"
+claude mcp add ontology-glossary -- "$PWD/.venv/bin/ontokit" serve glossary
 ```
+
+On Windows, use `"$PWD\.venv\Scripts\ontokit.exe"` for the path.
 
 Start Claude Code and ask: "Using the glossary, what's the difference between OWL and SHACL?"
 
 Claude looks up both terms and answers from their definitions. You can run the same lookup yourself:
 
 ```bash
-ontokit query examples/glossary record-details --input term=SHACL
+ontokit query glossary record-details --input term=SHACL
 ```
 
 ```json

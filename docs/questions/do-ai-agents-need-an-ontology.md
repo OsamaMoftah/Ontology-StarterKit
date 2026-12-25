@@ -1,6 +1,6 @@
 # Do AI agents need an ontology?
 
-Most don't. An agent that reads one well-named table, or searches a pile of documents, gets by without one. It starts to pay off when the agent has to be right about what words mean, and somebody acts on the answer.
+Most don't. An agent that reads one well-named table, or searches a pile of documents, gets by without one. It starts to pay off when somebody acts on the answer, and has to be able to check it.
 
 ## What changes with one
 
@@ -30,7 +30,7 @@ If you've done that and answers still go wrong over meaning, an ontology is the 
 
 ## Test it on your own data
 
-Don't take our word for it. We haven't measured how much this helps, and one good demo proves little.
+Don't take our word for it. In [our own small test](does-an-ontology-make-agents-more-accurate.md), an agent did just as well with the plain table. Yours may be messier.
 
 1. Collect ten questions your agent has got wrong, or that you'd hate it to get wrong.
 2. Write down the right answers.

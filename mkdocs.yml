@@ -4,7 +4,8 @@ site_description: Turn a CSV into a small, tested ontology that Claude and other
 repo_url: https://github.com/OsamaMoftah/Ontology-StarterKit
 repo_name: OsamaMoftah/Ontology-StarterKit
 edit_uri: edit/main/docs/
-copyright: MIT license. Example data is fictional.
+site_author: Osama Moftah
+copyright: MIT license. Example data is fictional. <a href="https://github.com/OsamaMoftah/Ontology-StarterKit/issues/new/choose">Ask a question or report a problem</a>
 docs_dir: docs
 hooks:
   - scripts/site_hooks.py
@@ -15,6 +16,7 @@ exclude_docs: |
   /*
   !/index.md
   !/glossary.md
+  !/about.md
   !/learn/
   /learn/infographics.md
   !/questions/
@@ -65,11 +67,12 @@ nav:
       - 6. Use your own data: learn/use-your-own-data.md
   - Questions:
       - Do AI agents need an ontology?: questions/do-ai-agents-need-an-ontology.md
+      - Does it make them more accurate?: questions/does-an-ontology-make-agents-more-accurate.md
       - Ontology or knowledge graph?: questions/ontology-vs-knowledge-graph.md
       - Ontology, taxonomy or schema?: questions/ontology-vs-taxonomy-vs-schema.md
       - Connect an ontology to Claude: questions/connect-an-ontology-to-claude-with-mcp.md
   - Glossary: glossary.md
-  - More:
+  - Go further:
       - Why names make bad identifiers: learn/rdf-identifiers.md
       - Extract facts from text: learn/extraction.md
       - Stories:
@@ -78,3 +81,4 @@ nav:
           - stories/three-teams-three-customers.md
           - stories/two-labs-one-question.md
       - A short history: history/README.md
+  - About: about.md

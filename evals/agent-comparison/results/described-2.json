@@ -1,0 +1,22 @@
+{
+  "1": {"status": "answered", "answer": ["Team Aurora"]},
+  "2": {"status": "not_in_data", "answer": []},
+  "3": {"status": "answered", "answer": ["billing-export", "returns", "shipping", "labels"]},
+  "4": {"status": "answered", "answer": ["reports", "sessions", "stock-sync", "audit", "exports"]},
+  "5": {"status": "not_in_data", "answer": []},
+  "6": {"status": "answered", "answer": ["sessions"]},
+  "7": {"status": "not_in_data", "answer": []},
+  "8": {"status": "answered", "answer": ["2022-06-01"]},
+  "9": {"status": "not_in_data", "answer": []},
+  "10": {"status": "answered", "answer": ["5"]},
+  "11": {"status": "answered", "answer": ["39.90"]},
+  "12": {"status": "not_in_data", "answer": []},
+  "13": {"status": "answered", "answer": ["00502", "00511", "00630", "00711", "00900", "00902"]},
+  "14": {"status": "answered", "answer": ["00418", "00503", "00510", "00621", "00622", "00701", "00702", "00802", "00803", "00900"]},
+  "15": {"status": "answered", "answer": ["00418", "00503", "00621", "00701", "00702", "00802", "00900"]},
+  "16": {"status": "answered", "answer": ["00510", "00622", "00803"]},
+  "17": {"status": "not_in_data", "answer": []},
+  "18": {"status": "answered", "answer": ["5"]},
+  "19": {"status": "not_in_data", "answer": []},
+  "20": {"status": "answered", "answer": ["00701"]}
+}

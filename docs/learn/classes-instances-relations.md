@@ -2,6 +2,8 @@
 
 Four words cover most of what you'll read in an ontology. Here they are in the table from [lesson 1](when-do-you-need-an-ontology.md):
 
+![Two classes, Service and Team, joined by the relation "owner". Below them, the Payments API is a Service and Team Aurora is a Team, joined by the same relation. The launch date is a plain value.](../../media/site/classes-and-instances.svg)
+
 | Word | Meaning | In the example |
 | --- | --- | --- |
 | Class | A kind of thing | Service, Team |

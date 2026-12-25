@@ -18,7 +18,7 @@ app = typer.Typer(help="Create, test and serve small ontologies that AI agents c
 
 
 def _examples_root() -> Path:
-    """Prefer packs in the working directory, then the checkout, then the bundled pack."""
+    """Prefer packs in the working directory, then the checkout, then the bundled packs."""
     package = Path(__file__).resolve().parent
     candidates = (Path.cwd() / "examples", package.parents[1] / "examples", package / "bundled")
     return next((candidate for candidate in candidates if any(candidate.glob("*/manifest.yaml"))), candidates[-1])

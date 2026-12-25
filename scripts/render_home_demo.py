@@ -1,7 +1,8 @@
-"""Record real answers for the demo on the site's home page."""
+"""Record the table and the real answers for the demo on the site's home page."""
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 import tempfile
@@ -45,7 +46,8 @@ def render() -> str:
                 "evidence": [[_short(term) for term in statement] for statement in sorted(answer["evidence"][0], key=lambda item: ("Team/" in item[0], not item[1].endswith("#type"), item))],
                 "notes": answer["notes"],
             })
-    return json.dumps(items, indent=2, ensure_ascii=False) + "\n"
+    table = list(csv.reader(STARTER_CSV.splitlines()))
+    return json.dumps({"table": table, "questions": items}, indent=2, ensure_ascii=False) + "\n"
 
 
 if __name__ == "__main__":

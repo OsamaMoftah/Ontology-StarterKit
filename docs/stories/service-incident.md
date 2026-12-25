@@ -20,4 +20,4 @@ They didn't delete it. They marked it unsupported, gave it to a named person, an
 - "We don't know yet" is a finding. Report it, with a name next to it.
 - The software found the gap. Deciding what it meant took someone who knows the field.
 
-Try the question yourself in the [evidence room example](../../examples/consulting-evidence-room/README.md): `ontokit query examples/consulting-evidence-room unsupported`. The example also records who reviewed each claim, and when.
+Try the question yourself in the [evidence room example](../../examples/consulting-evidence-room/README.md): `ontokit query consulting-evidence-room unsupported`. It has different claims from the story, and three of them have nothing behind them. The example also records who reviewed each claim, and when.

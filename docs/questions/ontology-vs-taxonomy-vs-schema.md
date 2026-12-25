@@ -2,7 +2,7 @@
 
 A taxonomy sorts things. A database schema stores them. An ontology says what they mean and how they relate, across more than one system. Pick the simplest one that settles your problem.
 
-| | Taxonomy | Database schema | Ontology |
+| Compare | Taxonomy | Database schema | Ontology |
 | --- | --- | --- | --- |
 | Question it answers | What kind of document is this? | Which columns does this table have? | What counts as an owner? |
 | Shape | A tree, broad to narrow | Tables and keys | Things and named links |

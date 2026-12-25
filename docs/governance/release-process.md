@@ -32,11 +32,34 @@ After the checklist passes, update `CHANGELOG.md`, commit the release version,
 and create an annotated tag:
 
 ```bash
-git tag -a v0.2.0 -m "Ontology StarterKit 0.2.0"
+git tag -a v0.3.0 -m "Ontology StarterKit 0.3.0"
 git push origin main --follow-tags
 ```
 
 The tag workflow rebuilds the package, uploads the source and wheel as an
-artifact, and creates a GitHub Release. It does not publish to PyPI; add a
-separately reviewed trusted-publishing job if a package registry becomes part
-of the project scope.
+artifact, and creates a GitHub Release.
+
+## Publishing to PyPI
+
+PyPI trusts this repository's `publish.yml` workflow, so there is no password or
+token to store. Set it up once, on both [PyPI](https://pypi.org/manage/account/publishing/)
+and [TestPyPI](https://test.pypi.org/manage/account/publishing/). They have
+separate accounts. Add a pending publisher with these values:
+
+| Field | PyPI | TestPyPI |
+|---|---|---|
+| Project name | `ontology-starterkit` | `ontology-starterkit` |
+| Owner | `OsamaMoftah` | `OsamaMoftah` |
+| Repository | `Ontology-StarterKit` | `Ontology-StarterKit` |
+| Workflow | `publish.yml` | `publish.yml` |
+| Environment | `pypi` | `testpypi` |
+
+Then, for each release:
+
+1. In GitHub, open Actions, choose "Publish to PyPI", pick the version tag and
+   run it with `testpypi`.
+2. Install the test release in a new environment and run `ontokit test hello-ontology`.
+3. Run the workflow again with `pypi`.
+
+PyPI never lets you reuse a version number, even after you delete the release.
+The workflow refuses a tag that doesn't match the version in `pyproject.toml`.

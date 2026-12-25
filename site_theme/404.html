@@ -1,0 +1,13 @@
+{% extends "main.html" %}
+{% block content %}
+<article class="md-content__inner md-typeset">
+  <h1>That page isn't here</h1>
+  <p>It may have moved, or the address has a typo. Try one of these:</p>
+  <ul>
+    <li><a href="{{ config.site_url }}">Home</a>: what the kit does, and how to install it</li>
+    <li><a href="{{ 'learn/' | url }}">Six short lessons</a>: build one from a small table</li>
+    <li><a href="{{ 'questions/do-ai-agents-need-an-ontology/' | url }}">Do AI agents need an ontology?</a></li>
+    <li><a href="{{ 'glossary/' | url }}">Glossary</a>: 26 terms in plain words</li>
+  </ul>
+</article>
+{% endblock %}

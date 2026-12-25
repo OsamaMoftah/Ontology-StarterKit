@@ -6,6 +6,8 @@ The kit has a small lesson for this. It uses fixed rules in place of a model, so
 
 ## Run it
 
+This lesson is a script in the repository, so [clone it](https://github.com/OsamaMoftah/Ontology-StarterKit) and install it with `pip install -e .` first.
+
 <!-- skip -->
 ```bash
 python scripts/run_extraction_lesson.py examples/life-science-annotations/extraction-lesson.yaml

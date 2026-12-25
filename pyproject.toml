@@ -1,15 +1,23 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.25", "hatch-fancy-pypi-readme>=24"]
 build-backend = "hatchling.build"
 
 [project]
 name = "ontology-starterkit"
-version = "0.2.0"
-description = "Offline-first ontology learning, validation, and evidence-backed AI examples"
-readme = "README.md"
+version = "0.3.0"
+description = "Turn a CSV into a small, tested ontology that Claude and other AI agents can ask questions"
 requires-python = ">=3.10"
+dynamic = ["readme"]
 license = { file = "LICENSE" }
-authors = [{ name = "Ontology StarterKit contributors" }]
+authors = [{ name = "Osama Moftah" }, { name = "Ontology StarterKit contributors" }]
+keywords = ["ontology", "knowledge-graph", "ai-agents", "mcp", "shacl", "rdf", "sparql", "claude"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
   "pyshacl>=0.26,<1",
   "rdflib>=7,<8",
@@ -29,6 +37,12 @@ graphrag = [
 mcp = ["mcp>=1,<2"]
 linkml = ["linkml-runtime>=1.8,<2"]
 
+[project.urls]
+Homepage = "https://osamamoftah.github.io/Ontology-StarterKit/"
+Source = "https://github.com/OsamaMoftah/Ontology-StarterKit"
+Issues = "https://github.com/OsamaMoftah/Ontology-StarterKit/issues"
+Changelog = "https://github.com/OsamaMoftah/Ontology-StarterKit/blob/main/CHANGELOG.md"
+
 [project.scripts]
 ontokit = "ontology_starterkit.cli:main"
 
@@ -36,7 +50,20 @@ ontokit = "ontology_starterkit.cli:main"
 packages = ["src/ontology_starterkit"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"examples/hello-ontology" = "ontology_starterkit/bundled/hello-ontology"
+"examples" = "ontology_starterkit/bundled"
+
+# PyPI shows the README on its own, so its pictures and links need full addresses.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '!\[([^\]]*)\]\((?!https?:)([^)]+)\)'
+replacement = '![\1](https://raw.githubusercontent.com/OsamaMoftah/Ontology-StarterKit/main/\2)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?:|#)([^)]+)\)'
+replacement = '](https://github.com/OsamaMoftah/Ontology-StarterKit/blob/main/\1)'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

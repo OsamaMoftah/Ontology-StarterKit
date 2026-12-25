@@ -37,6 +37,8 @@ There's no owner in the row. The kit leaves the field out, and doesn't fill it w
 
 They look alike and mean different things:
 
+![Three empty answers. A gap: we know Reports, but not its owner. A wrong name: Team Auroa isn't in the data. No match: nothing launched before 2020.](../../media/site/three-kinds-of-nothing.svg)
+
 | You ask | You get | It means |
 | --- | --- | --- |
 | Who owns Reports? | A row without an owner | We know the service. Its owner isn't recorded. |

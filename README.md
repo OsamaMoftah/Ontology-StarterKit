@@ -2,7 +2,7 @@
 
 ![A CSV of services and owners becomes a tested ontology. An agent then answers that Team Aurora owns Payments, and that Reports has no owner on record.](media/hero/readme-hero.png)
 
-**Give your AI agent a tested vocabulary, not a guess.**
+**Give your AI agent answers you can test.** Read the lessons and try it on the [website](https://osamamoftah.github.io/Ontology-StarterKit/).
 
 [![Python checks](https://github.com/OsamaMoftah/Ontology-StarterKit/actions/workflows/python-checks.yml/badge.svg)](https://github.com/OsamaMoftah/Ontology-StarterKit/actions/workflows/python-checks.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -34,9 +34,15 @@ An agent that reads raw tables has to guess what a column means and which record
 - **Questions** are fixed queries with expected answers, so a change in meaning fails a test.
 - **Unknown stays unknown.** `missing-owner` lists what the data does not say.
 
-An ontology does not stop an agent from making mistakes. It gives the agent defined terms and tested questions, and gives you something to check.
+An ontology does not stop an agent from making mistakes, and in [our test](evals/agent-comparison/README.md) on two small tables it made an agent no more accurate. It gives you answers you can test, trace and limit.
 
 ## Quick Start
+
+Only want to use the kit? You need no clone. In a [virtual environment](https://osamamoftah.github.io/Ontology-StarterKit/learn/when-do-you-need-an-ontology/#set-up-the-example), run this and go to step 3:
+
+```console
+pip install "ontology-starterkit[mcp] @ https://github.com/OsamaMoftah/Ontology-StarterKit/archive/refs/heads/main.zip"
+```
 
 ### 1. Clone the repository
 
@@ -49,7 +55,7 @@ cd Ontology-StarterKit
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e '.[mcp]'
 ```
 

@@ -41,13 +41,11 @@ ontokit query products record-details --input sku=00417
 
 ## Options
 
-| Option | What it does | If you leave it out |
-| --- | --- | --- |
-| `--csv` | The file to read, in UTF-8, with commas, semicolons or tabs | You get a small made-up table |
-| `--class` | Says what one row describes | The file name |
-| `--key` | The column that identifies a row, with a different value in each | `id`, or the first column |
-| `--link COLUMN=Class` | Turns a column into a link to another kind of thing. Repeat it for more | Columns stay plain values |
-| `--namespace` | The start of every identifier, ending in `/` or `#` | `https://example.org/<pack>/` |
+- **`--csv`** is the file to read, in UTF-8, with commas, semicolons or tabs. Leave it out and you get a small made-up table.
+- **`--class`** says what one row describes. Leave it out and the kit uses the file name.
+- **`--key`** is the column that identifies a row, with a different value in each. Leave it out and the kit takes `id`, or the first column.
+- **`--link COLUMN=Class`** turns a column into a link to another kind of thing. Repeat it for more. Other columns stay plain values.
+- **`--namespace`** is the start of every identifier, ending in `/` or `#`. Leave it out and you get `https://example.org/<pack>/`.
 
 You can link a column to the row's own class, for example a person's manager. Each value then has to match the key of another row.
 
@@ -84,6 +82,8 @@ Values have to match the data exactly, capital letters included. Text with a lan
 
 Point your agent at `ontokit serve`. Use full paths, since most clients start in another folder.
 
+To find the full path of `ontokit`, run `which ontokit` on macOS and Linux, or `where.exe ontokit` on Windows.
+
 Claude Code:
 
 <!-- skip -->
@@ -103,6 +103,8 @@ Claude Desktop, Cursor and others that use a JSON file:
   }
 }
 ```
+
+On Windows, the path ends in `.venv\Scripts\ontokit.exe`. In a JSON file, write each backslash twice: `"C:\\Users\\you\\work\\.venv\\Scripts\\ontokit.exe"`.
 
 Then ask: "Which products have no supplier?" To offer several packs at once, give the folder that holds them.
 
