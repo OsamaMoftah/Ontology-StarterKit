@@ -13,6 +13,7 @@ The lessons use the bundled packs and do not require a graph database or an API 
 9. [Infographic lessons](infographics.md)
 10. [Workshop stories](../stories/README.md)
 11. [Ontology-guided extraction](extraction.md)
+12. [Use your own data](use-your-own-data.md)
 
 Every lesson should end with a command, a deliberate failure, and an explanation of what the result does not prove.
 

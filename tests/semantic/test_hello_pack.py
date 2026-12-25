@@ -36,8 +36,8 @@ def test_hello_empty_graph_is_rejected_by_pack_target_check():
 
 
 def test_named_query_rejects_untrusted_parameters():
-    with pytest.raises(PackError, match="parameters"):
-        run_named_query(PACK, "manager", parameters={"name": "Maya"})
+    with pytest.raises(PackError, match="takes no inputs"):
+        run_named_query(PACK, "manager", inputs={"name": "Maya"})
 
 
 def test_manager_lesson_abstains_on_unknown_and_ambiguous_cases():

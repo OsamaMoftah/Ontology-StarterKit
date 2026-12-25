@@ -3,6 +3,14 @@
   query: queries/manager.rq
   expected: expected/manager.json
   answer_template: "{personName}"
+- id: project-manager
+  question: Who manages the team working on a given project?
+  query: queries/project-manager.rq
+  inputs:
+    project:
+      type: string
+      description: The project's name
+      example: Alpha Project
 - id: people
   question: Which people are in the graph?
   query: queries/people.rq

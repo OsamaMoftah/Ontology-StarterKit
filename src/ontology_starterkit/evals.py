@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from typing import Any
 
+from .inputs import example_inputs
 from .packs import Pack, PackError
 from .validation import run_named_query
 
@@ -27,7 +28,7 @@ def load_expected(pack: Pack, query_id: str) -> list[dict[str, str]]:
     if not path:
         raise PackError(f"no expected output declared for query: {query_id}")
     try:
-        value: Any = json.loads(pack.resolve(str(path)).read_text())
+        value: Any = json.loads(pack.resolve(str(path)).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise PackError(f"could not read expected output for query: {query_id}") from exc
     if isinstance(value, dict) and isinstance(value.get("bindings"), list):
@@ -38,8 +39,11 @@ def load_expected(pack: Pack, query_id: str) -> list[dict[str, str]]:
 
 
 def evaluate_query(pack: Pack, query_id: str) -> dict[str, object]:
-    """Compare a named query with its fixture and return a JSON-safe report."""
-    actual = run_named_query(pack, query_id)
+    """Compare a named query with its fixture and return a JSON-safe report.
+
+    A question with inputs is run with its declared examples.
+    """
+    actual = run_named_query(pack, query_id, inputs=example_inputs(pack, query_id))
     expected = load_expected(pack, query_id)
     actual_set = Counter(tuple(sorted(row.items())) for row in actual)
     expected_set = Counter(tuple(sorted(row.items())) for row in expected)

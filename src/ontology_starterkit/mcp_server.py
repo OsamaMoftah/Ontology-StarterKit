@@ -7,6 +7,7 @@ SPARQL; queries must be declared in a pack manifest.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import json
 import multiprocessing
 from pathlib import Path
@@ -14,28 +15,30 @@ import queue
 import time
 from typing import Any
 
+from .answers import answer_question
+from .inputs import describe_question
 from .packs import Pack, PackError, discover_packs, load_pack
-from .validation import run_named_query, validate_pack
+from .validation import validate_pack
 
 
-def _query_worker(pack_path: str, query_id: str, result_queue: Any, delay_seconds: float) -> None:
+def _query_worker(pack_path: str, query_id: str, inputs: dict[str, object], max_rows: int, result_queue: Any, delay_seconds: float) -> None:
     """Run one query in a disposable process and send only JSON-safe data back."""
     try:
         if delay_seconds:
             time.sleep(delay_seconds)
         pack = load_pack(pack_path)
-        result_queue.put(("ok", run_named_query(pack, query_id)))
+        result_queue.put(("ok", answer_question(pack, query_id, inputs, max_evidence_rows=max_rows)))
     except Exception as exc:  # pragma: no cover - exercised through the parent boundary
         result_queue.put(("error", str(exc)))
 
 
-def list_pack_tools(examples_root: str | Path) -> list[dict[str, str]]:
-    """Describe the safe tools exposed for each local pack."""
-    return [
-        {"pack": pack.pack_id, "query": query_id}
-        for pack in discover_packs(examples_root).values()
-        for query_id in pack.manifest.get("queries", {})
-    ]
+def _describe_queries(pack: Pack) -> list[dict[str, Any]]:
+    return [describe_question(pack, question) for question in pack.questions()]
+
+
+def list_pack_tools(examples_root: str | Path) -> list[dict[str, Any]]:
+    """Describe every question the local packs can answer."""
+    return [item for pack in discover_packs(examples_root).values() for item in _describe_queries(pack)]
 
 
 def _bounded_pack_path(pack_path: str | Path, examples_root: str | Path | None) -> Path:
@@ -65,10 +68,15 @@ def _limit(value: int, *, name: str, maximum: int) -> int:
     return value
 
 
+def _size(value: object) -> int:
+    return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
 def run_query_tool(
     pack_path: str | Path,
     query_id: str,
     *,
+    inputs: Mapping[str, object] | None = None,
     examples_root: str | Path | None = None,
     max_rows: int = 100,
     max_bytes: int = 64_000,
@@ -94,7 +102,7 @@ def run_query_tool(
     result_queue = context.Queue(maxsize=1)
     process = context.Process(
         target=_query_worker,
-        args=(str(pack.root), query_id, result_queue, float(_worker_delay_seconds)),
+        args=(str(pack.root), query_id, dict(inputs or {}), max_rows, result_queue, float(_worker_delay_seconds)),
         name="ontokit-mcp-query",
         daemon=True,
     )
@@ -133,55 +141,85 @@ def run_query_tool(
         kind, payload = result
         if kind == "error":
             raise PackError(str(payload))
-        rows = payload
+        answer: dict[str, Any] = payload
     finally:
         result_queue.close()
         result_queue.join_thread()
         if process.is_alive():
             process.terminate()
             process.join(timeout=2)
-    if len(rows) > max_rows:
+    if len(answer["rows"]) > max_rows:
         raise PackError(f"named query returned more than {max_rows} rows")
-    encoded = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    if len(encoded) > max_bytes:
+    if _size(answer) > max_bytes and answer["evidence"] is not None:
+        note = "Evidence is left out because it does not fit in max_bytes. Raise max_bytes or ask a narrower question."
+        answer = {**answer, "evidence": None, "notes": [*answer["notes"], note]}
+    if _size(answer) > max_bytes:
         raise PackError(f"named query response exceeds {max_bytes} bytes")
-    return {
-        "pack": pack.pack_id,
-        "query": query_id,
-        "rows": rows,
-        "limits": {"max_rows": max_rows, "max_bytes": max_bytes, "worker": "process"},
-    }
+    return {**answer, "limits": {"max_rows": max_rows, "max_bytes": max_bytes, "worker": "process"}}
 
 
-def serve(examples_root: str | Path) -> None:
-    """Run a stdio MCP server when the optional dependency is installed."""
+def serve(examples_root: str | Path, *, only_pack: Pack | None = None) -> None:
+    """Run a stdio MCP server when the optional dependency is installed.
+
+    With ``only_pack``, sibling packs in the same directory stay hidden.
+    """
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:  # pragma: no cover - exercised by installation docs
-        raise RuntimeError("install ontology-starterkit[mcp] to run the MCP adapter") from exc
+        raise RuntimeError("the agent server needs the 'mcp' extra; install ontology-starterkit[mcp]") from exc
 
-    server = FastMCP("ontology-starterkit")
+    server = FastMCP(
+        "ontology-starterkit",
+        instructions=(
+            "Answers fixed, tested questions about an ontology. Call list_packs first, pick the question "
+            "that matches, then call query with the inputs it lists. If no question matches, say so instead "
+            "of guessing. Empty rows mean the data does not say; they are not a 'no'. Cite the evidence and "
+            "pass on any notes. Evidence shows what the data says, not that the data is right."
+        ),
+    )
     examples_root = Path(examples_root).resolve()
 
+    def locate(pack: str) -> Path:
+        """Accept a pack ID or its directory name, within the served scope."""
+        if only_pack is not None:
+            if pack not in {only_pack.pack_id, only_pack.root.name}:
+                raise PackError(f"unknown pack: {pack}; this server serves only {only_pack.pack_id}")
+            return only_pack.root
+        packs = discover_packs(examples_root)
+        return packs[pack].root if pack in packs else _bounded_pack_path(pack, examples_root)
+
     @server.tool()
-    def list_packs() -> list[dict[str, str]]:
-        return list_pack_tools(examples_root)
+    def list_packs() -> list[dict[str, Any]]:
+        """List the questions you can ask.
+
+        Each item has the pack, the query ID, the question it answers and the inputs it needs.
+        """
+        return _describe_queries(only_pack) if only_pack is not None else list_pack_tools(examples_root)
 
     @server.tool()
     def validate(pack_path: str) -> dict[str, object]:
-        return validate_pack_tool(pack_path, examples_root=examples_root)
+        """Check whether a pack's data follows its rules. Pass the pack value from list_packs."""
+        return validate_pack_tool(locate(pack_path), examples_root=examples_root)
 
     @server.tool()
     def query(
         pack_path: str,
         query_id: str,
+        inputs: dict[str, str | int | float | bool] | None = None,
         max_rows: int = 100,
         max_bytes: int = 64_000,
         timeout_seconds: float = 5.0,
     ) -> dict[str, Any]:
+        """Answer one listed question. Pass the pack and query values from list_packs.
+
+        If the question lists inputs, pass a value for each, such as {"id": "payments"}.
+        Values must match the data exactly. The answer has rows, the statements behind
+        each row (evidence, in the same order), notes and sources. Empty rows mean the data holds no answer, not that the answer is no.
+        """
         return run_query_tool(
-            pack_path,
+            locate(pack_path),
             query_id,
+            inputs=inputs,
             examples_root=examples_root,
             max_rows=max_rows,
             max_bytes=max_bytes,

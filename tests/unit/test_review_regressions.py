@@ -62,7 +62,7 @@ def test_renderer_rejects_truncation_cycles_and_unknown_syntax(tmp_path, body):
 def test_evaluation_counts_duplicate_bindings(monkeypatch):
     from ontology_starterkit import evals
     from ontology_starterkit.packs import load_pack
-    monkeypatch.setattr(evals, 'run_named_query', lambda *a: [{'x': '1'}, {'x': '1'}])
+    monkeypatch.setattr(evals, 'run_named_query', lambda *a, **k: [{'x': '1'}, {'x': '1'}])
     monkeypatch.setattr(evals, 'load_expected', lambda *a: [{'x': '1'}])
     assert not evals.evaluate_query(load_pack(ROOT / 'examples/hello-ontology'), 'manager')['passed']
 

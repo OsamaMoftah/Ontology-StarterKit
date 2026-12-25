@@ -25,8 +25,15 @@ Technical docs live next to the code:
 - [KG-RAG example](../src/integrations/langchain/kg-rag/README.md)
 - [Sample ontology assets](../src/ontology/README.md)
 
+## Reference
+
+- [Authoring guide](reference/authoring.md) and [LinkML workflow](reference/linkml.md)
+- [Optional adapters](reference/optional-adapters.md) and [why these adapters](reference/adapter-decision.md)
+- [Visual assets](../assets/README.md)
+
 ## Learn
 
+- [Use your own data](learn/use-your-own-data.md) — create, test and serve a pack from a CSV.
 - [Learning path](learn/README.md) — ontology concepts, evidence, competency questions and SHACL.
 - [Glossary](glossary.md)
 
@@ -39,7 +46,6 @@ Technical docs live next to the code:
 - [Ontology in AI](history/ontology-in-ai.md)
 - [Life-sciences consulting path](consulting/README.md)
 - [Life-sciences consulting use-case catalogue](consulting/use-cases.md)
-- [Optional adapters](reference/optional-adapters.md)
 - [Media helpers and infographic](../media/README.md)
 - [Visual gallery](../media/gallery.md)
 - [Fictional workshop stories](stories/README.md)
